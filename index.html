@@ -1608,9 +1608,37 @@ function mailBody(){
 function buildRespuestas(){
   var out = {};
   state.formIds.forEach(function(id){
+    var form = formById(id);
     var answers = state.answers[id] || {};
     Object.keys(answers).forEach(function(fid){
       out["f" + id + "_" + fid] = answers[fid];
+    });
+    // Agrupar los campos "rows" (claves planas areas_0_0, areas_0_1...)
+    // en un arreglo de filas {columna: valor}, que es lo que espera pdf-fill.js.
+    // Sin esto, pdf-fill.js no encuentra f8_areas como arreglo y las áreas
+    // (Form 8/9), ingredientes (Form 10) y tablas (Form 3/12) salen vacías.
+    (form.sections || []).forEach(function(section){
+      (section.fields || []).forEach(function(field){
+        if (field.kind !== "rows") return;
+        var rows = [];
+        for (var r = 0; r < field.rowCount; r++){
+          var row = {};
+          var hasValue = false;
+          field.columns.forEach(function(col, c){
+            var v = answers[field.id + "_" + r + "_" + c];
+            if (typeof v === "string" && v.trim()) { row[col] = v.trim(); hasValue = true; }
+            else row[col] = "";
+          });
+          if (hasValue) rows.push(row);
+        }
+        out["f" + id + "_" + field.id] = rows;
+        // Quitar las claves planas para que no confundan al rellenador.
+        for (var r2 = 0; r2 < field.rowCount; r2++){
+          field.columns.forEach(function(col, c2){
+            delete out["f" + id + "_" + field.id + "_" + r2 + "_" + c2];
+          });
+        }
+      });
     });
   });
   return out;
