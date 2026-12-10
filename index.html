@@ -1672,7 +1672,8 @@ function buildIntakePayload(){
       correo: state.shared.email || "",
       nacimiento: state.shared.dob || "",
       servicio: p.services.map(serviceLabel).join(", "),
-      cita: apptText() || ""
+      cita: apptText() || "",
+      pago: payMethodText()
     },
     formularios: formsPayload,
     codigo: codigo,
