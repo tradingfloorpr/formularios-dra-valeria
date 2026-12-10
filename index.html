@@ -1743,26 +1743,10 @@ function renderSend(){
     '</section>'+
     '<section class="card">'+
       '<h2>Envíelos a la Doctora</h2>'+
-      '<p>Sus formularios llegan a la Doctora al correo de la clínica, el mismo de su calendario:</p>'+
-      '<div class="email-line"><code id="clinic-email">'+CLINIC_EMAIL+'</code>'+
-      '<button type="button" class="ghost" id="btn-copy-email">Copiar correo</button></div>'+
-      '<div class="sendbox">'+
-        '<h3>En el teléfono (recomendado)</h3>'+
-        '<p>Pulse el botón y elija <strong>Gmail</strong> para enviarlo desde Gmail. Si le abre la app de Mail en vez de Gmail, use el botón <strong>“Abrir Gmail a la Doctora”</strong> de abajo. '+
-        'El archivo con todos sus formularios firmados va adjunto; la Doctora lo puede descargar para su expediente.</p>'+
-        '<div class="send-actions"><button type="button" class="primary" id="btn-share">Enviar el paquete a la Doctora</button></div>'+
-      '</div>'+
-      '<div class="sendbox">'+
-        '<h3>Otra manera: correo con adjunto</h3>'+
-        '<p>1. Descargue el paquete. &nbsp; 2. Abra Gmail ya dirigido a la Doctora. &nbsp; 3. Adjunte el archivo descargado y pulse <strong>Enviar</strong>.</p>'+
-        '<div class="send-actions">'+
-          '<button type="button" class="ghost" id="btn-download">1 · Descargar mis formularios</button>'+
-          '<a class="btn primary" id="btn-gmail" href="#" target="_blank" rel="noopener">2 · Abrir Gmail a la Doctora</a>'+
-          '<a class="btn ghost" id="btn-mail" href="#">Correo (app de Mail)</a>'+
-        '</div>'+
-      '</div>'+
-      '<p class="small">El envío se completa cuando usted pulsa <strong>Enviar</strong> en su correo. '+
-      'Si prefiere, avise por <a id="wa-link" href="#" target="_blank" rel="noopener">WhatsApp a la oficina (787-516-6400)</a> que ya los envió.</p>'+
+      '<p>Sus formularios llegan a la Doctora al correo de la clínica:</p>'+
+      '<p><code>'+CLINIC_EMAIL+'</code></p>'+
+      '<div class="send-actions"><a class="btn primary" id="btn-gmail" href="#" target="_blank" rel="noopener">Enviar por Gmail</a></div>'+
+      '<p class="small">Se abre Gmail con el correo de la Doctora ya dirigido. Adjunte el archivo que se descarga y pulse <strong>Enviar</strong>.</p>'+
       '<div class="error" id="err" role="alert"></div>'+
       '<div class="nav"><button type="button" class="ghost" id="btn-review">Revisar mis formularios</button></div>'+
     '</section>';
@@ -1779,10 +1763,6 @@ function renderSend(){
     }
   });
 
-  document.getElementById("btn-mail").href =
-    "mailto:" + CLINIC_EMAIL +
-    "?subject=" + encodeURIComponent(mailSubject()) +
-    "&body=" + encodeURIComponent(mailBody());
   document.getElementById("btn-gmail").href =
     "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CLINIC_EMAIL) +
     "&su=" + encodeURIComponent(mailSubject()) +
@@ -1790,39 +1770,8 @@ function renderSend(){
   document.getElementById("btn-gmail").addEventListener("click", function(){
     downloadPacket();
   });
-  document.getElementById("wa-link").href =
-    "https://wa.me/" + CLINIC_WHATSAPP + "?text=" + encodeURIComponent(
-      "Hola, soy " + p.name + ". Ya completé y firmé mis formularios (" + state.formIds.join(", ") +
-      ") y se los envié al correo de la clínica. Mi cita es" + (apptText() ? " el " + apptText() : "") + ". Gracias.");
-
-  document.getElementById("btn-copy-email").addEventListener("click", function(){
-    var btn = this;
-    function done(){ btn.textContent = "Correo copiado ✓"; setTimeout(function(){ btn.textContent = "Copiar correo"; }, 2500); }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(CLINIC_EMAIL).then(done, function(){ showError("Copie el correo manualmente: " + CLINIC_EMAIL); });
-    } else showError("Copie el correo manualmente: " + CLINIC_EMAIL);
-  });
-  document.getElementById("btn-download").addEventListener("click", downloadPacket);
   document.getElementById("btn-review").addEventListener("click", function(){
     state.formIndex = 0; renderForm();
-  });
-  document.getElementById("btn-share").addEventListener("click", function(){
-    var file = null;
-    try { file = new File([packetHtml()], packetFilename(), {type:"text/html"}); } catch(e) { file = null; }
-    var shareData = { title: mailSubject(), text: mailBody() + "\n\nEnviar a: " + CLINIC_EMAIL };
-    if (file && navigator.canShare && navigator.canShare({files:[file]})){
-      shareData.files = [file];
-    }
-    if (navigator.share){
-      navigator.share(shareData).catch(function(err){
-        if (err && err.name === "AbortError") return;
-        downloadPacket();
-        showError("No se pudo abrir el envío. Descargamos el paquete: adjúntelo en un correo a " + CLINIC_EMAIL + ".");
-      });
-    } else {
-      downloadPacket();
-      showError("Este navegador no permite compartir el archivo. Descargamos el paquete: adjúntelo en un correo a " + CLINIC_EMAIL + " usando el botón de abajo.");
-    }
   });
   scrollTop();
 }
