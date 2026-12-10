@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Formularios · Dra. Valeria González Oliveras</title>
+<meta name="description" content="Formularios de consentimiento e historial médico para pacientes de la Dra. Valeria González Oliveras, Barranquitas, Puerto Rico." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f7f5; --surface:#ffffff; --surface2:#eef4f1; --ink:#1d2b28; --muted:#5b6b66;
+    --teal:#0e4f4a; --teal-ink:#ffffff; --gold:#a87f35; --line:#d9e4de; --danger:#b3261e;
+    --ok:#146c43; --field:#ffffff; --shadow:0 10px 30px rgba(14,79,74,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1514; --surface:#16211f; --surface2:#1c2a27; --ink:#e8f0ed; --muted:#a7bab3;
+      --teal:#2a7a71; --teal-ink:#ffffff; --gold:#cda45c; --line:#2b3d39; --danger:#f2b8b5;
+      --ok:#7fd6a8; --field:#101a18; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 48px}
+  header.clinic{
+    text-align:center;padding:34px 18px 22px;
+    background:linear-gradient(180deg,var(--surface2),transparent);
+  }
+  header.clinic .rule{width:56px;height:2px;background:var(--gold);margin:14px auto;border:0}
+  header.clinic h1{
+    font-family:"Marcellus",Georgia,serif;font-weight:400;letter-spacing:.02em;
+    font-size:clamp(27px,6vw,38px);line-height:1.15;margin:0;color:var(--teal);
+  }
+  @media (prefers-color-scheme: dark){header.clinic h1{color:var(--ink)}}
+  header.clinic .spec{color:var(--muted);margin:6px 0 0;font-size:15px}
+  header.clinic .contact{color:var(--muted);margin:2px 0 0;font-size:15px}
+  header.clinic a{color:inherit}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:24px 22px;margin-top:20px;
+  }
+  h2{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:25px;line-height:1.25;margin:0 0 6px;color:var(--teal)}
+  @media (prefers-color-scheme: dark){h2{color:var(--ink)}}
+  h3{font-size:18px;margin:26px 0 8px;color:var(--teal)}
+  @media (prefers-color-scheme: dark){h3{color:var(--gold)}}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:6px}
+  .sub{color:var(--muted);font-style:italic;margin-top:0}
+  .notice{
+    background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:16px 0;font-size:16px;
+  }
+  .notice strong{color:var(--teal)}
+  @media (prefers-color-scheme: dark){.notice strong{color:var(--gold)}}
+  label.flabel{display:block;font-weight:600;margin:18px 0 6px}
+  .req{color:var(--danger)}
+  input[type="text"],input[type="tel"],input[type="email"],input[type="date"],input[type="time"],textarea,select{
+    width:100%;min-height:48px;padding:11px 13px;font:inherit;color:var(--ink);
+    background:var(--field);border:1px solid var(--line);border-radius:10px;
+  }
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr}}
+  .choice{
+    display:flex;gap:12px;align-items:flex-start;min-height:48px;
+    padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:12px;
+    background:var(--field);cursor:pointer;
+  }
+  .choice input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--teal)}
+  .choice .t{font-weight:600;display:block}
+  .choice .d{color:var(--muted);font-size:15px;display:block}
+  .choice:has(input:checked){border-color:var(--teal);background:var(--surface2)}
+  .checks-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media (max-width:560px){.checks-grid{grid-template-columns:1fr}}
+  .rows-table{width:100%;border-collapse:collapse;margin:6px 0 4px}
+  .rows-table th{text-align:left;font-size:14px;color:var(--muted);padding:6px 6px 4px;font-weight:600}
+  .rows-table td{padding:4px 6px;vertical-align:top}
+  .rows-table input{min-height:44px;padding:9px 11px}
+  @media (max-width:560px){
+    .rows-table,.rows-table tbody,.rows-table tr,.rows-table td{display:block;width:100%}
+    .rows-table thead{display:none}
+    .rows-table tr{border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:10px}
+    .rows-table td{padding:4px 2px}
+    .rows-table td::before{content:attr(data-col);display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:3px}
+  }
+  .progress{margin:22px 0 0}
+  .progress .meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:15px;margin-bottom:8px}
+  .bar{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s ease}
+  @media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+  .formlist{list-style:none;padding:0;margin:12px 0}
+  .formlist li{
+    display:flex;gap:12px;align-items:baseline;padding:10px 2px;border-bottom:1px solid var(--line);margin:0;
+  }
+  .formlist .num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;
+    align-items:center;justify-content:center;background:var(--surface2);
+    border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--teal);
+    transform:translateY(7px);
+  }
+  @media (prefers-color-scheme: dark){.formlist .num{color:var(--gold)}}
+  .formlist .aud{color:var(--muted);font-size:14px}
+  .error{
+    display:none;background:color-mix(in srgb,var(--danger) 10%,var(--surface));
+    border:1px solid var(--danger);color:var(--danger);
+    border-radius:12px;padding:13px 16px;margin:18px 0 0;font-weight:600;
+  }
+  .error.show{display:block}
+  .nav{
+    margin-top:26px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    display:flex;gap:12px;flex-wrap:wrap;
+  }
+  button,.btn{
+    font:inherit;font-weight:700;min-height:52px;padding:13px 22px;border-radius:12px;
+    border:1px solid var(--teal);cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+  }
+  .primary{background:var(--teal);color:var(--teal-ink);flex:1 1 220px}
+  .ghost{background:var(--surface);color:var(--teal)}
+  @media (prefers-color-scheme: dark){.ghost{color:var(--ink)}}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .sigwrap{border:1px dashed var(--gold);border-radius:12px;background:#fff;overflow:hidden}
+  canvas#sig{display:block;width:100%;height:180px;touch-action:none;cursor:crosshair}
+  .sigrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+  .sigrow .hint{color:var(--muted);font-size:15px}
+  .small{font-size:15px;color:var(--muted)}
+  .sendbox{border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;background:var(--surface2)}
+  .sendbox h3{margin-top:0}
+  .email-line{
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0;
+  }
+  .email-line code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;
+    background:var(--surface);border:1px solid var(--line);border-radius:9px;
+    padding:11px 13px;word-break:break-all;flex:1 1 240px;
+  }
+  .send-actions{display:grid;gap:12px;margin-top:16px}
+  .send-actions .primary,.send-actions .ghost{width:100%}
+  .done-mark{
+    width:58px;height:58px;border-radius:50%;margin:0 auto 14px;
+    background:var(--surface2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;color:var(--ok);
+  }
+  .center{text-align:center}
+  footer{color:var(--muted);text-align:center;font-size:14px;margin-top:30px;padding:0 18px}
+  .hidden{display:none!important}
+  @media print{.nav,header.clinic .contact{display:none}body{background:#fff}.card{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<header class="clinic">
+  <h1>Dra. Valeria González Oliveras</h1>
+  <hr class="rule" />
+  <p class="spec">Medicina General · Emergencia · Medicina Estética</p>
+  <p class="contact">Carr. 156 Km 17.1, Bo. Quebrada Grande, Barranquitas, PR 00794<br />
+  <a href="tel:+17875166400">787-516-6400</a> · <a href="tel:+17878577000">787-857-7000</a></p>
+</header>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<footer>
+  <p>Si tiene una emergencia, llame al 911. Estos formularios no son para emergencias.</p>
+</footer>
+
+<!-- pdf-lib local (para rellenar los PDFs originales en el navegador del paciente) -->
+<script src="pdf-lib.min.js"></script>
+<script src="pdf-map.js"></script>
+<script src="pdf-fill.js"></script>
+<script>
+"use strict";
+var CLINIC_EMAIL = "serviciosprdravaleriagonzalez@gmail.com";
+var CLINIC_WHATSAPP = "17875166400";
+/* Entrega automática: el paquete completo se envía solo a la Doctora
+   (Apps Script "Intake Dra Valeria" — guarda en Drive y avisa por correo). */
+var INTAKE_URL = "https://script.google.com/macros/s/AKfycbyLHQeDFNYcEsn4_DRQK1ICVXtk0nCqDEq2NWZB6CE9shzNUNbmYIUvgoq-Fnk92-vq/exec";
+/* Cada formulario web -> su PDF original (en la carpeta pdfs/ junto a esta página).
+   El paciente llena el formulario web; el rellenador transcribe todo al PDF
+   original y la Doctora recibe ese PDF lleno por correo. */
+var FORM_PDF = {
+  1: "1_Consentimiento_HIPAA.pdf",
+  2: "2_Consentimiento_Fotografias.pdf",
+  3: "3_Historial_Medico.pdf",
+  4: "4_Politica_Citas_Pagos_Cancelaciones.pdf",
+  5: "5_Consentimiento_Comunicaciones.pdf",
+  7: "7_Cuidados_Posteriores.pdf",
+  8: "8_Consentimiento_Neuromoduladores_Xeomin.pdf",
+  9: "9_Consentimiento_Escleroterapia_Asclera.pdf",
+  10: "10_Consentimiento_Sueroterapia.pdf",
+  11: "11_Consentimiento_Manejo_de_Peso_GLP1.pdf",
+  12: "12_Consentimiento_Fillers_Bioestimuladores.pdf"
+};
+
+var consentChecks = [
+  {
+    kind: "checkbox",
+    id: "lei",
+    label:
+      "He leído este documento, entiendo el procedimiento, sus riesgos y alternativas, y tuve oportunidad de preguntar.",
+    required: true,
+  },
+];
+
+var FORMS = [
+  {
+    id: 1,
+    title: "Aviso de Privacidad y Consentimiento HIPAA",
+    subtitle: "Cómo protegemos y usamos su información de salud",
+    audience: "Para todo el mundo",
+    sections: [
+      {
+        fields: [
+          { kind: "date", id: "fecha_nacimiento", label: "Fecha de nacimiento", required: true },
+        ],
+      },
+      {
+        heading: "1. Qué protegemos y cómo lo usamos",
+        body: [
+          "Protegemos toda información que lo identifica y se relaciona con su salud (nombre, contacto, historial, medicamentos, fotos clínicas, pagos). La ley nos permite usarla y compartirla, sin autorización adicional, para: tratamiento (evaluarle, atenderle, coordinar con otros profesionales si es necesario); pago (cobrar y emitir recibos); funcionamiento de la oficina (calidad y administración); y cuando la ley lo exige (orden judicial, salud pública, o para evitar una amenaza seria a la salud o seguridad de alguien).",
+        ],
+      },
+      {
+        heading: "2. Lo que solo haremos con su permiso por escrito",
+        body: [
+          "Usar o publicar sus fotos/videos en redes sociales o anuncios (consentimiento aparte); compartir su información para mercadeo de terceros o venderla (nunca la vendemos); o cualquier otro uso no descrito aquí. Puede revocar un permiso por escrito en cualquier momento, sin afectar lo ya hecho antes de su solicitud.",
+        ],
+      },
+      {
+        heading: "3. Sus derechos",
+        body: [
+          "Usted tiene derecho a: ver y recibir copia de su expediente (respondemos en 30 días); pedir correcciones; pedir comunicaciones confidenciales o restricciones sobre el uso de su información; recibir una lista de a quién se la hemos compartido; recibir copia en papel de este aviso; y ser notificado(a) si ocurre una violación de seguridad.",
+        ],
+      },
+      {
+        heading: "4. Nuestras responsabilidades",
+        body: [
+          "Mantener la privacidad y seguridad de su información, seguir lo que dice este aviso, no usarla ni compartirla de otra forma sin su permiso por escrito, y entregarle la versión más reciente si la solicita.",
+        ],
+      },
+      {
+        heading: "5. Preguntas o quejas",
+        body: [
+          "Puede comunicarse con nuestra Oficial de Privacidad, la Dra. Valeria González Oliveras, por WhatsApp, llamada o correo (787-516-6400 / 787-857-7000 · valeriamgonzalez@outlook.com). También puede presentar una queja ante la Oficina de Derechos Civiles (OCR) del Departamento de Salud y Servicios Humanos de EE. UU. en www.hhs.gov/ocr/complaints o al 1-800-368-1019, protegido además por la Carta de Derechos del Paciente de Puerto Rico (Ley 194-2000). No habrá represalia por presentar una queja.",
+        ],
+      },
+      {
+        heading: "Acuse de recibo y consentimiento",
+        fields: [
+          {
+            kind: "checkbox",
+            id: "recibi_copia",
+            label:
+              "Recibí una copia de este Aviso de Prácticas de Privacidad, tuve la oportunidad de leerlo y hacer preguntas.",
+            required: true,
+          },
+          {
+            kind: "checkbox",
+            id: "consiento_uso",
+            label:
+              "Consiento que la Oficina use y comparta mi información de salud para tratamiento, pago y funcionamiento de la oficina.",
+            required: true,
+          },
+          {
+            kind: "rows",
+            id: "autorizados",
+            label: "Personas autorizadas a recibir información sobre mi cuidado (opcional)",
+            columns: ["Nombre", "Parentesco", "Teléfono"],
+            rowCount: 2,
+          },
+          {
+            kind: "checkbox",
+            id: "no_autorizo",
+            label: "No autorizo a la Oficina a compartir mi información con ninguna otra persona.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: "Consentimiento para Fotografías",
+    subtitle: "Fotos de antes y después, y autorización para compartirlas",
+    audience: "Para todo el mundo",
+    initials: true,
+    sections: [
+      {
+        heading: "Parte A · Fotos clínicas para mi expediente",
+        body: [
+          "La Dra. Valeria González Oliveras tomará fotografías del área tratada, antes y después de mi tratamiento, para evaluar mi caso, planificar y dar seguimiento. Pasan a formar parte de mi expediente médico, protegidas por HIPAA, y no se publicarán sin mi autorización en la Parte B.",
+        ],
+        fields: [
+          {
+            kind: "radio",
+            id: "parte_a",
+            label: "Fotos clínicas para mi expediente",
+            options: ["Sí autorizo", "No autorizo"],
+            required: true,
+          },
+        ],
+      },
+      {
+        heading: "Parte B · Compartir mis fotos con el público (opcional y voluntario)",
+        body: ["Mi decisión no afecta la calidad de mi atención, el precio ni mis citas."],
+        fields: [
+          {
+            kind: "radio",
+            id: "redes",
+            label: "Redes sociales, página web y correos de la Oficina",
+            options: ["Sí", "No"],
+            required: true,
+          },
+          {
+            kind: "radio",
+            id: "impresos",
+            label: "Materiales impresos, anuncios y videos/testimonios",
+            options: ["Sí", "No"],
+            required: true,
+          },
+          {
+            kind: "radio",
+            id: "rostro",
+            label: "Rostro",
+            options: ["Con mi rostro visible", "Sin mi rostro ni rasgos identificables"],
+            required: true,
+          },
+          {
+            kind: "radio",
+            id: "nombre_publico",
+            label: "Nombre",
+            options: ["Puede usar/etiquetar mi nombre", "Mantener mi nombre privado"],
+            required: true,
+          },
+        ],
+      },
+      {
+        heading: "Lo que debo saber",
+        bullets: [
+          "Es mi decisión, puedo cambiar de opinión y revocar por escrito en cualquier momento; esto no afecta lo ya compartido antes de mi solicitud.",
+          "Internet es público: una vez publicadas, otras personas pueden copiar o compartir las fotos, fuera del control de la Oficina.",
+          "No recibiré pago, y los resultados mostrados no son garantía de resultados iguales para mí.",
+        ],
+        fields: [
+          {
+            kind: "radio",
+            id: "vigencia",
+            label: "Vigencia de esta autorización",
+            options: ["Válido por 2 años desde mi firma", "Hasta la fecha indicada abajo"],
+            required: true,
+          },
+          { kind: "date", id: "vigencia_hasta", label: "Hasta esta fecha (si aplica)" },
+        ],
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "Historial Médico",
+    subtitle: "Su información nos ayuda a cuidarle con seguridad",
+    audience: "Para todo el mundo",
+    sections: [
+      {
+        heading: "1. Datos del paciente",
+        fields: [
+          { kind: "date", id: "fecha_nacimiento", label: "Fecha de nacimiento", required: true },
+          { kind: "text", id: "edad", label: "Edad", required: true },
+          { kind: "tel", id: "telefono", label: "Teléfono", required: true },
+          { kind: "email", id: "correo", label: "Correo electrónico" },
+          {
+            kind: "text",
+            id: "contacto_emergencia",
+            label: "Contacto de emergencia (nombre y teléfono)",
+            required: true,
+          },
+          { kind: "text", id: "motivo_visita", label: "Motivo de su visita", required: true },
+        ],
+      },
+      {
+        heading: "2. Condiciones médicas · Marque las que tiene o ha tenido",
+        fields: [
+          {
+            kind: "checks",
+            id: "condiciones",
+            label: "Condiciones",
+            options: [
+              "Presión alta",
+              "Colesterol alto",
+              "Ovario poliquístico",
+              "Diabetes",
+              "Sangra con facilidad",
+              "Herpes labial",
+              "Enf. del corazón",
+              "Autoinmune (lupus, AR)",
+              "Queloides / cicatrización",
+              "Tiroides",
+              "Defensas bajas",
+              "Asma / respiratorio",
+              "Convulsiones",
+              "Enf. renal o hepática",
+              "Depresión / ansiedad",
+              "Ninguna",
+            ],
+            required: true,
+          },
+          { kind: "text", id: "cancer_detalle", label: "Cáncer (tipo, si aplica)" },
+          { kind: "text", id: "otra_condicion", label: "Otra condición (si aplica)" },
+          {
+            kind: "textarea",
+            id: "condiciones_detalles",
+            label: "Detalles (año, tratamiento actual, comentarios)",
+          },
+        ],
+      },
+      {
+        heading: "3. Cirugías y tratamientos estéticos previos",
+        fields: [
+          {
+            kind: "rows",
+            id: "cirugias",
+            label: "Operaciones o tratamientos previos",
+            columns: ["Operación o tratamiento", "Año", "Comentarios"],
+            rowCount: 3,
+          },
+        ],
+      },
+      {
+        heading:
+          "4. Medicamentos de uso diario (incluya vitaminas, suplementos, anticonceptivos)",
+        fields: [
+          {
+            kind: "rows",
+            id: "medicamentos",
+            label: "Medicamentos y suplementos",
+            columns: ["Medicamento / suplemento", "Dosis", "Frecuencia"],
+            rowCount: 4,
+          },
+          {
+            kind: "radio",
+            id: "anticoagulante",
+            label: "¿Usa aspirina, antiinflamatorio o anticoagulante?",
+            options: ["Sí, uso aspirina, antiinflamatorio o anticoagulante", "Ninguno de estos"],
+            required: true,
+          },
+        ],
+      },
+      {
+        heading: "5. Alergias",
+        fields: [
+          {
+            kind: "checkbox",
+            id: "sin_alergias",
+            label: "No tengo alergias conocidas.",
+          },
+          {
+            kind: "rows",
+            id: "alergias",
+            label: "Alergias (si no marcó la casilla anterior)",
+            columns: ["Alérgico(a) a (medicamento, alimento, látex, anestésico, otro)", "Reacción que le causa"],
+            rowCount: 3,
+          },
+        ],
+      },
+      {
+        heading: "6. Otras preguntas importantes",
+        fields: [
+          {
+            kind: "radio",
+            id: "embarazo",
+            label: "¿Está embarazada, intenta estarlo, o está lactando?",
+            options: ["Sí", "No"],
+            required: true,
+          },
+          {
+            kind: "radio",
+            id: "fuma",
+            label: "¿Fuma o usa vapeadores?",
+            options: ["Sí", "No"],
+            required: true,
+          },
+          {
+            kind: "radio",
+            id: "isotretinoina",
+            label: "¿Ha usado isotretinoína (Accutane) en los últimos 6 meses?",
+            options: ["Sí", "No"],
+            required: true,
+          },
+          {
+            kind: "radio",
+            id: "infeccion",
+            label: "¿Tiene fiebre o infección activa hoy?",
+            options: ["Sí", "No"],
+            required: true,
+          },
+          {
+            kind: "radio",
+            id: "reaccion_previa",
+            label: "¿Reacción adversa previa a un tratamiento estético/inyección?",
+            options: ["Sí", "No"],
+            required: true,
+          },
+        ],
+      },
+      {
+        heading: "7. Declaración y firma",
+        body: [
+          "Certifico que esta información es verdadera y completa. Me comprometo a informar cualquier cambio en mi salud, medicamentos o embarazo antes de cada tratamiento.",
+        ],
+        fields: [
+          {
+            kind: "checkbox",
+            id: "certifico",
+            label: "Certifico que esta información es verdadera y completa.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: "Política de Citas, Pagos y Cancelaciones",
+    subtitle: "Para que su experiencia sea cómoda y ordenada",
+    audience: "Para todo el mundo",
+    sections: [
+      {
+        heading: "1. Citas y puntualidad",
+        body: [
+          "Agende por WhatsApp, DM o llamada. Su cita queda confirmada cuando le respondemos con fecha y hora. Llegue 10 minutos antes; con más de 15 minutos de retraso, podríamos reprogramar para atender con calidad a los demás pacientes.",
+        ],
+      },
+      {
+        heading: "2. Cambios y cancelaciones",
+        bullets: [
+          "Avise con al menos 24 horas de anticipación si necesita cambiar o cancelar.",
+          "Cancelaciones con menos de 24 horas, o no presentarse sin avisar, generan un cargo del 25 % del servicio reservado.",
+          "Ante una emergencia de salud, hablemos: evaluamos su caso con comprensión.",
+        ],
+      },
+      {
+        heading: "3. Depósitos y pagos",
+        bullets: [
+          "Algunos servicios requieren depósito para reservar el espacio; se descuenta del total. Si cancela con 24+ horas, se puede mover a una nueva fecha; con menos, no es reembolsable.",
+          "El pago se realiza el día del servicio; aceptamos efectivo, tarjeta y ATH Móvil. Siempre le informamos el costo antes de comenzar, y le entregamos un recibo.",
+        ],
+      },
+      {
+        heading: "4. Ofertas, reembolsos y certificados",
+        body: [
+          "Las ofertas especiales son válidas solo en las fechas indicadas, sujetas a evaluación médica y disponibilidad. Por la naturaleza de los tratamientos médicos, los servicios ya realizados no son reembolsables; si la Dra. decide no realizar un tratamiento por razones médicas, se acredita o devuelve lo pagado por ese servicio. Los certificados de regalo se rigen por sus propios términos y requieren evaluación médica previa.",
+        ],
+      },
+      {
+        heading: "Aceptación",
+        body: ["He leído y entiendo esta política y estoy de acuerdo con ella."],
+        fields: [
+          {
+            kind: "checkbox",
+            id: "acepto",
+            label: "He leído y entiendo esta política y estoy de acuerdo con ella.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 5,
+    title: "Consentimiento de Comunicaciones",
+    subtitle: "Díganos cómo prefiere que nos comuniquemos con usted",
+    audience: "Para todo el mundo",
+    sections: [
+      {
+        fields: [
+          { kind: "tel", id: "telefono_whatsapp", label: "Teléfono / WhatsApp", required: true },
+          { kind: "email", id: "correo", label: "Correo electrónico" },
+        ],
+      },
+      {
+        heading: "1. ¿Cómo prefiere que le contactemos? (Marque todos los que autoriza)",
+        fields: [
+          {
+            kind: "checks",
+            id: "canales",
+            label: "Canales autorizados",
+            options: [
+              "Llamada",
+              "Texto (SMS)",
+              "WhatsApp",
+              "Correo electrónico",
+              "DM por redes sociales",
+            ],
+            required: true,
+          },
+        ],
+      },
+      {
+        heading: "2. ¿Para qué podemos contactarle?",
+        fields: [
+          {
+            kind: "checks",
+            id: "propositos",
+            label: "Propósitos autorizados",
+            options: [
+              "Citas: recordatorios, confirmaciones y cambios.",
+              "Seguimiento y administrativo: cómo se siente, recibos, documentos.",
+              "Promociones y noticias (opcional): ofertas y novedades. No es requisito para recibir servicios.",
+            ],
+            required: true,
+          },
+        ],
+      },
+      {
+        heading: "Lo que debo saber",
+        bullets: [
+          "Texto, WhatsApp, correo y redes no siempre son seguros; al marcar estas opciones acepto ese riesgo y evitaré enviar datos muy sensibles por estos medios.",
+          "No son para emergencias — esos mensajes no se revisan de inmediato; en una emergencia llamaré al 911.",
+          "Puedo cambiar de opinión en cualquier momento, avisando a la Oficina o respondiendo \"BAJA\"/\"STOP\" a un mensaje promocional, sin afectar mi atención.",
+        ],
+        fields: [
+          {
+            kind: "checkbox",
+            id: "entiendo",
+            label: "Entiendo lo anterior y autorizo las comunicaciones marcadas.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 7,
+    title: "Cuidados Después de su Tratamiento",
+    subtitle: "Guía general para su recuperación",
+    audience: "Pacientes de Botox",
+    sections: [
+      {
+        body: [
+          "Esta guía explica qué es normal y cómo cuidarse. Si su tratamiento tiene instrucciones específicas, esas tienen prioridad.",
+        ],
+        fields: [
+          {
+            kind: "text",
+            id: "tratamiento_realizado",
+            label: "Tratamiento realizado",
+            placeholder: "Ej.: Botox (Xeomin)",
+          },
+        ],
+      },
+      {
+        heading: "Lo que es normal",
+        body: [
+          "Enrojecimiento, sensibilidad o ligera hinchazón; pequeños puntos o moretones en los sitios de inyección; resultados graduales que pueden tardar días o semanas.",
+        ],
+      },
+      {
+        heading: "Las primeras 24 horas",
+        bullets: [
+          "No toque, frote ni masajee el área, a menos que se le indique.",
+          "Evite ejercicio intenso, sauna, baños calientes, sol directo y alcohol.",
+          "Si hay hinchazón, aplique compresa fría envuelta en un paño, 10 minutos a la vez (nunca hielo directo).",
+          "Para molestias, acetaminofén (Tylenol) si no es alérgico(a); evite aspirina/ibuprofeno 24-48 horas (aumentan moretones).",
+        ],
+      },
+      {
+        heading: "Todos los días",
+        body: [
+          "Use protector solar (SPF 30+), limite el sol directo, tome suficiente agua y mantenga la piel limpia e hidratada.",
+        ],
+      },
+      {
+        heading: "Llámenos o escríbanos si nota",
+        bullets: [
+          "Fiebre de 100.4 °F (38 °C) o más.",
+          "Enrojecimiento, dolor o hinchazón que aumentan después de 48 horas, o secreción/pus.",
+          "Bultos duros, dolorosos, o que no mejoran.",
+          "Piel muy pálida, blanca o grisácea, o dolor intenso e inusual — comuníquese de inmediato.",
+        ],
+        body: [
+          "Emergencia: llame al 911 o vaya a la sala de emergencias más cercana si tiene dificultad para respirar, hinchazón de labios/lengua/garganta, dolor de pecho, mareo intenso o desmayo. Luego, avísenos.",
+        ],
+      },
+      {
+        heading: "Instrucciones adicionales para usted",
+        fields: [
+          {
+            kind: "textarea",
+            id: "instrucciones_adicionales",
+            label: "Instrucciones adicionales (las completa la oficina si aplica)",
+          },
+          {
+            kind: "checkbox",
+            id: "recibi_guia",
+            label: "Recibí y leí esta guía de cuidados posteriores a mi tratamiento.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 8,
+    title: "Consentimiento · Neuromoduladores",
+    subtitle: "Tratamiento con Xeomin® (incobotulinumtoxinA)",
+    audience: "Pacientes de Botox",
+    initials: true,
+    doctorDeclaration:
+      "Declaración de la Dra.: expliqué el procedimiento, el producto, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
+    sections: [
+      {
+        heading: "1. Qué es",
+        body: [
+          "Xeomin® es una toxina botulínica tipo A que se inyecta en músculos específicos para relajarlos temporalmente y suavizar líneas de expresión (frente, entrecejo, patas de gallo, entre otras). No elimina arrugas en reposo ya marcadas en la piel.",
+        ],
+      },
+      {
+        heading: "2. Área(s) tratada(s) — lo completa la oficina el día del tratamiento",
+        fields: [
+          {
+            kind: "rows",
+            id: "areas",
+            label: "Áreas (Entrecejo/glabela, Frente, Patas de gallo, Otra)",
+            columns: ["Área", "Unidades", "¿Se trató? (Sí/No)"],
+            rowCount: 4,
+          },
+        ],
+      },
+      {
+        heading: "3. Confirmo que",
+        body: [
+          "No tengo alergia conocida a la toxina botulínica o sus componentes; no tengo una enfermedad neuromuscular (miastenia gravis, ELA, síndrome de Eaton-Lambert); no estoy embarazada ni lactando; e informé mis medicamentos (incluyendo relajantes musculares o antibióticos tipo aminoglucósido).",
+        ],
+        fields: [
+          {
+            kind: "checkbox",
+            id: "confirmo",
+            label: "Confirmo lo anterior.",
+            required: true,
+          },
+        ],
+      },
+      {
+        heading: "4. Riesgos y efectos secundarios",
+        body: [
+          "Comunes: dolor, moretón o enrojecimiento en el sitio de inyección; dolor de cabeza leve; sensación de pesadez temporal en el área.",
+          "Menos comunes: asimetría; caída temporal del párpado o la ceja (ptosis); hinchazón; síntomas parecidos a gripe.",
+          "Raras pero serias: reacción alérgica severa; difusión del efecto de la toxina más allá del área tratada, que muy raramente puede causar debilidad muscular generalizada, dificultad para tragar, hablar o respirar — requiere atención médica inmediata.",
+          "No recomendable si tengo: alergia a la toxina botulínica, infección activa en el área, enfermedad neuromuscular, o si estoy embarazada/lactando sin autorización médica.",
+        ],
+      },
+      {
+        heading: "5. Resultados y cuidados",
+        body: [
+          "El efecto inicia en 3-7 días, con resultado máximo a las 2 semanas, y dura aproximadamente 3-4 meses; podría necesitar retoque. Evite frotar o masajear el área, acostarse boca abajo, o hacer ejercicio intenso en las 4 horas siguientes; manténgase en posición vertical ese tiempo.",
+        ],
+      },
+      {
+        heading: "6. Alternativas",
+        body: [
+          "Rellenos dérmicos, tratamientos tópicos/láser para líneas de expresión, o no tratar.",
+        ],
+      },
+      {
+        heading: "Confirmación y consentimiento",
+        fields: [
+          ...consentChecks,
+          {
+            kind: "checkbox",
+            id: "consiento",
+            label:
+              "Doy mi consentimiento para recibir tratamiento con Xeomin, de manera libre y voluntaria.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 9,
+    title: "Consentimiento · Escleroterapia",
+    subtitle: "Tratamiento con Asclera® (polidocanol) 0.5% y 1%",
+    audience: "Pacientes de escleroterapia",
+    initials: true,
+    doctorDeclaration:
+      "Declaración de la Dra.: expliqué el procedimiento, el producto, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
+    sections: [
+      {
+        heading: "1. Qué es",
+        body: [
+          "Se inyecta Asclera® (polidocanol) en la vena; irrita su pared y el cuerpo la absorbe con el tiempo. 0.5% para arañitas finas, 1% para venas reticulares (más grandes). Puede usarse una, la otra, o ambas.",
+        ],
+      },
+      {
+        heading: "2. Área(s) y concentración — lo completa la oficina el día del tratamiento",
+        fields: [
+          {
+            kind: "rows",
+            id: "areas",
+            label: "Áreas (Pierna derecha, Pierna izquierda)",
+            columns: ["Área", "Concentración (Asclera 0.5% / 1%)", "¿Se usó? (Sí/No)"],
+            rowCount: 2,
+          },
+        ],
+      },
+      {
+        heading: "3. Confirmo que",
+        body: [
+          "He informado a la Oficina mis medicamentos (incl. anticoagulantes), si estoy embarazada/lactando, y si tengo antecedentes de coágulos, flebitis, problemas de circulación o alergia al polidocanol.",
+        ],
+        fields: [
+          { kind: "checkbox", id: "confirmo", label: "Confirmo lo anterior.", required: true },
+        ],
+      },
+      {
+        heading: "4. Riesgos",
+        body: [
+          "Comunes: moretones, enrojecimiento, picazón o ardor; manchas marrón (hiperpigmentación) que suelen aclarar en meses, raramente permanentes; nuevas arañitas finas (\"matting\").",
+          "Menos comunes: úlcera si el medicamento sale de la vena; flebitis; reacción alérgica (rara vez severa).",
+          "Raras pero serias: coágulo en vena profunda o, muy raramente, embolia pulmonar; alteraciones visuales o migraña pasajera; lesión de nervio, usualmente temporal.",
+          "No recomendable si tengo: alergia al polidocanol, coágulo/flebitis activa, infección de piel en el área, enfermedad arterial periférica severa, o reposo prolongado.",
+        ],
+      },
+      {
+        heading: "5. Resultados y cuidados",
+        body: [
+          "Resultado gradual (3-6 semanas arañitas finas; hasta 3-4 meses reticulares); común necesitar más de una sesión; no cura la tendencia a formar nuevas venitas. Podría necesitar medias de compresión 24-72+ horas; evite sol directo, calor extremo y vuelos/viajes largos en el área las primeras semanas.",
+        ],
+      },
+      {
+        heading: "6. Alternativas",
+        body: [
+          "Medias de compresión sin inyecciones, láser, cirugía para venas más grandes, o no tratar.",
+        ],
+      },
+      {
+        heading: "Confirmación y consentimiento",
+        fields: [
+          ...consentChecks,
+          {
+            kind: "checkbox",
+            id: "consiento",
+            label:
+              "Doy mi consentimiento para recibir escleroterapia con Asclera 0.5% y/o 1%, de manera libre y voluntaria.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 10,
+    title: "Consentimiento · Sueroterapia",
+    subtitle: "Infusiones intravenosas de vitaminas y minerales",
+    audience: "Pacientes de sueros",
+    initials: true,
+    doctorDeclaration:
+      "Declaración de la Dra.: expliqué el procedimiento, los ingredientes, los riesgos y lo que puede esperar, y respondí sus preguntas.",
+    sections: [
+      {
+        heading: "1. Qué es",
+        body: [
+          "Administración de líquidos, vitaminas y minerales directo en la vena para absorción más rápida. Fines de bienestar (hidratación, energía, inmunidad); no es tratamiento ni cura de ninguna enfermedad.",
+        ],
+      },
+      {
+        heading: "2. Ingredientes que podría recibir — lo completa la oficina el día del tratamiento",
+        body: [
+          "Complejo de Vitaminas B · Mineral Blend · Vitamina C · Biotina · Magnesio · Zinc · NAD+",
+        ],
+        fields: [
+          {
+            kind: "rows",
+            id: "ingredientes",
+            label: "Ingredientes de hoy",
+            columns: ["Ingrediente", "¿Incluido hoy? (Sí/No)", "Dosis"],
+            rowCount: 7,
+          },
+        ],
+      },
+      {
+        heading: "3. Confirmo que",
+        body: [
+          "No tengo alergia a estos ingredientes; no tengo enfermedad renal/cardíaca, deficiencia de G6PD ni diálisis (relevante para dosis altas de Vit. C y Magnesio), o lo discutí con la Dra.; no estoy embarazada/lactando sin discutirlo; informé mis medicamentos y condiciones.",
+        ],
+        fields: [
+          { kind: "checkbox", id: "confirmo", label: "Confirmo lo anterior.", required: true },
+        ],
+      },
+      {
+        heading: "4. Riesgos",
+        body: [
+          "Comunes: dolor/moretón en el sitio; frío, sabor metálico o calor pasajero; orinar más.",
+          "Menos comunes: mareo; náusea; flebitis; infiltración (salida del líquido de la vena).",
+          "Con NAD+: puede causar calambres, opresión en el pecho, palpitaciones o rubor; mejora al bajar la velocidad del goteo.",
+          "Raras pero serias: anafilaxia, infección en el sitio, desbalance de electrolitos, o sobrecarga de líquido en problemas cardíacos/renales.",
+        ],
+      },
+      {
+        heading: "5. Lo que debo saber",
+        body: [
+          "La biotina puede alterar pruebas de laboratorio (tiroides, troponina); informaré a cualquier médico que la recibí recientemente, antes de análisis de sangre. Los beneficios varían de persona a persona y no están garantizados.",
+        ],
+      },
+      {
+        heading: "6. No recomendable si tengo",
+        body: [
+          "Enfermedad renal/cardíaca severa, deficiencia de G6PD (dosis altas de Vit. C), alergia a algún componente, o desbalance de electrolitos sin evaluar.",
+        ],
+      },
+      {
+        heading: "Confirmación y consentimiento",
+        fields: [
+          {
+            kind: "checkbox",
+            id: "lei",
+            label:
+              "He leído este documento, entiendo que no sustituye un tratamiento médico, y tuve oportunidad de preguntar.",
+            required: true,
+          },
+          {
+            kind: "checkbox",
+            id: "consiento",
+            label:
+              "Doy mi consentimiento para recibir la infusión intravenosa descrita, de manera libre y voluntaria.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 11,
+    title: "Consentimiento · Manejo de Peso",
+    subtitle: "Programa integral con agonistas de GLP-1 (Semaglutide y/o Tirzepatide)",
+    audience: "Pacientes de manejo de peso",
+    initials: true,
+    doctorDeclaration:
+      "Declaración de la Dra.: expliqué el programa, los medicamentos, los riesgos, contraindicaciones y resultados esperados, y respondí sus preguntas.",
+    sections: [
+      {
+        heading: "1. Qué es",
+        body: [
+          "Semaglutide y Tirzepatide son medicamentos inyectables (agonistas de GLP-1, y GLP-1/GIP en el caso de tirzepatide) que reducen el apetito y enlentecen el vaciado del estómago, ayudando a comer menos y perder peso. Forman parte de un programa integral que incluye evaluación médica, plan nutricional y seguimiento; no sustituyen una alimentación saludable ni el ejercicio.",
+        ],
+        fields: [
+          {
+            kind: "checks",
+            id: "medicamento",
+            label: "Medicamento indicado",
+            options: ["Semaglutide", "Tirzepatide"],
+          },
+        ],
+      },
+      {
+        heading: "2. Confirmo que no tengo (o lo discutí con la Dra.)",
+        bullets: [
+          "Historial personal o familiar de carcinoma medular de tiroides o síndrome de neoplasia endocrina múltiple tipo 2 (MEN 2).",
+          "Antecedente de pancreatitis, enfermedad severa de la vesícula biliar, o enfermedad gastrointestinal severa.",
+          "Estoy embarazada, intento estarlo o estoy lactando (debo descontinuar antes de buscar embarazo, según indique la Dra.).",
+          "Alergia conocida a semaglutide, tirzepatide o sus componentes.",
+        ],
+        fields: [
+          { kind: "checkbox", id: "confirmo", label: "Confirmo lo anterior.", required: true },
+        ],
+      },
+      {
+        heading: "3. Riesgos y efectos secundarios",
+        body: [
+          "Comunes: náusea, vómito, diarrea, estreñimiento, dolor abdominal, reflujo; reacción en el sitio de inyección; fatiga.",
+          "Menos comunes: deshidratación por los síntomas gastrointestinales; bajones de azúcar (hipoglucemia), especialmente si uso otros medicamentos para diabetes; cálculos o problemas de la vesícula biliar.",
+          "Raras pero serias: pancreatitis aguda; reacción alérgica severa; en estudios con animales, estos medicamentos causaron tumores de tiroides — no confirmado en humanos, pero por eso están contraindicados si tengo antecedente personal/familiar de carcinoma medular de tiroides o MEN 2. También se han reportado cambios en el ánimo; avisaré si noto pensamientos de autolesión.",
+        ],
+      },
+      {
+        heading: "4. Lo que debo saber",
+        bullets: [
+          "Los resultados varían y dependen de seguir el plan nutricional y de actividad física indicado. El peso puede recuperarse si descontinúo el tratamiento sin mantener los cambios de estilo de vida.",
+          "Requiero seguimiento médico periódico para ajustar la dosis y monitorear mi progreso y tolerancia.",
+          "Recibiré instrucciones de auto-inyección y almacenamiento del medicamento antes de usarlo en casa.",
+        ],
+      },
+      {
+        heading: "5. Alternativas",
+        body: [
+          "Manejo de peso solo con dieta y ejercicio, otros medicamentos para pérdida de peso, cirugía bariátrica (casos seleccionados), o no recibir tratamiento farmacológico.",
+        ],
+      },
+      {
+        heading: "Confirmación y consentimiento",
+        fields: [
+          {
+            kind: "checkbox",
+            id: "lei",
+            label:
+              "He leído este documento, entiendo el tratamiento, sus riesgos, contraindicaciones y alternativas, y tuve oportunidad de preguntar.",
+            required: true,
+          },
+          {
+            kind: "checkbox",
+            id: "consiento",
+            label:
+              "Doy mi consentimiento para participar en este programa de manejo de peso, de manera libre y voluntaria.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 12,
+    title: "Consentimiento · Rellenos y Bioestimuladores",
+    subtitle: "Tratamiento con Belotero Balance® y/o Radiesse®",
+    audience: "Pacientes de fillers",
+    initials: true,
+    doctorDeclaration:
+      "Declaración de la Dra.: expliqué el procedimiento, los productos, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
+    sections: [
+      {
+        heading: "1. Qué es",
+        body: [
+          "Belotero Balance® (ácido hialurónico) y Radiesse® (calcium hydroxyapatite) son rellenos inyectables que devuelven volumen, suavizan surcos y definen rasgos. Radiesse además estimula la propia producción de colágeno (bioestimulación).",
+        ],
+        fields: [
+          {
+            kind: "rows",
+            id: "areas",
+            label: "Áreas tratadas — lo completa la oficina el día del tratamiento",
+            columns: ["Área", "Producto (Belotero / Radiesse)", "¿Se usó? (Sí/No)"],
+            rowCount: 2,
+          },
+        ],
+      },
+      {
+        heading: "2. Confirmo que",
+        body: [
+          "No tengo alergia conocida a estos productos ni a la lidocaína; no tengo infección activa de piel en el área; informé a la Oficina si uso anticoagulantes, aspirina o tengo tendencia a cicatrices queloides; y no estoy embarazada/lactando sin discutirlo con la Dra.",
+        ],
+        fields: [
+          { kind: "checkbox", id: "confirmo", label: "Confirmo lo anterior.", required: true },
+        ],
+      },
+      {
+        heading: "3. Riesgos y efectos secundarios",
+        body: [
+          "Comunes: hinchazón, moretones, enrojecimiento o sensibilidad; pequeños bultos que suelen mejorar con masaje o en días/semanas.",
+          "Menos comunes: asimetría; infección; reacción alérgica; nódulos o granulomas de aparición tardía (más descritos con bioestimuladores como Radiesse).",
+          "Raras pero serias: oclusión vascular — si el producto entra a un vaso sanguíneo, puede causar daño o muerte del tejido de la piel y, muy raramente si ocurre cerca de los ojos, pérdida de visión. Es una complicación rara pero seria; la Dra. toma medidas para prevenirla y sabe reconocerla y tratarla de inmediato.",
+          "No recomendable si tengo: infección activa en el área, alergia a los componentes, o un trastorno de coagulación no controlado.",
+        ],
+      },
+      {
+        heading: "4. Resultados y cuidados",
+        body: [
+          "Resultado visible de inmediato, que se asienta en ~2 semanas. Belotero dura aproximadamente 6-12 meses; Radiesse, 12 meses o más. Evite maquillaje el mismo día, calor/frío extremo, ejercicio intenso 24 horas, y tratamientos dentales o faciales por 2 semanas. Puede aplicar hielo si hay hinchazón.",
+        ],
+      },
+      {
+        heading: "5. Alternativas",
+        body: [
+          "Neuromoduladores (para líneas dinámicas), bioestimuladores de colágeno, o no recibir tratamiento.",
+        ],
+      },
+      {
+        heading: "Confirmación y consentimiento",
+        fields: [
+          ...consentChecks,
+          {
+            kind: "checkbox",
+            id: "consiento",
+            label:
+              "Doy mi consentimiento para recibir tratamiento con Belotero Balance y/o Radiesse, de manera libre y voluntaria.",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+];
+
+
+
+/* ---------- Estado (solo en esta sesión; nada se guarda en el teléfono) ---------- */
+var SERVICES = [
+  { id:"botox", label:"Botox (neuromoduladores)", desc:"Formularios 1–5, 7 y 8", forms:[7,8] },
+  { id:"escleroterapia", label:"Escleroterapia", desc:"Formularios 1–5 y 9", forms:[9] },
+  { id:"sueros", label:"Sueros (sueroterapia)", desc:"Formularios 1–5 y 10", forms:[10] },
+  { id:"peso", label:"Manejo de peso (GLP-1)", desc:"Formularios 1–5 y 11", forms:[11] },
+  { id:"fillers", label:"Fillers / bioestimuladores", desc:"Formularios 1–5 y 12", forms:[12] },
+  { id:"general", label:"General / otro servicio", desc:"Solo formularios 1–5", forms:[] }
+];
+var BASE_FORMS = [1,2,3,4,5];
+
+var state = {
+  step: "start",           // start | form | sign | send
+  patient: { name:"", phone:"", apptDate:"", apptTime:"", services:[], payMethod:"", athCode:"" },
+  shared: { dob:"", phone:"", email:"" },  // datos que se repiten entre formularios
+  formIds: [],
+  formIndex: 0,
+  answers: {},             // formId -> { fieldId: value }
+  signatureName: "",
+  signatureImage: "",
+  signedAt: ""
+};
+
+// Datos que se repiten entre formularios (fecha de nacimiento, teléfono, correo):
+// si el paciente los escribe una vez, se pasan solos a los demás formularios.
+var SHARED_FIELDS = {
+  "fecha_nacimiento": "dob",
+  "telefono": "phone",
+  "telefono_whatsapp": "phone",
+  "correo": "email"
+};
+
+var app = document.getElementById("app");
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function formById(id){ for (var i=0;i<FORMS.length;i++) if (FORMS[i].id===id) return FORMS[i]; return null; }
+function serviceLabel(id){ for (var i=0;i<SERVICES.length;i++) if (SERVICES[i].id===id) return SERVICES[i].label; return id; }
+function selectedFormIds(){
+  var ids = BASE_FORMS.slice();
+  state.patient.services.forEach(function(sid){
+    SERVICES.forEach(function(s){ if (s.id===sid) s.forms.forEach(function(f){ if (ids.indexOf(f)<0) ids.push(f); }); });
+  });
+  return ids.sort(function(a,b){ return a-b; });
+}
+function apptText(){
+  var p = state.patient, parts = [];
+  if (p.apptDate){
+    var d = new Date(p.apptDate + "T12:00:00");
+    if (!isNaN(d)) parts.push(d.toLocaleDateString("es-PR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
+    else parts.push(p.apptDate);
+  }
+  if (p.apptTime){
+    var t = new Date("2000-01-01T" + p.apptTime + ":00");
+    if (!isNaN(t)) parts.push(t.toLocaleTimeString("es-PR",{hour:"numeric",minute:"2-digit"}));
+  }
+  return parts.join(" · ");
+}
+function payMethodText(){
+  var p = state.patient;
+  if (p.payMethod === "ath") return "Depósito de $50: enviado por ATH Móvil. Código de confirmación: " + (p.athCode || "—") + ".";
+  if (p.payMethod === "tarjeta") return "Depósito de $50: el paciente pagará presencialmente vía tarjeta de crédito o débito.";
+  if (p.payMethod === "efectivo") return "Depósito de $50: el paciente pagará en efectivo presencialmente en la cita.";
+  return "Depósito de $50: sin confirmar.";
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"auto"}); }
+function showError(msg){
+  var e = document.getElementById("err");
+  if (!e) return;
+  e.textContent = msg; e.classList.add("show");
+  e.scrollIntoView({block:"center"});
+}
+function progressHtml(current, total, label){
+  var pct = total ? Math.round((current/total)*100) : 0;
+  return '<div class="progress"><div class="meta"><span>'+esc(label)+'</span><span>'+current+' de '+total+'</span></div>'+
+         '<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div></div>';
+}
+
+/* ---------- Paso 1: datos y servicio ---------- */
+function renderStart(){
+  state.step = "start";
+  var p = state.patient;
+  if (state.shared.phone) p.phone = state.shared.phone;
+  var svc = SERVICES.map(function(s){
+    var checked = p.services.indexOf(s.id) >= 0 ? " checked" : "";
+    return '<label class="choice"><input type="checkbox" name="service" value="'+s.id+'"'+checked+' />'+
+      '<span><span class="t">'+esc(s.label)+'</span><span class="d">'+esc(s.desc)+'</span></span></label>';
+  }).join("");
+  app.innerHTML =
+    '<section class="card">'+
+      '<h2>Formularios de su cita</h2>'+
+      '<p class="sub">Complete y firme sus formularios antes de su visita.</p>'+
+      '<div class="notice">Este enlace se le envía <strong>después de confirmar su cita y enviar los $50</strong> de depósito. '+
+      'Al terminar, sus formularios firmados se envían a la Doctora al correo de la clínica.</div>'+
+      '<label class="flabel" for="p-name">Nombre completo del paciente <span class="req">*</span></label>'+
+      '<input type="text" id="p-name" autocomplete="name" value="'+esc(p.name)+'" placeholder="Nombre y apellidos" />'+
+      '<label class="flabel" for="p-phone">Teléfono / WhatsApp <span class="req">*</span></label>'+
+      '<input type="tel" id="p-phone" autocomplete="tel" inputmode="tel" value="'+esc(p.phone)+'" placeholder="787-000-0000" />'+
+      '<div class="grid2">'+
+        '<div><label class="flabel" for="p-date">Fecha de su cita</label>'+
+        '<input type="date" id="p-date" value="'+esc(p.apptDate)+'" /></div>'+
+        '<div><label class="flabel" for="p-time">Hora de su cita</label>'+
+        '<input type="time" id="p-time" value="'+esc(p.apptTime)+'" /></div>'+
+      '</div>'+
+      '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">¿Para qué servicio es su cita? <span class="req">*</span></span>'+
+      '<p class="small" style="margin:0 0 8px">Marque todos los que apliquen. Solo le saldrán los formularios de su servicio.</p>'+
+      svc+
+      '<div id="form-preview"></div>'+
+      '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">Depósito de $50 <span class="req">*</span></span>'+
+      '<p class="small" style="margin:0 0 8px">Confirme que su cita está confirmada y elija cómo pagará los $50 de depósito.</p>'+
+      '<label class="choice"><input type="radio" name="paymethod" value="ath"'+(p.payMethod==="ath"?" checked":"")+' />'+
+      '<span><span class="t">Ya envié los $50 por ATH Móvil.</span></span></label>'+
+      '<div id="ath-code-box" style="display:'+(p.payMethod==="ath"?"block":"none")+';margin:2px 0 10px 34px">'+
+      '<label class="flabel" for="p-athcode">Código de confirmación de ATH Móvil <span class="req">*</span></label>'+
+      '<input type="text" id="p-athcode" inputmode="numeric" autocomplete="off" value="'+esc(p.athCode)+'" placeholder="Escriba el código de confirmación" /></div>'+
+      '<label class="choice"><input type="radio" name="paymethod" value="tarjeta"'+(p.payMethod==="tarjeta"?" checked":"")+' />'+
+      '<span><span class="t">Voy a pagar presencialmente vía tarjeta de crédito o débito.</span></span></label>'+
+      '<label class="choice"><input type="radio" name="paymethod" value="efectivo"'+(p.payMethod==="efectivo"?" checked":"")+' />'+
+      '<span><span class="t">Voy a pagar en efectivo presencialmente en la cita.</span></span></label>'+
+      '<div class="error" id="err" role="alert"></div>'+
+      '<div class="nav"><button type="button" class="primary" id="btn-start">Comenzar mis formularios</button></div>'+
+    '</section>';
+  function preview(){
+    readStart(false);
+    var box = document.getElementById("form-preview");
+    if (!state.patient.services.length){ box.innerHTML = ""; return; }
+    var ids = selectedFormIds();
+    box.innerHTML = '<h3>Formularios que completará ('+ids.length+')</h3><ul class="formlist">'+
+      ids.map(function(id){ var f=formById(id);
+        return '<li><span class="num">'+id+'</span><span>'+esc(f.title)+'<br /><span class="aud">'+esc(f.audience)+'</span></span></li>';
+      }).join("")+'</ul>';
+  }
+  app.querySelectorAll('input[name="service"]').forEach(function(c){ c.addEventListener("change", preview); });
+  preview();
+  function toggleAth(){
+    var sel = app.querySelector('input[name="paymethod"]:checked');
+    var box = document.getElementById("ath-code-box");
+    if (box) box.style.display = (sel && sel.value === "ath") ? "block" : "none";
+  }
+  app.querySelectorAll('input[name="paymethod"]').forEach(function(r){ r.addEventListener("change", toggleAth); });
+  toggleAth();
+  document.getElementById("btn-start").addEventListener("click", function(){
+    readStart(true);
+    var q = state.patient;
+    if (q.name.trim().length < 3) return showError("Escriba el nombre completo del paciente.");
+    if (q.phone.replace(/\D/g,"").length < 10) return showError("Escriba un teléfono válido de 10 dígitos.");
+    if (!q.services.length) return showError("Marque el servicio de su cita.");
+    if (!q.payMethod) return showError("Elija cómo pagará los $50 de depósito.");
+    if (q.payMethod === "ath" && !q.athCode.trim()) return showError("Escriba el código de confirmación de ATH Móvil.");
+    state.formIds = selectedFormIds();
+    state.formIndex = 0;
+    if (!state.signatureName) state.signatureName = q.name.trim();
+    renderForm();
+  });
+  scrollTop();
+}
+function readStart(withConfirm){
+  state.patient.name = document.getElementById("p-name").value;
+  state.patient.phone = document.getElementById("p-phone").value;
+  state.patient.apptDate = document.getElementById("p-date").value;
+  state.patient.apptTime = document.getElementById("p-time").value;
+  state.patient.services = Array.prototype.map.call(
+    app.querySelectorAll('input[name="service"]:checked'), function(c){ return c.value; });
+  if (withConfirm){
+    var pm = app.querySelector('input[name="paymethod"]:checked');
+    state.patient.payMethod = pm ? pm.value : "";
+    var athEl = document.getElementById("p-athcode");
+    state.patient.athCode = athEl ? athEl.value.trim() : "";
+  }
+}
+
+/* ---------- Paso 2: cada formulario ---------- */
+function fieldHtml(form, field, answers){
+  var v = answers[field.id];
+  var req = field.required ? ' <span class="req">*</span>' : "";
+  var id = "f-" + form.id + "-" + field.id;
+  if (field.kind === "checkbox"){
+    return '<label class="choice"><input type="checkbox" id="'+id+'" data-field="'+field.id+'"'+(v===true?" checked":"")+' />'+
+      '<span>'+esc(field.label)+req+'</span></label>';
+  }
+  if (field.kind === "radio" || field.kind === "checks"){
+    var type = field.kind === "radio" ? "radio" : "checkbox";
+    var opts = field.options.map(function(o, i){
+      var on = field.kind === "radio" ? v === o : (Array.isArray(v) && v.indexOf(o) >= 0);
+      return '<label class="choice"><input type="'+type+'" name="'+id+'" value="'+esc(o)+'" data-field="'+field.id+'"'+(on?" checked":"")+' />'+
+        '<span>'+esc(o)+'</span></label>';
+    }).join("");
+    var wrap = field.options.length > 6 ? '<div class="checks-grid">'+opts+'</div>' : opts;
+    return '<span class="flabel" style="display:block;font-weight:600;margin:18px 0 6px">'+esc(field.label)+req+'</span>'+wrap;
+  }
+  if (field.kind === "rows"){
+    var head = field.columns.map(function(c){ return "<th>"+esc(c)+"</th>"; }).join("");
+    var rows = "";
+    for (var r=0;r<field.rowCount;r++){
+      rows += "<tr>" + field.columns.map(function(c, ci){
+        var key = field.id+"_"+r+"_"+ci;
+        return '<td data-col="'+esc(c)+'"><input type="text" data-field="'+key+'" value="'+esc(answers[key]||"")+'" aria-label="'+esc(field.label+" "+(r+1)+": "+c)+'" /></td>';
+      }).join("") + "</tr>";
+    }
+    return '<span class="flabel" style="display:block;font-weight:600;margin:18px 0 6px">'+esc(field.label)+'</span>'+
+      '<table class="rows-table"><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  var input;
+  if (field.kind === "textarea"){
+    input = '<textarea id="'+id+'" data-field="'+field.id+'" placeholder="'+esc(field.placeholder||"")+'">'+esc(v||"")+'</textarea>';
+  } else {
+    input = '<input type="'+field.kind+'" id="'+id+'" data-field="'+field.id+'" value="'+esc(v||"")+'" placeholder="'+esc(field.placeholder||"")+'" />';
+  }
+  return '<label class="flabel" for="'+id+'">'+esc(field.label)+req+'</label>'+input;
+}
+
+function renderForm(){
+  state.step = "form";
+  var formId = state.formIds[state.formIndex];
+  var form = formById(formId);
+  var answers = state.answers[formId] || (state.answers[formId] = {});
+  // Autocompletado inteligente: si un dato ya se escribió en otro formulario (o en la primera página), se pasa solo.
+  if (state.patient.phone && !state.shared.phone) state.shared.phone = state.patient.phone;
+  Object.keys(SHARED_FIELDS).forEach(function(fid){
+    var key = SHARED_FIELDS[fid];
+    if (state.shared[key]) answers[fid] = state.shared[key];
+  });
+  if (formId === 7 && !answers.tratamiento_realizado && state.patient.services.indexOf("botox") >= 0)
+    answers.tratamiento_realizado = "Botox (Xeomin)";
+
+  var body = form.sections.map(function(s){
+    var h = s.heading ? "<h3>"+esc(s.heading)+"</h3>" : "";
+    var ps = (s.body||[]).map(function(t){ return "<p>"+esc(t)+"</p>"; }).join("");
+    var bs = (s.bullets && s.bullets.length)
+      ? "<ul>"+s.bullets.map(function(t){ return "<li>"+esc(t)+"</li>"; }).join("")+"</ul>" : "";
+    var fs = (s.fields||[]).map(function(f){ return fieldHtml(form, f, answers); }).join("");
+    return h + ps + bs + fs;
+  }).join("");
+
+  var initials = form.initials
+    ? '<label class="flabel" for="f-initials">Iniciales del paciente <span class="req">*</span></label>'+
+      '<input type="text" id="f-initials" maxlength="6" style="text-transform:uppercase" value="'+esc(answers.iniciales||"")+'" placeholder="Ej.: VG" />'
+    : "";
+
+  var isLast = state.formIndex === state.formIds.length - 1;
+  app.innerHTML =
+    progressHtml(state.formIndex+1, state.formIds.length, "Formulario "+form.id+" · "+form.audience) +
+    '<section class="card">'+
+      '<h2>'+form.id+'. '+esc(form.title)+'</h2>'+
+      '<p class="sub">'+esc(form.subtitle)+'</p>'+
+      '<p class="small">Paciente: <strong>'+esc(state.patient.name)+'</strong>'+(apptText() ? " · Cita: "+esc(apptText()) : "")+'</p>'+
+      body + initials +
+      '<div class="error" id="err" role="alert"></div>'+
+      '<div class="nav">'+
+        '<button type="button" class="ghost" id="btn-back">Atrás</button>'+
+        '<button type="button" class="primary" id="btn-next">'+(isLast ? "Continuar a firmar" : "Guardar y continuar")+'</button>'+
+      '</div>'+
+    '</section>';
+  document.getElementById("btn-back").addEventListener("click", function(){
+    collectForm(form);
+    if (state.formIndex === 0) renderStart();
+    else { state.formIndex--; renderForm(); }
+  });
+  document.getElementById("btn-next").addEventListener("click", function(){
+    collectForm(form);
+    var missing = validateForm(form, state.answers[form.id]);
+    if (missing) return showError(missing);
+    if (isLast) renderSign();
+    else { state.formIndex++; renderForm(); }
+  });
+  scrollTop();
+}
+
+function collectForm(form){
+  var answers = state.answers[form.id] || (state.answers[form.id] = {});
+  app.querySelectorAll("[data-field]").forEach(function(el){
+    var key = el.getAttribute("data-field");
+    if (el.type === "checkbox" && el.name === ""){
+      answers[key] = el.checked;
+    } else if (el.type === "radio"){
+      if (el.checked) answers[key] = el.value;
+    } else if (el.type === "checkbox"){
+      if (!Array.isArray(answers[key])) answers[key] = [];
+      var i = answers[key].indexOf(el.value);
+      if (el.checked && i < 0) answers[key].push(el.value);
+      if (!el.checked && i >= 0) answers[key].splice(i,1);
+    } else {
+      answers[key] = el.value;
+    }
+  });
+  var ini = document.getElementById("f-initials");
+  if (ini) answers.iniciales = ini.value.trim().toUpperCase();
+  // Sincronizar datos compartidos (fecha de nacimiento, teléfono, correo):
+  // el valor más reciente vale para todos los formularios.
+  Object.keys(SHARED_FIELDS).forEach(function(fid){
+    var key = SHARED_FIELDS[fid];
+    var v = answers[fid];
+    if (typeof v === "string" && v.trim()) state.shared[key] = v.trim();
+  });
+  Object.keys(SHARED_FIELDS).forEach(function(fid){
+    var key = SHARED_FIELDS[fid];
+    var v = state.shared[key];
+    if (!v) return;
+    state.formIds.forEach(function(otherId){
+      var oa = state.answers[otherId];
+      if (oa) oa[fid] = v;
+    });
+  });
+}
+
+function validateForm(form, answers){
+  for (var si=0; si<form.sections.length; si++){
+    var fields = form.sections[si].fields || [];
+    for (var fi=0; fi<fields.length; fi++){
+      var f = fields[fi];
+      if (!f.required) continue;
+      var v = answers[f.id];
+      if (f.kind === "checkbox" && v !== true)
+        return "Falta marcar: «"+f.label+"»";
+      if (f.kind === "checks" && (!Array.isArray(v) || !v.length))
+        return "Marque al menos una opción en: «"+f.label+"»";
+      if (f.kind !== "checkbox" && f.kind !== "checks" && f.kind !== "rows" &&
+          (typeof v !== "string" || !v.trim()))
+        return "Complete el campo: «"+f.label+"»";
+      if (f.kind === "email" && typeof v === "string" && v.trim() &&
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()))
+        return "Revise el correo electrónico: «"+f.label+"»";
+    }
+  }
+  if (form.initials && !(answers.iniciales && answers.iniciales.trim()))
+    return "Escriba sus iniciales al final de este formulario.";
+  return "";
+}
+
+/* ---------- Paso 3: firma ---------- */
+function renderSign(){
+  state.step = "sign";
+  app.innerHTML =
+    progressHtml(state.formIds.length, state.formIds.length, "Firma") +
+    '<section class="card">'+
+      '<h2>Firme sus formularios</h2>'+
+      '<p>Su firma se aplica a los '+state.formIds.length+' formularios que completó ('+state.formIds.join(", ")+'). '+
+      'Al firmar, confirma que la información es verdadera y que acepta cada consentimiento marcado.</p>'+
+      '<label class="flabel" for="sig-name">Nombre completo del paciente (firma) <span class="req">*</span></label>'+
+      '<input type="text" id="sig-name" autocomplete="name" value="'+esc(state.signatureName || state.patient.name)+'" />'+
+      '<span class="flabel" style="display:block;font-weight:600;margin:18px 0 6px">Firma con el dedo o el mouse <span class="req">*</span></span>'+
+      '<div class="sigwrap"><canvas id="sig" width="900" height="360" aria-label="Área para firmar con el dedo o el mouse"></canvas></div>'+
+      '<div class="sigrow"><span class="hint">Firme dentro del recuadro.</span>'+
+      '<button type="button" class="ghost" id="sig-clear">Borrar firma</button></div>'+
+      '<div class="error" id="err" role="alert"></div>'+
+      '<div class="nav">'+
+        '<button type="button" class="ghost" id="btn-back">Atrás</button>'+
+        '<button type="button" class="primary" id="btn-sign">Firmar y preparar el envío</button>'+
+      '</div>'+
+    '</section>';
+  var canvas = document.getElementById("sig");
+  var ctx = canvas.getContext("2d");
+  function blank(){
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle = "#c9b48a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(40, canvas.height-70); ctx.lineTo(canvas.width-40, canvas.height-70); ctx.stroke();
+  }
+  blank();
+  if (state.signatureImage){
+    var img = new Image();
+    img.onload = function(){ ctx.drawImage(img,0,0,canvas.width,canvas.height); };
+    img.src = state.signatureImage;
+  }
+  var drawing = false, dirty = !!state.signatureImage, last = null;
+  function pos(e){
+    var r = canvas.getBoundingClientRect();
+    return { x:(e.clientX-r.left)*(canvas.width/r.width), y:(e.clientY-r.top)*(canvas.height/r.height) };
+  }
+  canvas.addEventListener("pointerdown", function(e){
+    e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+    drawing = true; last = pos(e);
+    ctx.strokeStyle = "#1d2b28"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(last.x+0.1,last.y+0.1); ctx.stroke();
+    dirty = true;
+  });
+  canvas.addEventListener("pointermove", function(e){
+    if (!drawing) return;
+    e.preventDefault();
+    var p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+    last = p;
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    canvas.addEventListener(ev, function(){ drawing = false; });
+  });
+  document.getElementById("sig-clear").addEventListener("click", function(){
+    blank(); dirty = false; state.signatureImage = "";
+  });
+  document.getElementById("btn-back").addEventListener("click", function(){
+    state.formIndex = state.formIds.length - 1; renderForm();
+  });
+  document.getElementById("btn-sign").addEventListener("click", function(){
+    var name = document.getElementById("sig-name").value.trim();
+    if (name.length < 3) return showError("Escriba su nombre completo como firma.");
+    if (!dirty) return showError("Firme dentro del recuadro con el dedo o el mouse.");
+    state.signatureName = name;
+    state.signatureImage = canvas.toDataURL("image/png");
+    state.signedAt = new Date().toISOString();
+    renderSend();
+  });
+  scrollTop();
+}
+
+/* ---------- Paquete descargable / enviable ---------- */
+function answerLines(form, answers){
+  var lines = [];
+  form.sections.forEach(function(section){
+    (section.fields||[]).forEach(function(field){
+      if (field.kind === "rows"){
+        for (var r=0;r<field.rowCount;r++){
+          var cells = field.columns.map(function(col,c){
+            var v = answers[field.id+"_"+r+"_"+c];
+            return (typeof v==="string" && v.trim()) ? col+": "+v.trim() : "";
+          }).filter(Boolean);
+          if (cells.length) lines.push({label:field.label+" "+(r+1), value:cells.join(" · ")});
+        }
+      } else if (field.kind === "checkbox"){
+        lines.push({label:field.label, value:answers[field.id]===true ? "Sí, marcado" : "No marcado"});
+      } else if (field.kind === "checks"){
+        var v = answers[field.id];
+        lines.push({label:field.label, value:(Array.isArray(v)&&v.length) ? v.join("; ") : "—"});
+      } else {
+        var val = answers[field.id];
+        lines.push({label:field.label, value:(typeof val==="string"&&val.trim()) ? val.trim() : "—"});
+      }
+    });
+  });
+  if (form.initials && answers.iniciales)
+    lines.push({label:"Iniciales del paciente", value:answers.iniciales});
+  return lines;
+}
+function fmtSigned(){
+  var d = new Date(state.signedAt || Date.now());
+  return d.toLocaleString("es-PR",{dateStyle:"long",timeStyle:"short"});
+}
+function packetHtml(){
+  var p = state.patient;
+  var services = p.services.map(serviceLabel).join(", ");
+  var formsHtml = state.formIds.map(function(id){
+    var form = formById(id), answers = state.answers[id] || {};
+    var sections = form.sections.map(function(s){
+      return (s.heading ? "<h3>"+esc(s.heading)+"</h3>" : "") +
+        (s.body||[]).map(function(t){ return "<p>"+esc(t)+"</p>"; }).join("") +
+        ((s.bullets&&s.bullets.length) ? "<ul>"+s.bullets.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul>" : "");
+    }).join("\n");
+    var rows = answerLines(form, answers).map(function(l){
+      return '<tr><td class="q">'+esc(l.label)+'</td><td>'+esc(l.value)+'</td></tr>';
+    }).join("\n");
+    var doctor = form.doctorDeclaration
+      ? '<div class="doctor"><p>'+esc(form.doctorDeclaration)+'</p><p>Firma de la Dra.: ______________________________&nbsp;&nbsp; Fecha: ________________</p></div>'
+      : "";
+    return '<section class="form"><h2>'+form.id+'. '+esc(form.title)+'</h2>'+
+      '<p class="sub">'+esc(form.subtitle)+'</p>'+
+      '<p class="meta">Paciente: <strong>'+esc(p.name)+'</strong> · Firmado: '+esc(fmtSigned())+'</p>'+
+      sections+'<h3>Respuestas del paciente</h3><table>'+rows+'</table>'+
+      '<div class="sign">'+(state.signatureImage ? '<img class="sig" src="'+state.signatureImage+'" alt="Firma del paciente" />' : "")+
+      '<p>Firma del paciente: <strong>'+esc(state.signatureName)+'</strong><br />Fecha: '+esc(fmtSigned())+'</p></div>'+
+      doctor+'<p class="foot">787-516-6400 / 787-857-7000 · '+CLINIC_EMAIL+'</p></section>';
+  }).join("\n");
+  return '<!doctype html>\n<html lang="es"><head><meta charset="utf-8" />'+
+    '<title>Formularios — '+esc(p.name)+'</title><style>'+
+    'body{font-family:Georgia,"Times New Roman",serif;color:#24312f;max-width:800px;margin:24px auto;padding:0 20px;line-height:1.55}'+
+    'h1{color:#0e4f4a;font-size:26px;margin-bottom:4px}h2{color:#0e4f4a;font-size:21px;border-bottom:2px solid #b08a3c;padding-bottom:6px}'+
+    'h3{color:#0e4f4a;font-size:16px;margin:18px 0 6px}.sub{font-style:italic;color:#5b6b67;margin-top:0}'+
+    '.meta{background:#eef4f2;padding:10px 14px;border-radius:8px;font-family:system-ui,sans-serif;font-size:14px}'+
+    'table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px}'+
+    'td{border:1px solid #dce5e1;padding:7px 10px;vertical-align:top}td.q{width:45%;background:#f7faf9;font-weight:600}'+
+    '.form{page-break-after:always;padding-bottom:24px}.sig{max-width:320px;max-height:120px;display:block;margin-top:16px}'+
+    '.sign{margin-top:12px;border-top:1px solid #dce5e1;padding-top:8px}'+
+    '.doctor{margin-top:20px;background:#f7faf9;padding:12px 14px;border-radius:8px}'+
+    '.foot{color:#5b6b67;font-size:13px;text-align:center;margin-top:24px}@media print{body{margin:0}}'+
+    '</style></head><body>'+
+    '<h1>Formularios de la Dra. Valeria González Oliveras</h1>'+
+    '<p class="meta">Paciente: <strong>'+esc(p.name)+'</strong> · Teléfono: '+esc(p.phone)+'<br />'+
+    'Servicio: '+esc(services)+' · Cita: '+esc(apptText() || "—")+'<br />'+
+    esc(payMethodText())+'<br />'+
+    'Formularios completados y firmados: '+state.formIds.join(", ")+' · '+esc(fmtSigned())+'</p>'+
+    formsHtml+'</body></html>';
+}
+function packetFilename(){
+  var base = state.patient.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase() || "paciente";
+  return "formularios-" + base + ".html";
+}
+function downloadPacket(){
+  var blob = new Blob([packetHtml()], {type:"text/html;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = packetFilename();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+function mailSubject(){
+  return "Formularios firmados — " + state.patient.name +
+    " (" + state.patient.services.map(serviceLabel).join(", ") + ")";
+}
+function mailBody(){
+  var p = state.patient;
+  var pago;
+  if (p.payMethod === "ath") pago = "Ya envié los $50 de depósito por ATH Móvil. Código de confirmación: " + (p.athCode || "—") + ".";
+  else if (p.payMethod === "tarjeta") pago = "Voy a pagar los $50 de depósito presencialmente vía tarjeta de crédito o débito.";
+  else if (p.payMethod === "efectivo") pago = "Voy a pagar los $50 de depósito en efectivo presencialmente en la cita.";
+  else pago = "Depósito de $50: sin confirmar.";
+  return "Hola, soy " + p.name + ". Completé y firmé mis formularios (" + state.formIds.join(", ") + ") " +
+    "para mi cita" + (apptText() ? " del " + apptText() : "") + ".\n" +
+    "Servicio: " + p.services.map(serviceLabel).join(", ") + "\n" +
+    "Teléfono: " + p.phone + "\n" +
+    pago + "\n\n" +
+    "Adjunto el archivo con todos mis formularios firmados. Si no ve el adjunto, avíseme y se lo reenvío.";
+}
+
+/* ---------- Entrega automática a la Doctora ---------- */
+/* Respuestas crudas por id de campo (con prefijo f<id>_), para el
+   rellenador de PDFs: transcribe todo lo del link a los formularios
+   originales. Ej. {f1_recibi_copia:true, f3_condiciones:[...]}. */
+function buildRespuestas(){
+  var out = {};
+  state.formIds.forEach(function(id){
+    var answers = state.answers[id] || {};
+    Object.keys(answers).forEach(function(fid){
+      out["f" + id + "_" + fid] = answers[fid];
+    });
+  });
+  return out;
+}
+/* Rellena los PDFs originales en el navegador del paciente (pdf-lib).
+   Devuelve [{formId, filename, base64}] o [] si no se pudo. */
+function fillAllPdfs(){
+  if (!window.PDFLib || !window.PDF_MAPA || !window.pdfFillOne) return Promise.resolve([]);
+  var datos = {
+    paciente: {
+      nombre: state.patient.name,
+      nacimiento: state.shared.dob || "",
+      telefono: state.patient.phone,
+      correo: state.shared.email || ""
+    },
+    fechaHoy: fmtSigned(),
+    firmaNombre: state.signatureName || "",
+    firmaImagen: state.signatureImage || "",
+    respuestas: buildRespuestas()
+  };
+  var jobs = state.formIds.map(function(id){
+    var filename = FORM_PDF[id];
+    if (!filename) return Promise.resolve(null);
+    return fetch("pdfs/" + filename).then(function(res){
+      if (!res.ok) throw new Error("no se pudo cargar " + filename);
+      return res.arrayBuffer();
+    }).then(function(buf){
+      var d = Object.assign({}, datos, { formFile: filename });
+      return pdfFillOne(buf, d, window.PDFLib);
+    }).then(function(bytes){
+      var bin = "";
+      var arr = new Uint8Array(bytes);
+      for (var i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+      return { formId: id, filename: filename, base64: btoa(bin) };
+    }).catch(function(err){
+      return { formId: id, filename: filename, base64: "", error: String(err && err.message || err) };
+    });
+  });
+  return Promise.all(jobs).then(function(list){
+    return list.filter(function(x){ return x && x.base64; });
+  });
+}
+function buildIntakePayload(){
+  var p = state.patient;
+  var formsPayload = {};
+  state.formIds.forEach(function(id){
+    var form = formById(id);
+    var answers = state.answers[id] || {};
+    var campos = {};
+    answerLines(form, answers).forEach(function(l){ campos[l.label] = l.value; });
+    formsPayload[id] = { campos: campos, firma: state.signatureName, fechaFirma: fmtSigned() };
+  });
+  var codigo = "";
+  try { codigo = new URLSearchParams(window.location.search).get("codigo") || ""; } catch(e) {}
+  return {
+    paciente: {
+      nombre: p.name,
+      telefono: p.phone,
+      correo: state.shared.email || "",
+      nacimiento: state.shared.dob || "",
+      servicio: p.services.map(serviceLabel).join(", "),
+      cita: apptText() || ""
+    },
+    formularios: formsPayload,
+    codigo: codigo,
+    /* Para el rellenador de PDFs exactos: */
+    firmaImagen: state.signatureImage || "",
+    respuestas: buildRespuestas(),
+    paqueteHtml: packetHtml()
+  };
+}
+function sendToClinic(){
+  if (!INTAKE_URL) return Promise.resolve({ ok:false, error:"sin URL de entrega" });
+  /* Primero se rellenan los PDFs originales en el navegador; luego se
+     envía todo (datos + PDFs llenos) al Apps Script, que los guarda en
+     Drive y los envía por correo a la Doctora como adjuntos. */
+  return fillAllPdfs().then(function(pdfs){
+    var payload = buildIntakePayload();
+    payload.pdfsLlenos = pdfs;
+    return fetch(INTAKE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function(res){ return res.json(); })
+      .catch(function(err){ return { ok:false, error:String(err && err.message || err) }; });
+  });
+}
+
+/* ---------- Paso 4: envío a la Doctora ---------- */
+function renderSend(){
+  state.step = "send";
+  var p = state.patient;
+  app.innerHTML =
+    '<section class="card center">'+
+      '<div class="done-mark" aria-hidden="true">✓</div>'+
+      '<h2>Formularios completados y firmados</h2>'+
+      '<p>'+esc(p.name)+' · '+esc(p.services.map(serviceLabel).join(", "))+
+      (apptText() ? '<br />Cita: '+esc(apptText()) : "")+
+      '<br />Formularios: '+state.formIds.join(", ")+' · Firmado el '+esc(fmtSigned())+'</p>'+
+      '<p id="auto-status" class="small">Enviando sus formularios a la Doctora…</p>'+
+    '</section>'+
+    '<section class="card">'+
+      '<h2>Envíelos a la Doctora</h2>'+
+      '<p>Sus formularios llegan a la Doctora al correo de la clínica, el mismo de su calendario:</p>'+
+      '<div class="email-line"><code id="clinic-email">'+CLINIC_EMAIL+'</code>'+
+      '<button type="button" class="ghost" id="btn-copy-email">Copiar correo</button></div>'+
+      '<div class="sendbox">'+
+        '<h3>En el teléfono (recomendado)</h3>'+
+        '<p>Pulse el botón y elija <strong>Gmail</strong> para enviarlo desde Gmail. Si le abre la app de Mail en vez de Gmail, use el botón <strong>“Abrir Gmail a la Doctora”</strong> de abajo. '+
+        'El archivo con todos sus formularios firmados va adjunto; la Doctora lo puede descargar para su expediente.</p>'+
+        '<div class="send-actions"><button type="button" class="primary" id="btn-share">Enviar el paquete a la Doctora</button></div>'+
+      '</div>'+
+      '<div class="sendbox">'+
+        '<h3>Otra manera: correo con adjunto</h3>'+
+        '<p>1. Descargue el paquete. &nbsp; 2. Abra Gmail ya dirigido a la Doctora. &nbsp; 3. Adjunte el archivo descargado y pulse <strong>Enviar</strong>.</p>'+
+        '<div class="send-actions">'+
+          '<button type="button" class="ghost" id="btn-download">1 · Descargar mis formularios</button>'+
+          '<a class="btn primary" id="btn-gmail" href="#" target="_blank" rel="noopener">2 · Abrir Gmail a la Doctora</a>'+
+          '<a class="btn ghost" id="btn-mail" href="#">Correo (app de Mail)</a>'+
+        '</div>'+
+      '</div>'+
+      '<p class="small">El envío se completa cuando usted pulsa <strong>Enviar</strong> en su correo. '+
+      'Si prefiere, avise por <a id="wa-link" href="#" target="_blank" rel="noopener">WhatsApp a la oficina (787-516-6400)</a> que ya los envió.</p>'+
+      '<div class="error" id="err" role="alert"></div>'+
+      '<div class="nav"><button type="button" class="ghost" id="btn-review">Revisar mis formularios</button></div>'+
+    '</section>';
+
+  /* Entrega automática: al llegar a este paso, el paquete completo se envía
+     solo a la Doctora (Drive + aviso por correo). No depende de adjuntar nada. */
+  sendToClinic().then(function(result){
+    var el = document.getElementById("auto-status");
+    if (!el) return;
+    if (result && result.ok){
+      el.innerHTML = "✓ Sus formularios ya llegaron a la Doctora automáticamente.";
+    } else {
+      el.innerHTML = "No se pudo enviar automáticamente. Por favor, envíelos con uno de los botones de abajo.";
+    }
+  });
+
+  document.getElementById("btn-mail").href =
+    "mailto:" + CLINIC_EMAIL +
+    "?subject=" + encodeURIComponent(mailSubject()) +
+    "&body=" + encodeURIComponent(mailBody());
+  document.getElementById("btn-gmail").href =
+    "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CLINIC_EMAIL) +
+    "&su=" + encodeURIComponent(mailSubject()) +
+    "&body=" + encodeURIComponent(mailBody());
+  document.getElementById("btn-gmail").addEventListener("click", function(){
+    downloadPacket();
+  });
+  document.getElementById("wa-link").href =
+    "https://wa.me/" + CLINIC_WHATSAPP + "?text=" + encodeURIComponent(
+      "Hola, soy " + p.name + ". Ya completé y firmé mis formularios (" + state.formIds.join(", ") +
+      ") y se los envié al correo de la clínica. Mi cita es" + (apptText() ? " el " + apptText() : "") + ". Gracias.");
+
+  document.getElementById("btn-copy-email").addEventListener("click", function(){
+    var btn = this;
+    function done(){ btn.textContent = "Correo copiado ✓"; setTimeout(function(){ btn.textContent = "Copiar correo"; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CLINIC_EMAIL).then(done, function(){ showError("Copie el correo manualmente: " + CLINIC_EMAIL); });
+    } else showError("Copie el correo manualmente: " + CLINIC_EMAIL);
+  });
+  document.getElementById("btn-download").addEventListener("click", downloadPacket);
+  document.getElementById("btn-review").addEventListener("click", function(){
+    state.formIndex = 0; renderForm();
+  });
+  document.getElementById("btn-share").addEventListener("click", function(){
+    var file = null;
+    try { file = new File([packetHtml()], packetFilename(), {type:"text/html"}); } catch(e) { file = null; }
+    var shareData = { title: mailSubject(), text: mailBody() + "\n\nEnviar a: " + CLINIC_EMAIL };
+    if (file && navigator.canShare && navigator.canShare({files:[file]})){
+      shareData.files = [file];
+    }
+    if (navigator.share){
+      navigator.share(shareData).catch(function(err){
+        if (err && err.name === "AbortError") return;
+        downloadPacket();
+        showError("No se pudo abrir el envío. Descargamos el paquete: adjúntelo en un correo a " + CLINIC_EMAIL + ".");
+      });
+    } else {
+      downloadPacket();
+      showError("Este navegador no permite compartir el archivo. Descargamos el paquete: adjúntelo en un correo a " + CLINIC_EMAIL + " usando el botón de abajo.");
+    }
+  });
+  scrollTop();
+}
+
+/* ---------- Prellenado desde el enlace que envía la oficina ---------- */
+(function init(){
+  try {
+    var q = new URLSearchParams(window.location.search);
+    if (q.get("nombre")) state.patient.name = q.get("nombre");
+    if (q.get("telefono")) state.patient.phone = q.get("telefono");
+    if (q.get("fecha")) state.patient.apptDate = q.get("fecha");
+    if (q.get("hora")) state.patient.apptTime = q.get("hora");
+    var svc = (q.get("servicio") || "").split(",").map(function(s){ return s.trim().toLowerCase(); });
+    state.patient.services = SERVICES.map(function(s){ return s.id; })
+      .filter(function(id){ return svc.indexOf(id) >= 0; });
+  } catch(e) { /* enlace sin parámetros */ }
+  renderStart();
+})();
+
+</script>
+</body>
+</html>
