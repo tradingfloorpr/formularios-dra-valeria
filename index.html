@@ -1841,6 +1841,7 @@ function renderSend(){
    y action "agendar". Si el backend aún no está actualizado, se muestra el
    aviso con el teléfono de la clínica; nunca una vista rota. */
 var BK_DUR = { botox:30, peso:30, sueros:30, fillers:60, escleroterapia:60 };
+var ATH_LINK = ""; // Enlace de pago ATH Móvil Business de la clínica (depósito $50). Al llenarlo, la confirmación muestra el botón "Pagar depósito de $50".
 var BK_IDS = ["botox", "peso", "sueros", "fillers", "escleroterapia"];
 var BK_FALLBACK = "No se pudo cargar la disponibilidad en este momento. Por favor llame a la clínica al 787-516-6400.";
 var bk = {
@@ -1918,14 +1919,13 @@ function bkSubmit(){
   bkSync();
   if (!bk.name.trim()) return bkShowError("Escriba su nombre completo.");
   if (bk.phone.replace(/\D/g,"").length < 10) return bkShowError("Escriba un teléfono válido de 10 dígitos.");
-  if (bk.email.trim() && !/.+@.+\..+/.test(bk.email.trim())) return bkShowError("El correo electrónico no parece válido. Corríjalo o déjelo vacío.");
   if (!bk.serviceId) return bkShowError("Seleccione el servicio.");
   if (!bk.fecha) return bkShowError("Seleccione la fecha de su cita.");
   if (!bk.selectedHora) return bkShowError("Seleccione un horario disponible.");
   bk.sending = true;
   renderBooking();
   bkPost({ action:"agendar", nombre: bk.name.trim(), telefono: bk.phone,
-    correo: bk.email.trim(), servicioId: bk.serviceId,
+    servicioId: bk.serviceId,
     servicio: serviceLabel(bk.serviceId), fecha: bk.fecha, hora: bk.selectedHora,
     duracionMin: bkDur() })
     .then(function(res){
@@ -1951,20 +1951,10 @@ function renderBooking(){
         '<h2>Cita agendada</h2>'+
         '<p>Su cita quedó agendada para el '+esc(cuando)+'.<br />'+
         'Servicio: '+esc(serviceLabel(bk.serviceId))+'</p>'+
-        '<p>Igual que cuando agenda por teléfono con Sofia, recibirá un mensaje de texto de Sofia con dos enlaces: el de sus formularios y el de ATH Móvil para pagar el depósito de $50 y confirmar su espacio.</p>'+
-        '<p>También puede adelantar sus formularios ahora mismo — ya vienen con los datos de su cita:</p>'+
-        '<div class="nav"><button type="button" class="primary" id="bk-to-forms">Completar mis formularios</button></div>'+
-        (r.pacienteCorreo ? '<p class="small">También le enviamos el enlace de los formularios a '+esc(bk.email)+'.</p>' : '')+
+        '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50 por ATH Móvil</strong> y guarde el código de confirmación.</p>'+
+        (ATH_LINK ? '<div class="nav"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50</a></div>' : '')+
+        '<p class="small">Tres días antes de su cita le enviaremos por mensaje de texto el enlace para llenar sus formularios.</p>'+
       '</section>';
-    document.getElementById("bk-to-forms").addEventListener("click", function(){
-      state.patient.name = bk.name;
-      state.patient.phone = bk.phone;
-      state.patient.apptDate = bk.fecha;
-      state.patient.apptTime = bk.selectedHora;
-      if (bk.serviceId) state.patient.services = [bk.serviceId];
-      enterPortal("forms");
-      renderStart();
-    });
     scrollTop();
     return;
   }
@@ -1993,8 +1983,6 @@ function renderBooking(){
       '<input type="text" id="bk-name" autocomplete="name" value="'+esc(bk.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="bk-phone">Teléfono <span class="req">*</span></label>'+
       '<input type="tel" id="bk-phone" autocomplete="tel" value="'+esc(bk.phone)+'" placeholder="787-555-1234" />'+
-      '<label class="flabel" for="bk-email">Correo electrónico (para enviarle sus formularios)</label>'+
-      '<input type="email" id="bk-email" autocomplete="email" value="'+esc(bk.email)+'" placeholder="nombre@correo.com" />'+
       '<label class="flabel" for="bk-service">Servicio <span class="req">*</span></label>'+
       '<select id="bk-service">'+opts+'</select>'+
       '<label class="flabel" for="bk-date">Fecha <span class="req">*</span></label>'+
@@ -2005,7 +1993,6 @@ function renderBooking(){
     '</section>';
   document.getElementById("bk-name").addEventListener("input", function(){ bk.name = this.value; });
   document.getElementById("bk-phone").addEventListener("input", function(){ bk.phone = this.value; });
-  document.getElementById("bk-email").addEventListener("input", function(){ bk.email = this.value; });
   document.getElementById("bk-service").addEventListener("change", function(){
     bkSync(); bk.serviceId = this.value; bkMaybeLoad();
   });
