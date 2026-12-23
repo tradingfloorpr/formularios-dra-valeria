@@ -1836,7 +1836,7 @@ function renderSend(){
 /* ---------- Agendar cita por la web (para quien no puede llamar) ----------
    Pestaña "Agendar cita": consulta la disponibilidad real del calendario de
    la clínica y crea la cita, con las mismas reglas de Sofia (lun/mié/vie,
-   9:30 a. m. a 2:00 p. m., tope diario de 150 minutos). El backend es el
+   10:00 a. m. a 2:30 p. m., tope diario de 150 minutos). El backend es el
    mismo Apps Script del intake (INTAKE_URL), con action "disponibilidad"
    y action "agendar". Si el backend aún no está actualizado, se muestra el
    aviso con el teléfono de la clínica; nunca una vista rota. */
@@ -1978,7 +1978,7 @@ function renderBooking(){
   bookingView.innerHTML =
     '<section class="card">'+
       '<h2>Agendar su cita</h2>'+
-      '<p>Si no puede llamar, agende su cita aquí. La Doctora atiende lunes, miércoles y viernes, de 9:30 a. m. a 2:00 p. m.</p>'+
+      '<p>Si no puede llamar, agende su cita aquí. La Doctora atiende lunes, miércoles y viernes, de 10:00 a. m. a 2:30 p. m.</p>'+
       '<label class="flabel" for="bk-name">Nombre completo <span class="req">*</span></label>'+
       '<input type="text" id="bk-name" autocomplete="name" value="'+esc(bk.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="bk-phone">Teléfono <span class="req">*</span></label>'+
