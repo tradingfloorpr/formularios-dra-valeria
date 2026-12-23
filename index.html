@@ -205,16 +205,18 @@ var INTAKE_URL = "https://script.google.com/macros/s/AKfycbyLHQeDFNYcEsn4_DRQK1I
    original y la Doctora recibe ese PDF lleno por correo. */
 var FORM_PDF = {
   1: "1_Consentimiento_HIPAA.pdf",
-  2: "2_Consentimiento_Fotografias.pdf",
-  3: "3_Historial_Medico.pdf",
-  4: "4_Politica_Citas_Pagos_Cancelaciones.pdf",
+  2: "2_Aviso_de_Practicas_de_Privacidad.pdf",
+  3: "3_Orientacion_Conservacion_Expediente_Clinico.pdf",
+  4: "4_Consentimiento_Fotografias.pdf",
   5: "5_Consentimiento_Comunicaciones.pdf",
-  7: "7_Cuidados_Posteriores.pdf",
-  8: "8_Consentimiento_Neuromoduladores_Xeomin.pdf",
-  9: "9_Consentimiento_Escleroterapia_Asclera.pdf",
-  10: "10_Consentimiento_Sueroterapia.pdf",
+  6: "6_Politica_Citas_Pagos_Cancelaciones.pdf",
+  7: "7_Historial_Medico.pdf",
+  8: "8_Cuidados_Posteriores.pdf",
+  9: "9_Consentimiento_Neuromoduladores_Xeomin.pdf",
+  10: "10_Consentimiento_Fillers_Bioestimuladores.pdf",
   11: "11_Consentimiento_Manejo_de_Peso_GLP1.pdf",
-  12: "12_Consentimiento_Fillers_Bioestimuladores.pdf"
+  12: "12_Consentimiento_Escleroterapia_Asclera.pdf",
+  13: "13_Consentimiento_Sueroterapia.pdf"
 };
 
 var consentChecks = [
@@ -230,8 +232,8 @@ var consentChecks = [
 var FORMS = [
   {
     id: 1,
-    title: "Aviso de Privacidad y Consentimiento HIPAA",
-    subtitle: "Cómo protegemos y usamos su información de salud",
+    title: "Acuse de Recibo del Aviso de Prácticas de Privacidad",
+    subtitle: "Consentimiento para el uso de su información de salud (TPO)",
     audience: "Para todo el mundo",
     sections: [
       {
@@ -240,70 +242,119 @@ var FORMS = [
         ],
       },
       {
-        heading: "1. Qué protegemos y cómo lo usamos",
         body: [
-          "Protegemos toda información que lo identifica y se relaciona con su salud (nombre, contacto, historial, medicamentos, fotos clínicas, pagos). La ley nos permite usarla y compartirla, sin autorización adicional, para: tratamiento (evaluarle, atenderle, coordinar con otros profesionales si es necesario); pago (cobrar y emitir recibos); funcionamiento de la oficina (calidad y administración); y cuando la ley lo exige (orden judicial, salud pública, o para evitar una amenaza seria a la salud o seguridad de alguien).",
+          "Yo consiento al uso o divulgación de mi información de salud como a continuación se describe. Entiendo que este consentimiento escrito es voluntario.",
         ],
-      },
-      {
-        heading: "2. Lo que solo haremos con su permiso por escrito",
-        body: [
-          "Usar o publicar sus fotos/videos en redes sociales o anuncios (consentimiento aparte); compartir su información para mercadeo de terceros o venderla (nunca la vendemos); o cualquier otro uso no descrito aquí. Puede revocar un permiso por escrito en cualquier momento, sin afectar lo ya hecho antes de su solicitud.",
-        ],
-      },
-      {
-        heading: "3. Sus derechos",
-        body: [
-          "Usted tiene derecho a: ver y recibir copia de su expediente (respondemos en 30 días); pedir correcciones; pedir comunicaciones confidenciales o restricciones sobre el uso de su información; recibir una lista de a quién se la hemos compartido; recibir copia en papel de este aviso; y ser notificado(a) si ocurre una violación de seguridad.",
-        ],
-      },
-      {
-        heading: "4. Nuestras responsabilidades",
-        body: [
-          "Mantener la privacidad y seguridad de su información, seguir lo que dice este aviso, no usarla ni compartirla de otra forma sin su permiso por escrito, y entregarle la versión más reciente si la solicita.",
-        ],
-      },
-      {
-        heading: "5. Preguntas o quejas",
-        body: [
-          "Puede comunicarse con nuestra Oficial de Privacidad, la Dra. Valeria González Oliveras, por WhatsApp, llamada o correo (787-516-6400 / 787-857-7000 · valeriamgonzalez@outlook.com). También puede presentar una queja ante la Oficina de Derechos Civiles (OCR) del Departamento de Salud y Servicios Humanos de EE. UU. en www.hhs.gov/ocr/complaints o al 1-800-368-1019, protegido además por la Carta de Derechos del Paciente de Puerto Rico (Ley 194-2000). No habrá represalia por presentar una queja.",
-        ],
-      },
-      {
-        heading: "Acuse de recibo y consentimiento",
-        fields: [
-          {
-            kind: "checkbox",
-            id: "recibi_copia",
-            label:
-              "Recibí una copia de este Aviso de Prácticas de Privacidad, tuve la oportunidad de leerlo y hacer preguntas.",
-            required: true,
-          },
-          {
-            kind: "checkbox",
-            id: "consiento_uso",
-            label:
-              "Consiento que la Oficina use y comparta mi información de salud para tratamiento, pago y funcionamiento de la oficina.",
-            required: true,
-          },
-          {
-            kind: "rows",
-            id: "autorizados",
-            label: "Personas autorizadas a recibir información sobre mi cuidado (opcional)",
-            columns: ["Nombre", "Parentesco", "Teléfono"],
-            rowCount: 2,
-          },
-          {
-            kind: "checkbox",
-            id: "no_autorizo",
-            label: "No autorizo a la Oficina a compartir mi información con ninguna otra persona.",
-          },
+        bullets: [
+          "Entiendo que, conforme a la Carta de Derechos y Responsabilidades del Paciente de Puerto Rico (Ley Núm. 194, Artículo 11, del 25 de agosto de 2000), tengo derecho a que mi información de salud se mantenga en estricta confidencialidad por esta Oficina y no sea divulgada sin mi autorización escrita, excepto para fines de tratamiento, pago por los servicios prestados, y operaciones de cuidado de salud (como control de calidad relacionado con el pago de servicios médicos).",
+          "Entiendo que el Aviso de Prácticas de Privacidad de esta Oficina (en adelante, \"el Aviso\") provee una descripción más completa de los usos y divulgaciones autorizados, y que tengo derecho a revisarlo antes de firmar este consentimiento. Confirmo haber recibido el Aviso y comprendo que la Oficina puede hacerle cambios o revisiones. Puedo solicitar una copia del Aviso directamente en la Oficina.",
+          "Entiendo que tengo derecho a solicitar restricciones sobre cómo mi información de salud puede ser utilizada o divulgada para tratamiento, pago y operaciones. La Oficina no tiene que estar de acuerdo con las restricciones solicitadas, pero si las acepta, estará obligada a cumplirlas. Para ejercer este derecho debo solicitarlo por escrito.",
+          "Entiendo que puedo revocar este consentimiento cuando lo desee, notificando por escrito a la Oficina, excepto en la medida en que esta ya haya actuado tomando en cuenta dicho consentimiento. Si revoco este consentimiento, la Oficina podría dejar de ofrecerme sus servicios.",
         ],
       },
     ],
   },
   {
     id: 2,
+    title: "Aviso de Prácticas de Privacidad",
+    subtitle: "Cómo protegemos y usamos su información de salud",
+    audience: "Para todo el mundo",
+    sections: [
+      {
+        body: [
+          "Este Aviso describe cómo puede usarse y divulgarse su información de salud, y cómo puede usted acceder a ella. Por favor revíselo con cuidado. La ley federal (HIPAA) y la Carta de Derechos y Responsabilidades del Paciente de Puerto Rico (Ley 194 de 2000) nos exigen entregarle este Aviso y seguir lo que indica.",
+        ],
+      },
+      {
+        heading: "1. Qué información protegemos",
+        body: [
+          "Protegemos toda información que lo identifica y se relaciona con su salud: nombre, contacto, fecha de nacimiento, historial médico, medicamentos, alergias, fotos clínicas, notas de tratamiento y datos de pago. A esto le llamamos su \"información de salud\".",
+        ],
+      },
+      {
+        heading: "2. Cómo usamos y compartimos su información sin pedirle autorización adicional",
+        bullets: [
+          "Tratamiento: para evaluarle, atenderle y dar seguimiento a su cuidado; si es necesario, coordinar con otros profesionales de la salud que le atienden.",
+          "Pago: para cobrar los servicios, procesar pagos y emitir recibos.",
+          "Operaciones de cuidado de salud: para mejorar la calidad de nuestros servicios y administrar la Oficina.",
+          "Cuando la ley lo exige: por ejemplo, ante una orden judicial, para reportes de salud pública, o para prevenir una amenaza seria a la salud o seguridad de una persona.",
+        ],
+      },
+      {
+        heading: "3. Lo que solo haremos con su permiso por escrito",
+        bullets: [
+          "Usar o publicar sus fotos, videos o testimonios en redes sociales, en nuestra página web o en anuncios.",
+          "Usar su información para mercadeo de terceros o venderla. Nunca venderemos su información.",
+          "Compartir su información en cualquier otra situación no descrita en este Aviso.",
+        ],
+      },
+      {
+        body: [
+          "Usted puede cancelar (revocar) un permiso por escrito en cualquier momento. Esto no cambia lo que ya se hizo antes de su solicitud.",
+        ],
+      },
+      {
+        heading: "4. Sus derechos",
+        bullets: [
+          "Ver y recibir una copia de su expediente. Le responderemos dentro de 30 días y podríamos cobrar un costo razonable por las copias.",
+          "Pedir que corrijamos información que considere incorrecta o incompleta.",
+          "Pedir comunicaciones confidenciales, por ejemplo, que le contactemos a otro teléfono o correo.",
+          "Pedir restricciones sobre cómo usamos o compartimos su información. No siempre podemos aceptarlas, pero sí lo haremos si usted paga un servicio completamente de su bolsillo y pide no compartirlo con su plan médico.",
+          "Recibir una lista de las ocasiones en que hemos compartido su información, con algunas excepciones, durante los últimos seis años.",
+          "Recibir una copia en papel de este Aviso, aunque haya aceptado recibirlo electrónicamente.",
+          "Ser notificado(a) si ocurre una violación de seguridad que afecte su información.",
+        ],
+      },
+      {
+        heading: "5. Nuestras responsabilidades",
+        bullets: [
+          "Mantener la privacidad y seguridad de su información de salud.",
+          "Seguir lo que dice este Aviso y entregarle una copia.",
+          "No usar ni compartir su información de otra manera sin su permiso por escrito.",
+          "Podemos actualizar este Aviso; la versión más reciente estará disponible en la Oficina y se la daremos si la solicita.",
+        ],
+      },
+      {
+        heading: "6. Preguntas o quejas",
+        body: [
+          "Puede comunicarse con nuestro Oficial de Privacidad, por WhatsApp, llamada o correo (787-516-6400 / 787-857-7000 · valeriamgonzalez@outlook.com). También puede presentar una queja ante la Oficina de Derechos Civiles (OCR) del Departamento de Salud y Servicios Humanos de EE. UU. en www.hhs.gov/ocr/complaints o al 1-800-368-1019, protegido además por la Carta de Derechos del Paciente de Puerto Rico (Ley 194-2000). No habrá represalia por presentar una queja.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "Orientación sobre Conservación del Expediente Clínico",
+    subtitle: "Cuánto tiempo guardamos su expediente y su derecho a pedir copia",
+    audience: "Para todo el mundo",
+    sections: [
+      {
+        body: [
+          "El propósito de este documento es orientar al paciente o tutor legal sobre el periodo de conservación y disposición de su expediente clínico en nuestra Oficina, y su derecho a solicitar copia del mismo.",
+          "Nuestra Oficina conservará los expedientes clínicos por un mínimo de diez (10) años a partir de la última fecha de servicio, excepto los expedientes de pacientes de 21 años o menos, que se conservarán hasta que cumplan 22 años de edad.",
+          "Luego de los diez (10) años a partir de la última fecha de servicio, o de los 22 años de edad en el caso de menores, la Oficina podrá destruir el expediente clínico sin necesidad de autorización previa del paciente o tutor legal.",
+          "Por lo tanto, se orienta al paciente o tutor legal que tiene derecho a:",
+        ],
+        bullets: [
+          "Solicitar copia del expediente clínico mientras es paciente activo de la Oficina, mediante solicitud o autorización escrita.",
+          "Solicitar copia del expediente clínico hasta diez (10) años después de su última visita, mediante solicitud o autorización escrita.",
+        ],
+      },
+      {
+        body: [
+          "Esta disposición está basada en la Ley 101, Reglamento 117, del Departamento de Salud de Puerto Rico. Cualquier duda al respecto, puede comunicarse con nuestra Oficina.",
+        ],
+      },
+      {
+        heading: "Certifico haber recibido este documento",
+        body: [
+          "Al firmar, certifico que recibí y leí esta orientación.",
+        ],
+      },
+    ],
+  },
+  {
+    id: 4,
     title: "Consentimiento para Fotografías",
     subtitle: "Fotos de antes y después, y autorización para compartirlas",
     audience: "Para todo el mundo",
@@ -365,21 +416,11 @@ var FORMS = [
           "Internet es público: una vez publicadas, otras personas pueden copiar o compartir las fotos, fuera del control de la Oficina.",
           "No recibiré pago, y los resultados mostrados no son garantía de resultados iguales para mí.",
         ],
-        fields: [
-          {
-            kind: "radio",
-            id: "vigencia",
-            label: "Vigencia de esta autorización",
-            options: ["Válido por 2 años desde mi firma", "Hasta la fecha indicada abajo"],
-            required: true,
-          },
-          { kind: "date", id: "vigencia_hasta", label: "Hasta esta fecha (si aplica)" },
-        ],
       },
     ],
   },
   {
-    id: 3,
+    id: 7,
     title: "Historial Médico",
     subtitle: "Su información nos ayuda a cuidarle con seguridad",
     audience: "Para todo el mundo",
@@ -444,7 +485,7 @@ var FORMS = [
             id: "cirugias",
             label: "Operaciones o tratamientos previos",
             columns: ["Operación o tratamiento", "Año", "Comentarios"],
-            rowCount: 3,
+            rowCount: 4,
           },
         ],
       },
@@ -457,7 +498,7 @@ var FORMS = [
             id: "medicamentos",
             label: "Medicamentos y suplementos",
             columns: ["Medicamento / suplemento", "Dosis", "Frecuencia"],
-            rowCount: 4,
+            rowCount: 6,
           },
           {
             kind: "radio",
@@ -481,7 +522,7 @@ var FORMS = [
             id: "alergias",
             label: "Alergias (si no marcó la casilla anterior)",
             columns: ["Alérgico(a) a (medicamento, alimento, látex, anestésico, otro)", "Reacción que le causa"],
-            rowCount: 3,
+            rowCount: 2,
           },
         ],
       },
@@ -542,7 +583,7 @@ var FORMS = [
     ],
   },
   {
-    id: 4,
+    id: 6,
     title: "Política de Citas, Pagos y Cancelaciones",
     subtitle: "Para que su experiencia sea cómoda y ordenada",
     audience: "Para todo el mundo",
@@ -550,28 +591,27 @@ var FORMS = [
       {
         heading: "1. Citas y puntualidad",
         body: [
-          "Agende por WhatsApp, DM o llamada. Su cita queda confirmada cuando le respondemos con fecha y hora. Llegue 10 minutos antes; con más de 15 minutos de retraso, podríamos reprogramar para atender con calidad a los demás pacientes.",
+          "Agende por WhatsApp, mensaje directo en Instagram, o llamada. Su cita queda confirmada cuando le respondemos con fecha y hora. Llegue 10 minutos antes de la hora programada. Si llega con 15 minutos o más de retraso, su cita podrá ser reprogramada para asegurar la calidad de atención de los demás pacientes.",
         ],
       },
       {
         heading: "2. Cambios y cancelaciones",
         bullets: [
           "Avise con al menos 24 horas de anticipación si necesita cambiar o cancelar.",
-          "Cancelaciones con menos de 24 horas, o no presentarse sin avisar, generan un cargo del 25 % del servicio reservado.",
           "Ante una emergencia de salud, hablemos: evaluamos su caso con comprensión.",
         ],
       },
       {
         heading: "3. Depósitos y pagos",
         bullets: [
-          "Algunos servicios requieren depósito para reservar el espacio; se descuenta del total. Si cancela con 24+ horas, se puede mover a una nueva fecha; con menos, no es reembolsable.",
-          "El pago se realiza el día del servicio; aceptamos efectivo, tarjeta y ATH Móvil. Siempre le informamos el costo antes de comenzar, y le entregamos un recibo.",
+          "Se requiere un depósito de $50.00 para reservar su espacio, el cual no es reembolsable. Puede realizarlo a través de ATH Móvil. Esta cantidad se descuenta del costo total de su tratamiento, únicamente si decide realizárselo ese mismo día.",
+          "El pago del balance se realiza el día del servicio, previo a la realización del tratamiento; aceptamos ATH Móvil. Siempre le informamos el costo antes de comenzar, y le entregamos un recibo.",
         ],
       },
       {
         heading: "4. Ofertas, reembolsos y certificados",
         body: [
-          "Las ofertas especiales son válidas solo en las fechas indicadas, sujetas a evaluación médica y disponibilidad. Por la naturaleza de los tratamientos médicos, los servicios ya realizados no son reembolsables; si la Dra. decide no realizar un tratamiento por razones médicas, se acredita o devuelve lo pagado por ese servicio. Los certificados de regalo se rigen por sus propios términos y requieren evaluación médica previa.",
+          "Las ofertas especiales son válidas solo en las fechas indicadas, sujetas a evaluación médica y disponibilidad. Por la naturaleza de los tratamientos médicos, los servicios ya realizados no son reembolsables; si la Doctora decide no realizar un tratamiento por razones médicas, se acredita o devuelve lo pagado por ese servicio. Los certificados de regalo se rigen por sus propios términos y condiciones.",
         ],
       },
       {
@@ -639,7 +679,7 @@ var FORMS = [
         bullets: [
           "Texto, WhatsApp, correo y redes no siempre son seguros; al marcar estas opciones acepto ese riesgo y evitaré enviar datos muy sensibles por estos medios.",
           "No son para emergencias — esos mensajes no se revisan de inmediato; en una emergencia llamaré al 911.",
-          "Puedo cambiar de opinión en cualquier momento, avisando a la Oficina o respondiendo \"BAJA\"/\"STOP\" a un mensaje promocional, sin afectar mi atención.",
+          "Puedo cambiar de opinión en cualquier momento, avisando a la Oficina o respondiendo \"STOP\" a un mensaje promocional, sin afectar mi atención.",
         ],
         fields: [
           {
@@ -653,7 +693,7 @@ var FORMS = [
     ],
   },
   {
-    id: 7,
+    id: 8,
     title: "Cuidados Después de su Tratamiento",
     subtitle: "Guía general para su recuperación",
     audience: "Pacientes de Botox",
@@ -723,48 +763,29 @@ var FORMS = [
     ],
   },
   {
-    id: 8,
+    id: 9,
     title: "Consentimiento · Neuromoduladores",
     subtitle: "Tratamiento con Xeomin® (incobotulinumtoxinA)",
     audience: "Pacientes de Botox",
     initials: true,
     doctorDeclaration:
-      "Declaración de la Dra.: expliqué el procedimiento, el producto, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
+      "Declaración de la Doctora: expliqué el procedimiento, el producto, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
     sections: [
       {
         heading: "1. Qué es",
         body: [
           "Xeomin® es una toxina botulínica tipo A que se inyecta en músculos específicos para relajarlos temporalmente y suavizar líneas de expresión (frente, entrecejo, patas de gallo, entre otras). No elimina arrugas en reposo ya marcadas en la piel.",
+          "Las áreas que más se tratan son el entrecejo (glabela), la frente y las patas de gallo. Su Doctora determinará cuáles aplican a su caso según la evaluación realizada el día de su cita.",
         ],
       },
       {
-        heading: "2. Área(s) tratada(s) — lo completa la oficina el día del tratamiento",
-        fields: [
-          {
-            kind: "rows",
-            id: "areas",
-            label: "Áreas (Entrecejo/glabela, Frente, Patas de gallo, Otra)",
-            columns: ["Área", "Unidades", "¿Se trató? (Sí/No)"],
-            rowCount: 4,
-          },
-        ],
-      },
-      {
-        heading: "3. Confirmo que",
+        heading: "2. Confirmo que",
         body: [
           "No tengo alergia conocida a la toxina botulínica o sus componentes; no tengo una enfermedad neuromuscular (miastenia gravis, ELA, síndrome de Eaton-Lambert); no estoy embarazada ni lactando; e informé mis medicamentos (incluyendo relajantes musculares o antibióticos tipo aminoglucósido).",
         ],
-        fields: [
-          {
-            kind: "checkbox",
-            id: "confirmo",
-            label: "Confirmo lo anterior.",
-            required: true,
-          },
-        ],
       },
       {
-        heading: "4. Riesgos y efectos secundarios",
+        heading: "3. Riesgos y efectos secundarios",
         body: [
           "Comunes: dolor, moretón o enrojecimiento en el sitio de inyección; dolor de cabeza leve; sensación de pesadez temporal en el área.",
           "Menos comunes: asimetría; caída temporal del párpado o la ceja (ptosis); hinchazón; síntomas parecidos a gripe.",
@@ -773,13 +794,13 @@ var FORMS = [
         ],
       },
       {
-        heading: "5. Resultados y cuidados",
+        heading: "4. Resultados y cuidados",
         body: [
           "El efecto inicia en 3-7 días, con resultado máximo a las 2 semanas, y dura aproximadamente 3-4 meses; podría necesitar retoque. Evite frotar o masajear el área, acostarse boca abajo, o hacer ejercicio intenso en las 4 horas siguientes; manténgase en posición vertical ese tiempo.",
         ],
       },
       {
-        heading: "6. Alternativas",
+        heading: "5. Alternativas",
         body: [
           "Rellenos dérmicos, tratamientos tópicos/láser para líneas de expresión, o no tratar.",
         ],
@@ -800,43 +821,28 @@ var FORMS = [
     ],
   },
   {
-    id: 9,
+    id: 12,
     title: "Consentimiento · Escleroterapia",
     subtitle: "Tratamiento con Asclera® (polidocanol) 0.5% y 1%",
     audience: "Pacientes de escleroterapia",
     initials: true,
     doctorDeclaration:
-      "Declaración de la Dra.: expliqué el procedimiento, el producto, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
+      "Declaración de la Doctora: expliqué el procedimiento, el producto, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
     sections: [
       {
         heading: "1. Qué es",
         body: [
-          "Se inyecta Asclera® (polidocanol) en la vena; irrita su pared y el cuerpo la absorbe con el tiempo. 0.5% para arañitas finas, 1% para venas reticulares (más grandes). Puede usarse una, la otra, o ambas.",
+          "La escleroterapia es un procedimiento para tratar venas varicosas superficiales de las piernas — arañitas vasculares y venas reticulares — mediante la inyección de un medicamento esclerosante, Asclera® (polidocanol), directamente en la vena. El medicamento irrita la pared interna de la vena, haciendo que se colapse y cierre; con el tiempo el cuerpo la reabsorbe y la sangre circula por venas sanas cercanas. Se realiza en el consultorio, sin anestesia general, mediante varias inyecciones con una aguja muy fina. Se utiliza 0.5% para arañitas finas y 1% para venas reticulares (de mayor calibre); según su caso, puede usarse una concentración, la otra, o ambas.",
         ],
       },
       {
-        heading: "2. Área(s) y concentración — lo completa la oficina el día del tratamiento",
-        fields: [
-          {
-            kind: "rows",
-            id: "areas",
-            label: "Áreas (Pierna derecha, Pierna izquierda)",
-            columns: ["Área", "Concentración (Asclera 0.5% / 1%)", "¿Se usó? (Sí/No)"],
-            rowCount: 2,
-          },
-        ],
-      },
-      {
-        heading: "3. Confirmo que",
+        heading: "2. Confirmo que",
         body: [
-          "He informado a la Oficina mis medicamentos (incl. anticoagulantes), si estoy embarazada/lactando, y si tengo antecedentes de coágulos, flebitis, problemas de circulación o alergia al polidocanol.",
-        ],
-        fields: [
-          { kind: "checkbox", id: "confirmo", label: "Confirmo lo anterior.", required: true },
+          "He informado a la Oficina mis medicamentos (ej. anticoagulantes), si estoy embarazada/lactando, y si tengo antecedentes de coágulos, flebitis, problemas de circulación o alergia al polidocanol.",
         ],
       },
       {
-        heading: "4. Riesgos",
+        heading: "3. Riesgos",
         body: [
           "Comunes: moretones, enrojecimiento, picazón o ardor; manchas marrón (hiperpigmentación) que suelen aclarar en meses, raramente permanentes; nuevas arañitas finas (\"matting\").",
           "Menos comunes: úlcera si el medicamento sale de la vena; flebitis; reacción alérgica (rara vez severa).",
@@ -845,13 +851,13 @@ var FORMS = [
         ],
       },
       {
-        heading: "5. Resultados y cuidados",
+        heading: "4. Resultados y cuidados",
         body: [
-          "Resultado gradual (3-6 semanas arañitas finas; hasta 3-4 meses reticulares); común necesitar más de una sesión; no cura la tendencia a formar nuevas venitas. Podría necesitar medias de compresión 24-72+ horas; evite sol directo, calor extremo y vuelos/viajes largos en el área las primeras semanas.",
+          "Resultado gradual (3-6 semanas arañitas finas; hasta 3-4 meses reticulares); común necesitar más de una sesión; no cura la tendencia a formar nuevas venitas. Podría necesitar medias de compresión 24-72+ horas; evite sol directo, calor extremo y vuelos/viajes largos las primeras semanas.",
         ],
       },
       {
-        heading: "6. Alternativas",
+        heading: "5. Alternativas",
         body: [
           "Medias de compresión sin inyecciones, láser, cirugía para venas más grandes, o no tratar.",
         ],
@@ -872,48 +878,37 @@ var FORMS = [
     ],
   },
   {
-    id: 10,
+    id: 13,
     title: "Consentimiento · Sueroterapia",
     subtitle: "Infusiones intravenosas de vitaminas y minerales",
     audience: "Pacientes de sueros",
     initials: true,
     doctorDeclaration:
-      "Declaración de la Dra.: expliqué el procedimiento, los ingredientes, los riesgos y lo que puede esperar, y respondí sus preguntas.",
+      "Declaración de la Doctora: expliqué el procedimiento, los ingredientes, los riesgos y lo que puede esperar, y respondí sus preguntas.",
     sections: [
       {
         heading: "1. Qué es",
         body: [
-          "Administración de líquidos, vitaminas y minerales directo en la vena para absorción más rápida. Fines de bienestar (hidratación, energía, inmunidad); no es tratamiento ni cura de ninguna enfermedad.",
+          "Administración de líquidos, vitaminas y minerales directo al torrente sanguíneo para absorción más rápida. Fines de bienestar (hidratación, energía, inmunidad); no es tratamiento ni cura de ninguna enfermedad.",
         ],
       },
       {
-        heading: "2. Ingredientes que podría recibir — lo completa la oficina el día del tratamiento",
+        heading: "2. Ingredientes",
         body: [
           "Complejo de Vitaminas B · Mineral Blend · Vitamina C · Biotina · Magnesio · Zinc · NAD+",
-        ],
-        fields: [
-          {
-            kind: "rows",
-            id: "ingredientes",
-            label: "Ingredientes de hoy",
-            columns: ["Ingrediente", "¿Incluido hoy? (Sí/No)", "Dosis"],
-            rowCount: 7,
-          },
+          "La inclusión de cada ingrediente será discutida con usted luego de la evaluación médica y según las recomendaciones de la Doctora.",
         ],
       },
       {
         heading: "3. Confirmo que",
         body: [
-          "No tengo alergia a estos ingredientes; no tengo enfermedad renal/cardíaca, deficiencia de G6PD ni diálisis (relevante para dosis altas de Vit. C y Magnesio), o lo discutí con la Dra.; no estoy embarazada/lactando sin discutirlo; informé mis medicamentos y condiciones.",
-        ],
-        fields: [
-          { kind: "checkbox", id: "confirmo", label: "Confirmo lo anterior.", required: true },
+          "No tengo alergia a estos ingredientes; no tengo enfermedad renal/cardíaca, deficiencia de G6PD ni diálisis (relevante para dosis altas de Vit. C y Magnesio), o lo discutí con la Doctora; no estoy embarazada/lactando sin discutirlo; informé mis medicamentos y condiciones.",
         ],
       },
       {
         heading: "4. Riesgos",
         body: [
-          "Comunes: dolor/moretón en el sitio; frío, sabor metálico o calor pasajero; orinar más.",
+          "Comunes: dolor/moretón en el sitio; frío, sabor metálico o calor pasajero; aumento en frecuencia urinaria.",
           "Menos comunes: mareo; náusea; flebitis; infiltración (salida del líquido de la vena).",
           "Con NAD+: puede causar calambres, opresión en el pecho, palpitaciones o rubor; mejora al bajar la velocidad del goteo.",
           "Raras pero serias: anafilaxia, infección en el sitio, desbalance de electrolitos, o sobrecarga de líquido en problemas cardíacos/renales.",
@@ -959,7 +954,7 @@ var FORMS = [
     audience: "Pacientes de manejo de peso",
     initials: true,
     doctorDeclaration:
-      "Declaración de la Dra.: expliqué el programa, los medicamentos, los riesgos, contraindicaciones y resultados esperados, y respondí sus preguntas.",
+      "Declaración de la Doctora: expliqué el programa, los medicamentos, los riesgos, contraindicaciones y resultados esperados, y respondí sus preguntas.",
     sections: [
       {
         heading: "1. Qué es",
@@ -976,11 +971,11 @@ var FORMS = [
         ],
       },
       {
-        heading: "2. Confirmo que no tengo (o lo discutí con la Dra.)",
+        heading: "2. Confirmo que no tengo (o lo discutí con la Doctora)",
         bullets: [
           "Historial personal o familiar de carcinoma medular de tiroides o síndrome de neoplasia endocrina múltiple tipo 2 (MEN 2).",
           "Antecedente de pancreatitis, enfermedad severa de la vesícula biliar, o enfermedad gastrointestinal severa.",
-          "Estoy embarazada, intento estarlo o estoy lactando (debo descontinuar antes de buscar embarazo, según indique la Dra.).",
+          "Estoy embarazada, intento estarlo o estoy lactando (debo descontinuar antes de buscar embarazo, según indique la Doctora).",
           "Alergia conocida a semaglutide, tirzepatide o sus componentes.",
         ],
         fields: [
@@ -1031,55 +1026,49 @@ var FORMS = [
     ],
   },
   {
-    id: 12,
+    id: 10,
     title: "Consentimiento · Rellenos y Bioestimuladores",
     subtitle: "Tratamiento con Belotero Balance® y/o Radiesse®",
     audience: "Pacientes de fillers",
     initials: true,
     doctorDeclaration:
-      "Declaración de la Dra.: expliqué el procedimiento, los productos, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
+      "Declaración de la Doctora: expliqué el procedimiento, los productos, los riesgos, alternativas y resultados esperados, y respondí sus preguntas.",
     sections: [
       {
         heading: "1. Qué es",
         body: [
           "Belotero Balance® (ácido hialurónico) y Radiesse® (calcium hydroxyapatite) son rellenos inyectables que devuelven volumen, suavizan surcos y definen rasgos. Radiesse además estimula la propia producción de colágeno (bioestimulación).",
         ],
-        fields: [
-          {
-            kind: "rows",
-            id: "areas",
-            label: "Áreas tratadas — lo completa la oficina el día del tratamiento",
-            columns: ["Área", "Producto (Belotero / Radiesse)", "¿Se usó? (Sí/No)"],
-            rowCount: 2,
-          },
-        ],
       },
       {
-        heading: "2. Confirmo que",
+        heading: "2. Áreas comúnmente tratadas",
         body: [
-          "No tengo alergia conocida a estos productos ni a la lidocaína; no tengo infección activa de piel en el área; informé a la Oficina si uso anticoagulantes, aspirina o tengo tendencia a cicatrices queloides; y no estoy embarazada/lactando sin discutirlo con la Dra.",
-        ],
-        fields: [
-          { kind: "checkbox", id: "confirmo", label: "Confirmo lo anterior.", required: true },
+          "Surcos nasogenianos, líneas de marioneta, mejillas, mentón, contorno facial y manos, entre otras. Su Doctora determinará cuáles aplican a su caso según la evaluación realizada el día de su cita.",
         ],
       },
       {
-        heading: "3. Riesgos y efectos secundarios",
+        heading: "3. Confirmo que",
+        body: [
+          "No tengo alergia conocida a estos productos ni a la lidocaína; no tengo infección activa de piel en el área; informé a la Oficina si uso anticoagulantes, aspirina o tengo tendencia a cicatrices queloides; y no estoy embarazada/lactando sin discutirlo con la Doctora.",
+        ],
+      },
+      {
+        heading: "4. Riesgos y efectos secundarios",
         body: [
           "Comunes: hinchazón, moretones, enrojecimiento o sensibilidad; pequeños bultos que suelen mejorar con masaje o en días/semanas.",
           "Menos comunes: asimetría; infección; reacción alérgica; nódulos o granulomas de aparición tardía (más descritos con bioestimuladores como Radiesse).",
-          "Raras pero serias: oclusión vascular — si el producto entra a un vaso sanguíneo, puede causar daño o muerte del tejido de la piel y, muy raramente si ocurre cerca de los ojos, pérdida de visión. Es una complicación rara pero seria; la Dra. toma medidas para prevenirla y sabe reconocerla y tratarla de inmediato.",
+          "Raras pero serias: oclusión vascular — si el producto entra a un vaso sanguíneo, puede causar daño o muerte del tejido de la piel y, muy raramente si ocurre cerca de los ojos, pérdida de visión. Es una complicación rara pero seria; la Doctora toma medidas para prevenirla y sabe reconocerla y tratarla de inmediato.",
           "No recomendable si tengo: infección activa en el área, alergia a los componentes, o un trastorno de coagulación no controlado.",
         ],
       },
       {
-        heading: "4. Resultados y cuidados",
+        heading: "5. Resultados y cuidados",
         body: [
           "Resultado visible de inmediato, que se asienta en ~2 semanas. Belotero dura aproximadamente 6-12 meses; Radiesse, 12 meses o más. Evite maquillaje el mismo día, calor/frío extremo, ejercicio intenso 24 horas, y tratamientos dentales o faciales por 2 semanas. Puede aplicar hielo si hay hinchazón.",
         ],
       },
       {
-        heading: "5. Alternativas",
+        heading: "6. Alternativas",
         body: [
           "Neuromoduladores (para líneas dinámicas), bioestimuladores de colágeno, o no recibir tratamiento.",
         ],
@@ -1105,14 +1094,14 @@ var FORMS = [
 
 /* ---------- Estado (solo en esta sesión; nada se guarda en el teléfono) ---------- */
 var SERVICES = [
-  { id:"botox", label:"Botox (neuromoduladores)", desc:"Formularios 1–5, 7 y 8", forms:[7,8] },
-  { id:"escleroterapia", label:"Escleroterapia", desc:"Formularios 1–5 y 9", forms:[9] },
-  { id:"sueros", label:"Sueros (sueroterapia)", desc:"Formularios 1–5 y 10", forms:[10] },
-  { id:"peso", label:"Manejo de peso (GLP-1)", desc:"Formularios 1–5 y 11", forms:[11] },
-  { id:"fillers", label:"Fillers / bioestimuladores", desc:"Formularios 1–5 y 12", forms:[12] },
-  { id:"general", label:"General / otro servicio", desc:"Solo formularios 1–5", forms:[] }
+  { id:"botox", label:"Botox (neuromoduladores)", desc:"Formularios 1–7, 8 y 9", forms:[8,9] },
+  { id:"escleroterapia", label:"Escleroterapia", desc:"Formularios 1–7 y 12", forms:[12] },
+  { id:"sueros", label:"Sueros (sueroterapia)", desc:"Formularios 1–7 y 13", forms:[13] },
+  { id:"peso", label:"Manejo de peso (GLP-1)", desc:"Formularios 1–7 y 11", forms:[11] },
+  { id:"fillers", label:"Fillers / bioestimuladores", desc:"Formularios 1–7 y 10", forms:[10] },
+  { id:"general", label:"General / otro servicio", desc:"Solo formularios 1–7", forms:[] }
 ];
-var BASE_FORMS = [1,2,3,4,5];
+var BASE_FORMS = [1,2,3,4,5,6,7];
 
 var state = {
   step: "start",           // start | form | sign | send
@@ -1167,8 +1156,6 @@ function apptText(){
 function payMethodText(){
   var p = state.patient;
   if (p.payMethod === "ath") return "Depósito de $50: enviado por ATH Móvil. Código de confirmación: " + (p.athCode || "—") + ".";
-  if (p.payMethod === "tarjeta") return "Depósito de $50: el paciente pagará presencialmente vía tarjeta de crédito o débito.";
-  if (p.payMethod === "efectivo") return "Depósito de $50: el paciente pagará en efectivo presencialmente en la cita.";
   return "Depósito de $50: sin confirmar.";
 }
 function scrollTop(){ window.scrollTo({top:0, behavior:"auto"}); }
@@ -1213,16 +1200,12 @@ function renderStart(){
       svc+
       '<div id="form-preview"></div>'+
       '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">Depósito de $50 <span class="req">*</span></span>'+
-      '<p class="small" style="margin:0 0 8px">Confirme que su cita está confirmada y elija cómo pagará los $50 de depósito.</p>'+
+      '<p class="small" style="margin:0 0 8px">Confirme que su cita está confirmada. El depósito de $50 se paga por ATH Móvil.</p>'+
       '<label class="choice"><input type="radio" name="paymethod" value="ath"'+(p.payMethod==="ath"?" checked":"")+' />'+
       '<span><span class="t">Ya envié los $50 por ATH Móvil.</span></span></label>'+
       '<div id="ath-code-box" style="display:'+(p.payMethod==="ath"?"block":"none")+';margin:2px 0 10px 34px">'+
       '<label class="flabel" for="p-athcode">Código de confirmación de ATH Móvil <span class="req">*</span></label>'+
       '<input type="text" id="p-athcode" inputmode="numeric" autocomplete="off" value="'+esc(p.athCode)+'" placeholder="Escriba el código de confirmación" /></div>'+
-      '<label class="choice"><input type="radio" name="paymethod" value="tarjeta"'+(p.payMethod==="tarjeta"?" checked":"")+' />'+
-      '<span><span class="t">Voy a pagar presencialmente vía tarjeta de crédito o débito.</span></span></label>'+
-      '<label class="choice"><input type="radio" name="paymethod" value="efectivo"'+(p.payMethod==="efectivo"?" checked":"")+' />'+
-      '<span><span class="t">Voy a pagar en efectivo presencialmente en la cita.</span></span></label>'+
       '<div class="error" id="err" role="alert"></div>'+
       '<div class="nav"><button type="button" class="primary" id="btn-start">Comenzar mis formularios</button></div>'+
     '</section>';
@@ -1251,7 +1234,7 @@ function renderStart(){
     if (q.name.trim().length < 3) return showError("Escriba el nombre completo del paciente.");
     if (q.phone.replace(/\D/g,"").length < 10) return showError("Escriba un teléfono válido de 10 dígitos.");
     if (!q.services.length) return showError("Marque el servicio de su cita.");
-    if (!q.payMethod) return showError("Elija cómo pagará los $50 de depósito.");
+    if (!q.payMethod) return showError("Confirme el pago del depósito de $50 por ATH Móvil.");
     if (q.payMethod === "ath" && !q.athCode.trim()) return showError("Escriba el código de confirmación de ATH Móvil.");
     state.formIds = selectedFormIds();
     state.formIndex = 0;
@@ -1326,7 +1309,7 @@ function renderForm(){
     var key = SHARED_FIELDS[fid];
     if (state.shared[key]) answers[fid] = state.shared[key];
   });
-  if (formId === 7 && !answers.tratamiento_realizado && state.patient.services.indexOf("botox") >= 0)
+  if (formId === 8 && !answers.tratamiento_realizado && state.patient.services.indexOf("botox") >= 0)
     answers.tratamiento_realizado = "Botox (Xeomin)";
 
   var body = form.sections.map(function(s){
@@ -1604,8 +1587,6 @@ function mailBody(){
   var p = state.patient;
   var pago;
   if (p.payMethod === "ath") pago = "Ya envié los $50 de depósito por ATH Móvil. Código de confirmación: " + (p.athCode || "—") + ".";
-  else if (p.payMethod === "tarjeta") pago = "Voy a pagar los $50 de depósito presencialmente vía tarjeta de crédito o débito.";
-  else if (p.payMethod === "efectivo") pago = "Voy a pagar los $50 de depósito en efectivo presencialmente en la cita.";
   else pago = "Depósito de $50: sin confirmar.";
   return "Hola, soy " + p.name + ". Completé y firmé mis formularios (" + state.formIds.join(", ") + ") " +
     "para mi cita" + (apptText() ? " del " + apptText() : "") + ".\n" +
@@ -1629,8 +1610,8 @@ function buildRespuestas(){
     });
     // Agrupar los campos "rows" (claves planas areas_0_0, areas_0_1...)
     // en un arreglo de filas {columna: valor}, que es lo que espera pdf-fill.js.
-    // Sin esto, pdf-fill.js no encuentra f8_areas como arreglo y las áreas
-    // (Form 8/9), ingredientes (Form 10) y tablas (Form 3/12) salen vacías.
+    // Sin esto, pdf-fill.js no encuentra las tablas (Historial, form 7)
+    // como arreglos y salen vacías en el PDF.
     (form.sections || []).forEach(function(section){
       (section.fields || []).forEach(function(field){
         if (field.kind !== "rows") return;
@@ -1657,6 +1638,28 @@ function buildRespuestas(){
   });
   return out;
 }
+/* Firma de la Doctora para el sello automático de la Declaración
+   (consentimientos de procedimiento, docs 9–13): se busca UNA vez en
+   assets/firma-doctora.png, junto a esta página. Si el archivo no
+   existe (todavía no se ha subido), se devuelve null y el flujo sigue
+   exactamente igual que siempre: sin sello y sin error. */
+var firmaDoctoraPromise = null;
+function loadFirmaDoctora(){
+  if (firmaDoctoraPromise) return firmaDoctoraPromise;
+  firmaDoctoraPromise = fetch("assets/firma-doctora.png").then(function(res){
+    if (!res.ok) return null;
+    return res.blob();
+  }).then(function(blob){
+    if (!blob) return null;
+    return new Promise(function(resolve){
+      var fr = new FileReader();
+      fr.onload = function(){ resolve(fr.result); };
+      fr.onerror = function(){ resolve(null); };
+      fr.readAsDataURL(blob);
+    });
+  }).catch(function(){ return null; });
+  return firmaDoctoraPromise;
+}
 /* Rellena los PDFs originales en el navegador del paciente (pdf-lib).
    Devuelve [{formId, filename, base64}] o [] si no se pudo. */
 function fillAllPdfs(){
@@ -1673,26 +1676,29 @@ function fillAllPdfs(){
     firmaImagen: state.signatureImage || "",
     respuestas: buildRespuestas()
   };
-  var jobs = state.formIds.map(function(id){
-    var filename = FORM_PDF[id];
-    if (!filename) return Promise.resolve(null);
-    return fetch("pdfs/" + filename).then(function(res){
-      if (!res.ok) throw new Error("no se pudo cargar " + filename);
-      return res.arrayBuffer();
-    }).then(function(buf){
-      var d = Object.assign({}, datos, { formFile: filename });
-      return pdfFillOne(buf, d, window.PDFLib);
-    }).then(function(bytes){
-      var bin = "";
-      var arr = new Uint8Array(bytes);
-      for (var i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
-      return { formId: id, filename: filename, base64: btoa(bin) };
-    }).catch(function(err){
-      return { formId: id, filename: filename, base64: "", error: String(err && err.message || err) };
+  return loadFirmaDoctora().then(function(firmaDoctora){
+    if (firmaDoctora) datos.firmaDoctora = firmaDoctora;
+    var jobs = state.formIds.map(function(id){
+      var filename = FORM_PDF[id];
+      if (!filename) return Promise.resolve(null);
+      return fetch("pdfs/" + filename).then(function(res){
+        if (!res.ok) throw new Error("no se pudo cargar " + filename);
+        return res.arrayBuffer();
+      }).then(function(buf){
+        var d = Object.assign({}, datos, { formFile: filename });
+        return pdfFillOne(buf, d, window.PDFLib);
+      }).then(function(bytes){
+        var bin = "";
+        var arr = new Uint8Array(bytes);
+        for (var i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+        return { formId: id, filename: filename, base64: btoa(bin) };
+      }).catch(function(err){
+        return { formId: id, filename: filename, base64: "", error: String(err && err.message || err) };
+      });
     });
-  });
-  return Promise.all(jobs).then(function(list){
-    return list.filter(function(x){ return x && x.base64; });
+    return Promise.all(jobs).then(function(list){
+      return list.filter(function(x){ return x && x.base64; });
+    });
   });
 }
 function buildIntakePayload(){
@@ -1919,7 +1925,7 @@ function renderBooking(){
         '<h2>Cita agendada</h2>'+
         '<p>Su cita quedó agendada para el '+esc(r.inicioTexto || (bk.fecha + " a las " + bk.selectedTexto))+'.<br />'+
         'Servicio: '+esc(serviceLabel(bk.serviceId))+'</p>'+
-        '<p>La oficina le contactará para confirmar y darle los próximos pasos: el depósito de $50 y el código para completar sus formularios.</p>'+
+        '<p>La oficina le contactará para confirmar y darle los próximos pasos: el depósito de $50 por ATH Móvil y el código para completar sus formularios.</p>'+
         '<div class="nav"><button type="button" class="primary" id="bk-to-forms">Completar mis formularios</button></div>'+
       '</section>';
     document.getElementById("bk-to-forms").addEventListener("click", function(){ showTab("forms"); });

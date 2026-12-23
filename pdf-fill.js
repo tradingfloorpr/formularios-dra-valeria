@@ -25,7 +25,7 @@ var PDF_COL_KEY = {
   ingrediente: "ingrediente", incluidohoysino: "incluido", dosis: "dosis",
   operacionotratamiento: "operacion", ano: "ano", comentarios: "comentarios",
   medicamentosuplemento: "medicamento", frecuencia: "frecuencia",
-  alergicoamedicamentoalimentolatexanestesicootro: "alergico",
+  alergicoaamedicamentoalimentolatexanestesicootro: "alergico",
   reaccionquelecausa: "reaccion"
 };
 
@@ -47,40 +47,11 @@ function pdfNormalize(respuestas) {
       });
     });
   }
-  // Áreas (forms 8 y 9): f8_area_<área> = "Sí"/"No"
-  ["f8", "f9"].forEach(function (form) {
-    var rows = respuestas[form + "_areas"];
-    if (!Array.isArray(rows)) return;
-    rows.forEach(function (row) {
-      if (!row || typeof row !== "object") return;
-      var area = "", tratado = "";
-      Object.keys(row).forEach(function (col) {
-        var nk = pdfNormKey(col);
-        if (nk === "area") area = pdfNormKey(String(row[col] || ""));
-        if (nk === "setratosino" || nk === "seusosino") tratado = String(row[col] || "").trim();
-      });
-      if (area && tratado) flat[form + "_area_" + area] = tratado;
-      if (form === "f8" && area && ["entrecejo", "frente", "patasdegallo"].indexOf(area) < 0) {
-        flat["f8_areas_otra"] = row["Área"] || "";
-      }
-    });
-  });
-  // Ingredientes (form 10): lista de los incluidos hoy (Sí)
-  var rows10 = respuestas["f10_ingredientes"];
-  if (Array.isArray(rows10)) {
-    var incl = [];
-    rows10.forEach(function (row) {
-      if (!row || typeof row !== "object") return;
-      var ing = "", inc = "";
-      Object.keys(row).forEach(function (col) {
-        var nk = pdfNormKey(col);
-        if (nk === "ingrediente") ing = String(row[col] || "").trim();
-        if (nk === "incluidohoysino") inc = String(row[col] || "").trim();
-      });
-      if (ing && inc.toLowerCase() === "sí") incl.push(ing);
-    });
-    flat["f10_ingredientes"] = incl;
-  }
+  // (Los consentimientos nuevos —docs 9, 10, 12 y 13— ya no traen
+  // tablas de áreas ni de ingredientes: aparecen como texto en el
+  // propio documento. Los casos especiales que aplanaban esas tablas
+  // se eliminaron; queda solo el aplanado genérico de filas, que es
+  // el que usa el Historial Médico —doc 7—.)
   return flat;
 }
 
@@ -169,6 +140,18 @@ async function pdfFillOne(pdfBytes, datos, pdfLib) {
       sigImg = await doc.embedPng(cropped);
     } catch (e) { sigImg = null; }
   }
+  // Firma de la Doctora (sello automático en la Declaración de los
+  // consentimientos de procedimiento): solo se prepara si la página
+  // envió la imagen (assets/firma-doctora.png). Sin el archivo,
+  // datos.firmaDoctora es null y el flujo sigue igual que siempre.
+  var docImg = null;
+  if (datos.firmaDoctora) {
+    try {
+      var croppedDoc = await pdfCropSignature(datos.firmaDoctora);
+      docImg = await doc.embedPng(croppedDoc);
+    } catch (e) { docImg = null; }
+  }
+  var patientSignedHere = false;
   // El nombre del archivo se deduce del contenido: usamos el mapa por
   // el nombre que nos pasa el llamador (datos.formFile).
   var placements = (window.PDF_MAPA || {})[datos.formFile] || [];
@@ -216,8 +199,25 @@ async function pdfFillOne(pdfBytes, datos, pdfLib) {
         var x = pl.x + (rectW - w) / 2;
         var yBottom = PDF_PAGE_H - (pl.y + rectH) + (rectH - h) / 2;
         page.drawImage(sigImg, { x: x, y: yBottom, width: w, height: h });
+        patientSignedHere = true;
       }
     }
   });
+  // Sello de la firma de la Doctora: se aplica SOLO si (a) el paciente
+  // firmó este documento (su firma quedó estampada arriba) y (b) la
+  // imagen de la firma de la Doctora existe y se pudo cargar.
+  if (docImg && patientSignedHere) {
+    placements.forEach(function (pl) {
+      if (pl.type !== "doctor_signature") return;
+      var page = doc.getPage(pl.page);
+      if (!page) return;
+      var dims = docImg.scale(1);
+      var scale = Math.min(pl.w / dims.width, pl.h / dims.height);
+      var w = dims.width * scale, h = dims.height * scale;
+      var x = pl.x + (pl.w - w) / 2;
+      var yBottom = PDF_PAGE_H - (pl.y + pl.h) + (pl.h - h) / 2;
+      page.drawImage(docImg, { x: x, y: yBottom, width: w, height: h });
+    });
+  }
   return await doc.save();
 }
