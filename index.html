@@ -228,6 +228,26 @@
   .cover .choice h2{padding-bottom:0}
   .cover .choice h2::after{display:none}
   .cover .choice::before{content:"";display:block;width:34px;height:17px;margin:0 auto 10px;border-radius:99px 99px 0 0;background:linear-gradient(180deg,var(--gold),var(--teal));opacity:.85}
+  /* ===== Parejo y centrado + palmas de fondo (2026-12-23) ===== */
+  body{min-height:100svh}
+  h1,h2{text-wrap:balance}
+  h2{font-size:clamp(22px,5.6vw,26px)}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
+  .slots .slot{width:100%;text-align:center;padding-left:6px;padding-right:6px}
+  .nav>*{flex:1 1 180px}
+  .formlist li{align-items:flex-start}
+  .formlist .num{transform:none;margin-top:2px}
+  .cover .choices{align-items:stretch}
+  .cover .choice{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  @media (max-width:480px){.card{padding:20px 16px}}
+  body::before,body::after{
+    content:"";position:fixed;z-index:-1;pointer-events:none;
+    width:min(420px,60vw);aspect-ratio:1/1;background-repeat:no-repeat;background-size:contain;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cg fill='%23c2611f' fill-opacity='0.15'%3E%3Cpath d='M300 4C230 0 160 8 96 30c64-8 136-14 204-10z'/%3E%3Cpath d='M300 6c-64 10-124 38-180 80 52-28 116-48 180-60z'/%3E%3Cpath d='M300 10c-52 24-94 72-132 130 36-48 80-96 132-128z'/%3E%3Cpath d='M300 16c-36 36-60 96-74 162 16-60 38-120 74-158z'/%3E%3Cpath d='M300 24c-14 42-18 108-18 182 4-68 10-134 18-182z'/%3E%3C/g%3E%3Cg fill='%23dd8f3e' fill-opacity='0.20'%3E%3Cpath d='M300 2C248 4 196 16 150 40c50-12 100-22 150-26z'/%3E%3Cpath d='M300 8c-44 18-82 48-114 88 34-34 72-62 114-82z'/%3E%3Cpath d='M300 14c-28 30-48 74-60 124 14-46 34-88 60-120z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  body::before{top:0;right:0}
+  body::after{bottom:0;left:0;transform:rotate(180deg)}
+  @media (prefers-color-scheme: dark){body::before,body::after{opacity:.6}}
   @media print{.nav,header.clinic .contact{display:none}body{background:#fff}.card{box-shadow:none;border:0}}
 </style>
 </head>
