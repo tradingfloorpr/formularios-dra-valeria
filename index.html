@@ -1944,15 +1944,23 @@ function bkSubmit(){
 function renderBooking(){
   if (bk.done){
     var r = bk.done;
+    var cuando = r.inicioTexto || (bk.fecha + " a las " + bk.selectedTexto);
+    var smsBody = encodeURIComponent("Hola, soy " + bk.name + ". Confirmo mi cita de " + serviceLabel(bk.serviceId) + " para el " + cuando + ".");
     bookingView.innerHTML =
       '<section class="card center">'+
         '<div class="done-mark" aria-hidden="true">✓</div>'+
         '<h2>Cita agendada</h2>'+
-        '<p>Su cita quedó agendada para el '+esc(r.inicioTexto || (bk.fecha + " a las " + bk.selectedTexto))+'.<br />'+
+        '<p>Su cita quedó agendada para el '+esc(cuando)+'.<br />'+
         'Servicio: '+esc(serviceLabel(bk.serviceId))+'</p>'+
-        '<p>Próximo paso: complete ahora sus formularios — ya vienen con los datos de su cita. La oficina le contactará para el depósito de $50 por ATH Móvil.</p>'+
-        (r.pacienteCorreo ? '<p class="small">También le enviamos el enlace de los formularios a '+esc(bk.email)+'.</p>' : '')+
+        '<p><strong>Para confirmar su espacio, complete estos pasos:</strong></p>'+
+        '<div style="text-align:left">'+
+        '<p>1. Envíe un mensaje de texto a la clínica para confirmar su cita:</p>'+
+        '<div class="nav" style="margin-top:10px"><a class="btn primary" href="sms:+17875166400?&body='+smsBody+'">Enviar mensaje de confirmación</a></div>'+
+        '<p>2. Envíe el depósito de $50 por ATH Móvil y guarde el código de confirmación.</p>'+
+        '<p>3. Complete sus formularios — ya vienen con los datos de su cita:</p>'+
+        '</div>'+
         '<div class="nav"><button type="button" class="primary" id="bk-to-forms">Completar mis formularios</button></div>'+
+        (r.pacienteCorreo ? '<p class="small">También le enviamos el enlace de los formularios a '+esc(bk.email)+'.</p>' : '')+
       '</section>';
     document.getElementById("bk-to-forms").addEventListener("click", function(){
       state.patient.name = bk.name;
