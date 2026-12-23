@@ -222,7 +222,7 @@
   .sendbox{border-radius:18px;background:linear-gradient(180deg,var(--surface2),color-mix(in srgb,var(--surface2) 55%,var(--surface)))}
   .done-mark{background:linear-gradient(135deg,var(--gold),var(--teal));color:#fff;border-color:transparent}
   .sigwrap{border-radius:16px}
-  .cover .logo-plate{border-radius:170px 170px 22px 22px;padding:38px 22px 28px;position:relative}
+  .cover .logo-plate{border-radius:170px 170px 22px 22px;padding:24px 16px 18px;position:relative}
   .cover .logo-plate::after{content:"";position:absolute;inset:9px;border:1.5px solid var(--gold);border-radius:160px 160px 16px 16px;opacity:.55;pointer-events:none}
   .cover .choice{border-radius:120px 120px 18px 18px;padding:30px 12px 20px;background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface2) 45%,var(--surface)))}
   .cover .choice h2{padding-bottom:0}
@@ -269,7 +269,7 @@
 <div class="wrap hidden" id="booking-view"></div>
 
 <div class="cover" id="cover-view">
-  <div class="logo-plate"><img src="logo-clinica.png" alt="Dra. Valeria González Oliveras" /></div>
+  <div class="logo-plate"><img src="logo-clinica.png" width="872" height="269" alt="Dra. Valeria González Oliveras" /></div>
   <div class="choices">
     <button type="button" class="choice" id="cover-booking">
       <h2>Agendar cita</h2>
@@ -2051,7 +2051,6 @@ function renderBooking(){
   bookingView.innerHTML =
     '<section class="card">'+
       '<h2>Agendar su cita</h2>'+
-      '<p>Si no puede llamar, agende su cita aquí. La Doctora atiende lunes, miércoles y viernes, de 10:00 a. m. a 2:30 p. m.</p>'+
       '<label class="flabel" for="bk-name">Nombre completo <span class="req">*</span></label>'+
       '<input type="text" id="bk-name" autocomplete="name" value="'+esc(bk.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="bk-phone">Teléfono <span class="req">*</span></label>'+
