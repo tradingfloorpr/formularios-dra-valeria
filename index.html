@@ -157,6 +157,13 @@
   .center{text-align:center}
   footer{color:var(--muted);text-align:center;font-size:14px;margin-top:30px;padding:0 18px}
   .hidden{display:none!important}
+  .tabs{display:flex;gap:10px;max-width:760px;margin:18px auto 0;padding:0 18px}
+  .tabs .tab{flex:1 1 0;background:var(--surface);color:var(--teal);border-color:var(--line)}
+  @media (prefers-color-scheme: dark){.tabs .tab{color:var(--ink)}}
+  .tabs .tab.active{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+  .slots{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .slots .slot{background:var(--field);color:var(--ink);border-color:var(--line);min-height:50px;padding:10px 16px}
+  .slots .slot.selected{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
   @media print{.nav,header.clinic .contact{display:none}body{background:#fff}.card{box-shadow:none;border:0}}
 </style>
 </head>
@@ -169,7 +176,14 @@
   <a href="tel:+17875166400">787-516-6400</a> · <a href="tel:+17878577000">787-857-7000</a></p>
 </header>
 
+<nav class="tabs" aria-label="Secciones del portal">
+  <button type="button" class="tab active" id="tab-forms">Formularios</button>
+  <button type="button" class="tab" id="tab-booking">Agendar cita</button>
+</nav>
+
 <main class="wrap" id="app" aria-live="polite"></main>
+
+<div class="wrap hidden" id="booking-view"></div>
 
 <footer>
   <p>Si tiene una emergencia, llame al 911. Estos formularios no son para emergencias.</p>
@@ -1745,8 +1759,11 @@ function renderSend(){
       '<h2>Envíelos a la Doctora</h2>'+
       '<p>Sus formularios llegan a la Doctora al correo de la clínica:</p>'+
       '<p><code>'+CLINIC_EMAIL+'</code></p>'+
-      '<div class="send-actions"><a class="btn primary" id="btn-gmail" href="#" target="_blank" rel="noopener">Enviar por Gmail</a></div>'+
-      '<p class="small">Se abre Gmail con el correo de la Doctora ya dirigido. Adjunte el archivo que se descarga y pulse <strong>Enviar</strong>.</p>'+
+      '<div class="send-actions">'+
+        '<a class="btn primary" id="btn-mail" href="#">Enviar por correo</a>'+
+        '<a class="btn" id="btn-gmail" href="#" target="_blank" rel="noopener">Enviar por Gmail</a>'+
+      '</div>'+
+      '<p class="small">Se abre su app de correo con el correo de la Doctora ya dirigido. Adjunte el archivo que se descarga y pulse <strong>Enviar</strong>.</p>'+
       '<div class="error" id="err" role="alert"></div>'+
       '<div class="nav"><button type="button" class="ghost" id="btn-review">Revisar mis formularios</button></div>'+
     '</section>';
@@ -1770,11 +1787,205 @@ function renderSend(){
   document.getElementById("btn-gmail").addEventListener("click", function(){
     downloadPacket();
   });
+  /* Botón principal: mailto (la app de correo del paciente). En el iPhone,
+     el enlace web de Gmail abría la bandeja sin crear el borrador; el
+     mailto abre el correo ya dirigido en la app de correo. */
+  document.getElementById("btn-mail").href =
+    "mailto:" + CLINIC_EMAIL +
+    "?subject=" + encodeURIComponent(mailSubject()) +
+    "&body=" + encodeURIComponent(mailBody());
+  document.getElementById("btn-mail").addEventListener("click", function(){
+    downloadPacket();
+  });
   document.getElementById("btn-review").addEventListener("click", function(){
     state.formIndex = 0; renderForm();
   });
   scrollTop();
 }
+
+/* ---------- Agendar cita por la web (para quien no puede llamar) ----------
+   Pestaña "Agendar cita": consulta la disponibilidad real del calendario de
+   la clínica y crea la cita, con las mismas reglas de Sofia (lun/mié/vie,
+   9:30 a. m. a 2:00 p. m., tope diario de 150 minutos). El backend es el
+   mismo Apps Script del intake (INTAKE_URL), con action "disponibilidad"
+   y action "agendar". Si el backend aún no está actualizado, se muestra el
+   aviso con el teléfono de la clínica; nunca una vista rota. */
+var BK_DUR = { botox:30, peso:30, sueros:30, fillers:60, escleroterapia:60 };
+var BK_IDS = ["botox", "peso", "sueros", "fillers", "escleroterapia"];
+var BK_FALLBACK = "No se pudo cargar la disponibilidad en este momento. Por favor llame a la clínica al 787-516-6400.";
+var bk = {
+  rendered:false, name:"", phone:"", serviceId:"", fecha:"",
+  slots:[], selectedHora:"", selectedTexto:"",
+  loading:false, sending:false, message:"", nextDay:null, done:null
+};
+var bookingView = document.getElementById("booking-view");
+
+function bkDur(){ return BK_DUR[bk.serviceId] || 30; }
+function todayPR(){
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone:"America/Puerto_Rico", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+  } catch(e) {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2);
+  }
+}
+function bkPost(payload){
+  return fetch(INTAKE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).then(function(res){ return res.json(); });
+}
+function showTab(which){
+  var isForms = which === "forms";
+  app.classList.toggle("hidden", !isForms);
+  bookingView.classList.toggle("hidden", isForms);
+  document.getElementById("tab-forms").classList.toggle("active", isForms);
+  document.getElementById("tab-booking").classList.toggle("active", !isForms);
+  if (!isForms && !bk.rendered){ bk.rendered = true; renderBooking(); }
+  scrollTop();
+}
+function bkSync(){
+  var n = document.getElementById("bk-name"), t = document.getElementById("bk-phone");
+  if (n) bk.name = n.value;
+  if (t) bk.phone = t.value;
+}
+function bkShowError(msg){
+  var e = document.getElementById("bk-err");
+  if (!e) return;
+  e.textContent = msg; e.classList.add("show");
+  e.scrollIntoView({block:"center"});
+}
+function bkMaybeLoad(){
+  bk.slots = []; bk.selectedHora = ""; bk.selectedTexto = "";
+  bk.message = ""; bk.nextDay = null;
+  if (bk.serviceId && bk.fecha) bkLoad();
+  else renderBooking();
+}
+function bkLoad(){
+  bk.loading = true; bk.slots = []; bk.selectedHora = ""; bk.selectedTexto = "";
+  bk.message = ""; bk.nextDay = null;
+  renderBooking();
+  bkPost({ action:"disponibilidad", fecha: bk.fecha, duracionMin: bkDur() })
+    .then(function(res){
+      bk.loading = false;
+      if (!res || !res.ok){ bk.message = BK_FALLBACK; renderBooking(); return; }
+      if (res.esDiaTrabajo === false || res.diaLleno){
+        bk.message = res.mensaje || BK_FALLBACK;
+        bk.nextDay = res.proximoDia || null;
+      } else if (res.huecos && res.huecos.length){
+        bk.slots = res.huecos;
+      } else {
+        bk.message = "No quedan horarios disponibles ese día. Pruebe con otra fecha o llame a la clínica al 787-516-6400.";
+        bk.nextDay = res.proximoDia || null;
+      }
+      renderBooking();
+    })
+    .catch(function(){
+      bk.loading = false; bk.message = BK_FALLBACK; renderBooking();
+    });
+}
+function bkSubmit(){
+  bkSync();
+  if (!bk.name.trim()) return bkShowError("Escriba su nombre completo.");
+  if (bk.phone.replace(/\D/g,"").length < 10) return bkShowError("Escriba un teléfono válido de 10 dígitos.");
+  if (!bk.serviceId) return bkShowError("Seleccione el servicio.");
+  if (!bk.fecha) return bkShowError("Seleccione la fecha de su cita.");
+  if (!bk.selectedHora) return bkShowError("Seleccione un horario disponible.");
+  bk.sending = true;
+  renderBooking();
+  bkPost({ action:"agendar", nombre: bk.name.trim(), telefono: bk.phone,
+    servicio: serviceLabel(bk.serviceId), fecha: bk.fecha, hora: bk.selectedHora,
+    duracionMin: bkDur() })
+    .then(function(res){
+      bk.sending = false;
+      if (res && res.ok){ bk.done = res; renderBooking(); return; }
+      renderBooking();
+      bkShowError(((res && res.error) ? res.error + " " : "") +
+        "Si el problema continúa, llame a la clínica al 787-516-6400.");
+    })
+    .catch(function(){
+      bk.sending = false;
+      renderBooking();
+      bkShowError("No se pudo agendar su cita en este momento. Por favor llame a la clínica al 787-516-6400.");
+    });
+}
+function renderBooking(){
+  if (bk.done){
+    var r = bk.done;
+    bookingView.innerHTML =
+      '<section class="card center">'+
+        '<div class="done-mark" aria-hidden="true">✓</div>'+
+        '<h2>Cita agendada</h2>'+
+        '<p>Su cita quedó agendada para el '+esc(r.inicioTexto || (bk.fecha + " a las " + bk.selectedTexto))+'.<br />'+
+        'Servicio: '+esc(serviceLabel(bk.serviceId))+'</p>'+
+        '<p>La oficina le contactará para confirmar y darle los próximos pasos: el depósito de $50 y el código para completar sus formularios.</p>'+
+        '<div class="nav"><button type="button" class="primary" id="bk-to-forms">Completar mis formularios</button></div>'+
+      '</section>';
+    document.getElementById("bk-to-forms").addEventListener("click", function(){ showTab("forms"); });
+    scrollTop();
+    return;
+  }
+  var opts = '<option value="">Seleccione un servicio</option>' + BK_IDS.map(function(id){
+    return '<option value="'+id+'"'+(bk.serviceId===id ? " selected" : "")+'>'+esc(serviceLabel(id))+'</option>';
+  }).join("");
+  var avail = "";
+  if (bk.loading){
+    avail = '<p class="small">Consultando disponibilidad…</p>';
+  } else if (bk.message){
+    avail = '<div class="notice">'+esc(bk.message)+'</div>';
+    if (bk.nextDay){
+      avail += '<div class="nav"><button type="button" class="ghost" id="bk-nextday">Ver el '+esc(bk.nextDay.fechaTexto)+'</button></div>';
+    }
+  } else if (bk.slots.length){
+    avail = '<p><strong>Horarios disponibles</strong> — seleccione uno:</p><div class="slots">' +
+      bk.slots.map(function(h){
+        return '<button type="button" class="slot'+(bk.selectedHora===h.hora ? " selected" : "")+'" data-hora="'+h.hora+'" data-texto="'+esc(h.horaTexto)+'">'+esc(h.horaTexto)+'</button>';
+      }).join("") + '</div>';
+  }
+  bookingView.innerHTML =
+    '<section class="card">'+
+      '<h2>Agendar su cita</h2>'+
+      '<p>Si no puede llamar, agende su cita aquí. La Doctora atiende lunes, miércoles y viernes, de 9:30 a. m. a 2:00 p. m.</p>'+
+      '<label class="flabel" for="bk-name">Nombre completo <span class="req">*</span></label>'+
+      '<input type="text" id="bk-name" autocomplete="name" value="'+esc(bk.name)+'" placeholder="Nombre y apellidos" />'+
+      '<label class="flabel" for="bk-phone">Teléfono <span class="req">*</span></label>'+
+      '<input type="tel" id="bk-phone" autocomplete="tel" value="'+esc(bk.phone)+'" placeholder="787-555-1234" />'+
+      '<label class="flabel" for="bk-service">Servicio <span class="req">*</span></label>'+
+      '<select id="bk-service">'+opts+'</select>'+
+      '<label class="flabel" for="bk-date">Fecha <span class="req">*</span></label>'+
+      '<input type="date" id="bk-date" min="'+todayPR()+'" value="'+esc(bk.fecha)+'" />'+
+      '<div id="bk-avail">'+avail+'</div>'+
+      '<div class="error" id="bk-err" role="alert"></div>'+
+      '<div class="nav"><button type="button" class="primary" id="bk-submit"'+((bk.selectedHora && !bk.sending) ? "" : " disabled")+'>'+(bk.sending ? "Agendando…" : "Agendar mi cita")+'</button></div>'+
+    '</section>';
+  document.getElementById("bk-name").addEventListener("input", function(){ bk.name = this.value; });
+  document.getElementById("bk-phone").addEventListener("input", function(){ bk.phone = this.value; });
+  document.getElementById("bk-service").addEventListener("change", function(){
+    bkSync(); bk.serviceId = this.value; bkMaybeLoad();
+  });
+  document.getElementById("bk-date").addEventListener("change", function(){
+    bkSync(); bk.fecha = this.value; bkMaybeLoad();
+  });
+  var slotBtns = bookingView.querySelectorAll(".slot");
+  for (var i = 0; i < slotBtns.length; i++){
+    slotBtns[i].addEventListener("click", function(){
+      bkSync();
+      bk.selectedHora = this.getAttribute("data-hora");
+      bk.selectedTexto = this.getAttribute("data-texto");
+      renderBooking();
+    });
+  }
+  var nd = document.getElementById("bk-nextday");
+  if (nd) nd.addEventListener("click", function(){
+    bkSync();
+    bk.fecha = bk.nextDay.fecha;
+    bkLoad();
+  });
+  document.getElementById("bk-submit").addEventListener("click", bkSubmit);
+}
+document.getElementById("tab-forms").addEventListener("click", function(){ showTab("forms"); });
+document.getElementById("tab-booking").addEventListener("click", function(){ showTab("booking"); });
 
 /* ---------- Prellenado desde el enlace que envía la oficina ---------- */
 (function init(){
