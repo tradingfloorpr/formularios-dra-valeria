@@ -9,7 +9,7 @@
 <meta name="description" content="Formularios de consentimiento e historial médico para pacientes de la Dra. Valeria González Oliveras, Barranquitas, Puerto Rico." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#faf5ec; --surface:#ffffff; --surface2:#f5ecdc; --ink:#2f2a24; --muted:#7d7263;
@@ -175,6 +175,59 @@
   .slots{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
   .slots .slot{background:var(--field);color:var(--ink);border-color:var(--line);min-height:50px;padding:10px 16px}
   .slots .slot.selected{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+  /* ===== Boho moderno (2026-12-23): arcos, formas orgánicas, acentos cálidos ===== */
+  ::selection{background:#f3d9ae}
+  body{
+    background:
+      radial-gradient(560px 300px at 12% -40px, rgba(221,143,62,.16), transparent 70%),
+      radial-gradient(640px 340px at 95% 6%, rgba(173,78,24,.10), transparent 70%),
+      radial-gradient(rgba(173,78,24,.055) 1px, transparent 1.4px),
+      var(--bg);
+    background-size:auto,auto,22px 22px,auto;
+  }
+  @media (prefers-color-scheme: dark){
+    body{
+      background:
+        radial-gradient(560px 300px at 12% -40px, rgba(229,163,92,.10), transparent 70%),
+        radial-gradient(640px 340px at 95% 6%, rgba(201,106,36,.10), transparent 70%),
+        radial-gradient(rgba(229,163,92,.05) 1px, transparent 1.4px),
+        var(--bg);
+      background-size:auto,auto,22px 22px,auto;
+    }
+  }
+  h2,h3,.cover .choice h2{font-family:"Fraunces","Marcellus",Georgia,serif}
+  h2{position:relative;padding-bottom:10px}
+  h2::after{content:"";position:absolute;left:0;bottom:0;width:58px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+  .center h2::after{left:50%;transform:translateX(-50%)}
+  header.clinic{background:
+      radial-gradient(340px 170px at 50% -70px, var(--surface2), transparent 70%),
+      linear-gradient(180deg,var(--surface2),transparent)}
+  header.clinic .rule{width:74px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--teal))}
+  .card{border-radius:22px;box-shadow:0 14px 34px rgba(173,78,24,.09)}
+  @media (prefers-color-scheme: dark){.card{box-shadow:0 14px 34px rgba(0,0,0,.35)}}
+  .notice{border-radius:16px;border-left:5px solid var(--gold);background:linear-gradient(180deg,var(--surface2),color-mix(in srgb,var(--surface2) 55%,var(--surface)))}
+  input[type="text"],input[type="tel"],input[type="email"],input[type="date"],input[type="time"],textarea,select{border-radius:14px;background:color-mix(in srgb,var(--surface) 88%,var(--surface2))}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold)}
+  .choice{border-radius:16px}
+  .choice:has(input:checked){box-shadow:0 6px 16px rgba(173,78,24,.12)}
+  button,.btn{border-radius:999px}
+  .primary{background:linear-gradient(135deg,var(--teal),#c2611f);box-shadow:0 8px 18px rgba(173,78,24,.25);border-color:transparent}
+  @media (prefers-color-scheme: dark){.primary{background:linear-gradient(135deg,var(--teal),#d97c33)}}
+  .ghost{border-color:var(--gold)}
+  .slots .slot{border-radius:999px}
+  .slots .slot.selected{background:linear-gradient(135deg,var(--teal),#c2611f);border-color:transparent}
+  .bar{height:10px}
+  .bar>i{background:linear-gradient(90deg,var(--gold),var(--teal))}
+  .formlist .num{background:linear-gradient(135deg,var(--gold),var(--teal));color:#fff;border-color:transparent}
+  .sendbox{border-radius:18px;background:linear-gradient(180deg,var(--surface2),color-mix(in srgb,var(--surface2) 55%,var(--surface)))}
+  .done-mark{background:linear-gradient(135deg,var(--gold),var(--teal));color:#fff;border-color:transparent}
+  .sigwrap{border-radius:16px}
+  .cover .logo-plate{border-radius:170px 170px 22px 22px;padding:38px 22px 28px;position:relative}
+  .cover .logo-plate::after{content:"";position:absolute;inset:9px;border:1.5px solid var(--gold);border-radius:160px 160px 16px 16px;opacity:.55;pointer-events:none}
+  .cover .choice{border-radius:120px 120px 18px 18px;padding:30px 12px 20px;background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface2) 45%,var(--surface)))}
+  .cover .choice h2{padding-bottom:0}
+  .cover .choice h2::after{display:none}
+  .cover .choice::before{content:"";display:block;width:34px;height:17px;margin:0 auto 10px;border-radius:99px 99px 0 0;background:linear-gradient(180deg,var(--gold),var(--teal));opacity:.85}
   @media print{.nav,header.clinic .contact{display:none}body{background:#fff}.card{box-shadow:none;border:0}}
 </style>
 </head>
