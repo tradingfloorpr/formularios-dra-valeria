@@ -12,15 +12,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#f4f7f5; --surface:#ffffff; --surface2:#eef4f1; --ink:#1d2b28; --muted:#5b6b66;
-    --teal:#0e4f4a; --teal-ink:#ffffff; --gold:#a87f35; --line:#d9e4de; --danger:#b3261e;
-    --ok:#146c43; --field:#ffffff; --shadow:0 10px 30px rgba(14,79,74,.10);
+    --bg:#faf5ec; --surface:#ffffff; --surface2:#f5ecdc; --ink:#2f2a24; --muted:#7d7263;
+    --teal:#ad4e18; --teal-ink:#ffffff; --gold:#dd8f3e; --line:#e7dac4; --danger:#b3261e;
+    --ok:#146c43; --field:#ffffff; --shadow:0 10px 30px rgba(173,78,24,.10);
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0d1514; --surface:#16211f; --surface2:#1c2a27; --ink:#e8f0ed; --muted:#a7bab3;
-      --teal:#2a7a71; --teal-ink:#ffffff; --gold:#cda45c; --line:#2b3d39; --danger:#f2b8b5;
-      --ok:#7fd6a8; --field:#101a18; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --bg:#171310; --surface:#221c17; --surface2:#2b231b; --ink:#f2e9dc; --muted:#bfb09c;
+      --teal:#c96a24; --teal-ink:#ffffff; --gold:#e5a35c; --line:#453829; --danger:#f2b8b5;
+      --ok:#7fd6a8; --field:#1c1712; --shadow:0 10px 30px rgba(0,0,0,.35);
     }
   }
   *{box-sizing:border-box}
@@ -1482,7 +1482,7 @@ function renderSign(){
   canvas.addEventListener("pointerdown", function(e){
     e.preventDefault(); canvas.setPointerCapture(e.pointerId);
     drawing = true; last = pos(e);
-    ctx.strokeStyle = "#1d2b28"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "#2f2a24"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(last.x+0.1,last.y+0.1); ctx.stroke();
     dirty = true;
   });
@@ -1572,16 +1572,16 @@ function packetHtml(){
   }).join("\n");
   return '<!doctype html>\n<html lang="es"><head><meta charset="utf-8" />'+
     '<title>Formularios — '+esc(p.name)+'</title><style>'+
-    'body{font-family:Georgia,"Times New Roman",serif;color:#24312f;max-width:800px;margin:24px auto;padding:0 20px;line-height:1.55}'+
-    'h1{color:#0e4f4a;font-size:26px;margin-bottom:4px}h2{color:#0e4f4a;font-size:21px;border-bottom:2px solid #b08a3c;padding-bottom:6px}'+
-    'h3{color:#0e4f4a;font-size:16px;margin:18px 0 6px}.sub{font-style:italic;color:#5b6b67;margin-top:0}'+
-    '.meta{background:#eef4f2;padding:10px 14px;border-radius:8px;font-family:system-ui,sans-serif;font-size:14px}'+
+    'body{font-family:Georgia,"Times New Roman",serif;color:#2f2a24;max-width:800px;margin:24px auto;padding:0 20px;line-height:1.55}'+
+    'h1{color:#ad4e18;font-size:26px;margin-bottom:4px}h2{color:#ad4e18;font-size:21px;border-bottom:2px solid #dd8f3e;padding-bottom:6px}'+
+    'h3{color:#ad4e18;font-size:16px;margin:18px 0 6px}.sub{font-style:italic;color:#7d7263;margin-top:0}'+
+    '.meta{background:#f5ecdc;padding:10px 14px;border-radius:8px;font-family:system-ui,sans-serif;font-size:14px}'+
     'table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px}'+
-    'td{border:1px solid #dce5e1;padding:7px 10px;vertical-align:top}td.q{width:45%;background:#f7faf9;font-weight:600}'+
+    'td{border:1px solid #e7dac4;padding:7px 10px;vertical-align:top}td.q{width:45%;background:#fbf7ef;font-weight:600}'+
     '.form{page-break-after:always;padding-bottom:24px}.sig{max-width:320px;max-height:120px;display:block;margin-top:16px}'+
-    '.sign{margin-top:12px;border-top:1px solid #dce5e1;padding-top:8px}'+
-    '.doctor{margin-top:20px;background:#f7faf9;padding:12px 14px;border-radius:8px}'+
-    '.foot{color:#5b6b67;font-size:13px;text-align:center;margin-top:24px}@media print{body{margin:0}}'+
+    '.sign{margin-top:12px;border-top:1px solid #e7dac4;padding-top:8px}'+
+    '.doctor{margin-top:20px;background:#fbf7ef;padding:12px 14px;border-radius:8px}'+
+    '.foot{color:#7d7263;font-size:13px;text-align:center;margin-top:24px}@media print{body{margin:0}}'+
     '</style></head><body>'+
     '<h1>Formularios de la Dra. Valeria González Oliveras</h1>'+
     '<p class="meta">Paciente: <strong>'+esc(p.name)+'</strong> · Teléfono: '+esc(p.phone)+'<br />'+
