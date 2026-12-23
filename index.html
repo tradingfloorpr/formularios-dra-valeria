@@ -161,6 +161,16 @@
   .tabs .tab{flex:1 1 0;background:var(--surface);color:var(--teal);border-color:var(--line)}
   @media (prefers-color-scheme: dark){.tabs .tab{color:var(--ink)}}
   .tabs .tab.active{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+  .cover{max-width:760px;margin:0 auto;padding:6px 18px 10px;text-align:center}
+  .cover .logo-plate{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:26px 22px;margin-top:20px}
+  .cover .logo-plate img{max-width:520px;width:100%;height:auto;display:block;margin:0 auto}
+  .cover .welcome{color:var(--muted);margin:18px 0 4px}
+  .cover .choices{display:grid;gap:14px;margin-top:16px}
+  @media (min-width:640px){.cover .choices{grid-template-columns:1fr 1fr}}
+  .cover .choice{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px 20px;text-align:left;cursor:pointer;width:100%;font:inherit;color:var(--ink)}
+  .cover .choice h2{margin:0 0 6px}
+  .cover .choice p{margin:0;color:var(--muted)}
+  .cover .choice:active{transform:scale(.99)}
   .slots{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
   .slots .slot{background:var(--field);color:var(--ink);border-color:var(--line);min-height:50px;padding:10px 16px}
   .slots .slot.selected{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
@@ -168,7 +178,7 @@
 </style>
 </head>
 <body>
-<header class="clinic">
+<header class="clinic hidden" id="clinic-header">
   <h1>Dra. Valeria González Oliveras</h1>
   <hr class="rule" />
   <p class="spec">Medicina General · Emergencia · Medicina Estética</p>
@@ -176,14 +186,30 @@
   <a href="tel:+17875166400">787-516-6400</a> · <a href="tel:+17878577000">787-857-7000</a></p>
 </header>
 
-<nav class="tabs" aria-label="Secciones del portal">
+<nav class="tabs hidden" id="tabs-nav" aria-label="Secciones del portal">
   <button type="button" class="tab active" id="tab-forms">Formularios</button>
   <button type="button" class="tab" id="tab-booking">Agendar cita</button>
+  <button type="button" class="tab" id="tab-home">Inicio</button>
 </nav>
 
-<main class="wrap" id="app" aria-live="polite"></main>
+<main class="wrap hidden" id="app" aria-live="polite"></main>
 
 <div class="wrap hidden" id="booking-view"></div>
+
+<div class="cover" id="cover-view">
+  <div class="logo-plate"><img src="logo-clinica.png" alt="Dra. Valeria González Oliveras" /></div>
+  <p class="welcome">Bienvenido al portal de pacientes. Seleccione una opción:</p>
+  <div class="choices">
+    <button type="button" class="choice" id="cover-forms">
+      <h2>Formularios</h2>
+      <p>Completar y firmar los consentimientos e historial médico de su cita.</p>
+    </button>
+    <button type="button" class="choice" id="cover-booking">
+      <h2>Agendar cita</h2>
+      <p>Reservar su cita en línea en los días y horarios disponibles.</p>
+    </button>
+  </div>
+</div>
 
 <footer>
   <p>Si tiene una emergencia, llame al 911. Estos formularios no son para emergencias.</p>
@@ -1993,6 +2019,26 @@ function renderBooking(){
 document.getElementById("tab-forms").addEventListener("click", function(){ showTab("forms"); });
 document.getElementById("tab-booking").addEventListener("click", function(){ showTab("booking"); });
 
+/* ---------- Portada ---------- */
+var coverView = document.getElementById("cover-view");
+function showCover(){
+  coverView.classList.remove("hidden");
+  document.getElementById("clinic-header").classList.add("hidden");
+  document.getElementById("tabs-nav").classList.add("hidden");
+  app.classList.add("hidden");
+  bookingView.classList.add("hidden");
+  scrollTop();
+}
+function enterPortal(which){
+  coverView.classList.add("hidden");
+  document.getElementById("clinic-header").classList.remove("hidden");
+  document.getElementById("tabs-nav").classList.remove("hidden");
+  showTab(which);
+}
+document.getElementById("cover-forms").addEventListener("click", function(){ enterPortal("forms"); });
+document.getElementById("cover-booking").addEventListener("click", function(){ enterPortal("booking"); });
+document.getElementById("tab-home").addEventListener("click", showCover);
+
 /* ---------- Prellenado desde el enlace que envía la oficina ---------- */
 (function init(){
   try {
@@ -2006,6 +2052,17 @@ document.getElementById("tab-booking").addEventListener("click", function(){ sho
       .filter(function(id){ return svc.indexOf(id) >= 0; });
   } catch(e) { /* enlace sin parámetros */ }
   renderStart();
+})();
+
+/* Portada: si el enlace trae datos del paciente o una sección, entra directo */
+(function(){
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var deep = (q.get("seccion") || "").toLowerCase();
+    var hasPrefill = q.get("nombre") || q.get("telefono") || q.get("fecha") || q.get("hora") || q.get("servicio");
+    if (deep === "agendar" || deep === "booking") enterPortal("booking");
+    else if (deep === "formularios" || deep === "forms" || hasPrefill) enterPortal("forms");
+  } catch(e) { /* portada por defecto */ }
 })();
 
 </script>
