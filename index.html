@@ -247,6 +247,11 @@
   }
   body::before{top:0;right:0}
   body::after{bottom:0;left:0;transform:rotate(180deg)}
+  /* ===== Dimensiones seguras en celular (2026-12-23) ===== */
+  .grid2>*{min-width:0}
+  input,select,textarea{max-width:100%}
+  input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;width:100%;max-width:100%;min-width:0;height:52px;line-height:1.2;display:block}
+  .card{overflow-wrap:break-word}
   @media (prefers-color-scheme: dark){body::before,body::after{opacity:.6}}
   @media print{.nav,header.clinic .contact{display:none}body{background:#fff}.card{box-shadow:none;border:0}}
 </style>
