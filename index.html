@@ -162,6 +162,8 @@
   @media (prefers-color-scheme: dark){.tabs .tab{color:var(--ink)}}
   .tabs .tab.active{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
   @media (max-width:480px){.tabs{gap:8px;padding:0 12px}.tabs .tab{padding:12px 6px;font-size:16px;min-width:0}}
+  .backbar{max-width:760px;margin:14px auto 0;padding:0 18px}
+  .backbar .ghost{min-height:44px;padding:9px 16px;font-size:15px}
   .cover{max-width:760px;margin:0 auto;padding:6px 18px 10px;text-align:center}
   .cover .logo-plate{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:26px 22px;margin-top:20px}
   .cover .logo-plate img{max-width:520px;width:100%;height:auto;display:block;margin:0 auto}
@@ -185,11 +187,9 @@
   <a href="tel:+17875166400">787-516-6400</a> · <a href="tel:+17878577000">787-857-7000</a></p>
 </header>
 
-<nav class="tabs hidden" id="tabs-nav" aria-label="Secciones del portal">
-  <button type="button" class="tab active" id="tab-forms">Formularios</button>
-  <button type="button" class="tab" id="tab-booking">Agendar cita</button>
-  <button type="button" class="tab" id="tab-home">Inicio</button>
-</nav>
+<div class="backbar hidden" id="back-bar">
+  <button type="button" class="ghost" id="btn-back">← Inicio</button>
+</div>
 
 <main class="wrap hidden" id="app" aria-live="polite"></main>
 
@@ -1844,7 +1844,7 @@ var BK_DUR = { botox:30, peso:30, sueros:30, fillers:60, escleroterapia:60 };
 var BK_IDS = ["botox", "peso", "sueros", "fillers", "escleroterapia"];
 var BK_FALLBACK = "No se pudo cargar la disponibilidad en este momento. Por favor llame a la clínica al 787-516-6400.";
 var bk = {
-  rendered:false, name:"", phone:"", serviceId:"", fecha:"",
+  rendered:false, name:"", phone:"", email:"", serviceId:"", fecha:"",
   slots:[], selectedHora:"", selectedTexto:"",
   loading:false, sending:false, message:"", nextDay:null, done:null
 };
@@ -1870,15 +1870,14 @@ function showTab(which){
   var isForms = which === "forms";
   app.classList.toggle("hidden", !isForms);
   bookingView.classList.toggle("hidden", isForms);
-  document.getElementById("tab-forms").classList.toggle("active", isForms);
-  document.getElementById("tab-booking").classList.toggle("active", !isForms);
   if (!isForms && !bk.rendered){ bk.rendered = true; renderBooking(); }
   scrollTop();
 }
 function bkSync(){
-  var n = document.getElementById("bk-name"), t = document.getElementById("bk-phone");
+  var n = document.getElementById("bk-name"), t = document.getElementById("bk-phone"), e = document.getElementById("bk-email");
   if (n) bk.name = n.value;
   if (t) bk.phone = t.value;
+  if (e) bk.email = e.value;
 }
 function bkShowError(msg){
   var e = document.getElementById("bk-err");
@@ -1919,12 +1918,14 @@ function bkSubmit(){
   bkSync();
   if (!bk.name.trim()) return bkShowError("Escriba su nombre completo.");
   if (bk.phone.replace(/\D/g,"").length < 10) return bkShowError("Escriba un teléfono válido de 10 dígitos.");
+  if (bk.email.trim() && !/.+@.+\..+/.test(bk.email.trim())) return bkShowError("El correo electrónico no parece válido. Corríjalo o déjelo vacío.");
   if (!bk.serviceId) return bkShowError("Seleccione el servicio.");
   if (!bk.fecha) return bkShowError("Seleccione la fecha de su cita.");
   if (!bk.selectedHora) return bkShowError("Seleccione un horario disponible.");
   bk.sending = true;
   renderBooking();
   bkPost({ action:"agendar", nombre: bk.name.trim(), telefono: bk.phone,
+    correo: bk.email.trim(), servicioId: bk.serviceId,
     servicio: serviceLabel(bk.serviceId), fecha: bk.fecha, hora: bk.selectedHora,
     duracionMin: bkDur() })
     .then(function(res){
@@ -1949,10 +1950,19 @@ function renderBooking(){
         '<h2>Cita agendada</h2>'+
         '<p>Su cita quedó agendada para el '+esc(r.inicioTexto || (bk.fecha + " a las " + bk.selectedTexto))+'.<br />'+
         'Servicio: '+esc(serviceLabel(bk.serviceId))+'</p>'+
-        '<p>La oficina le contactará para confirmar y darle los próximos pasos: el depósito de $50 por ATH Móvil y el código para completar sus formularios.</p>'+
+        '<p>Próximo paso: complete ahora sus formularios — ya vienen con los datos de su cita. La oficina le contactará para el depósito de $50 por ATH Móvil.</p>'+
+        (r.pacienteCorreo ? '<p class="small">También le enviamos el enlace de los formularios a '+esc(bk.email)+'.</p>' : '')+
         '<div class="nav"><button type="button" class="primary" id="bk-to-forms">Completar mis formularios</button></div>'+
       '</section>';
-    document.getElementById("bk-to-forms").addEventListener("click", function(){ showTab("forms"); });
+    document.getElementById("bk-to-forms").addEventListener("click", function(){
+      state.patient.name = bk.name;
+      state.patient.phone = bk.phone;
+      state.patient.apptDate = bk.fecha;
+      state.patient.apptTime = bk.selectedHora;
+      if (bk.serviceId) state.patient.services = [bk.serviceId];
+      enterPortal("forms");
+      renderStart();
+    });
     scrollTop();
     return;
   }
@@ -1981,6 +1991,8 @@ function renderBooking(){
       '<input type="text" id="bk-name" autocomplete="name" value="'+esc(bk.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="bk-phone">Teléfono <span class="req">*</span></label>'+
       '<input type="tel" id="bk-phone" autocomplete="tel" value="'+esc(bk.phone)+'" placeholder="787-555-1234" />'+
+      '<label class="flabel" for="bk-email">Correo electrónico (para enviarle sus formularios)</label>'+
+      '<input type="email" id="bk-email" autocomplete="email" value="'+esc(bk.email)+'" placeholder="nombre@correo.com" />'+
       '<label class="flabel" for="bk-service">Servicio <span class="req">*</span></label>'+
       '<select id="bk-service">'+opts+'</select>'+
       '<label class="flabel" for="bk-date">Fecha <span class="req">*</span></label>'+
@@ -1991,6 +2003,7 @@ function renderBooking(){
     '</section>';
   document.getElementById("bk-name").addEventListener("input", function(){ bk.name = this.value; });
   document.getElementById("bk-phone").addEventListener("input", function(){ bk.phone = this.value; });
+  document.getElementById("bk-email").addEventListener("input", function(){ bk.email = this.value; });
   document.getElementById("bk-service").addEventListener("change", function(){
     bkSync(); bk.serviceId = this.value; bkMaybeLoad();
   });
@@ -2014,15 +2027,12 @@ function renderBooking(){
   });
   document.getElementById("bk-submit").addEventListener("click", bkSubmit);
 }
-document.getElementById("tab-forms").addEventListener("click", function(){ showTab("forms"); });
-document.getElementById("tab-booking").addEventListener("click", function(){ showTab("booking"); });
-
 /* ---------- Portada ---------- */
 var coverView = document.getElementById("cover-view");
 function showCover(){
   coverView.classList.remove("hidden");
   document.getElementById("clinic-header").classList.add("hidden");
-  document.getElementById("tabs-nav").classList.add("hidden");
+  document.getElementById("back-bar").classList.add("hidden");
   app.classList.add("hidden");
   bookingView.classList.add("hidden");
   scrollTop();
@@ -2030,12 +2040,12 @@ function showCover(){
 function enterPortal(which){
   coverView.classList.add("hidden");
   document.getElementById("clinic-header").classList.remove("hidden");
-  document.getElementById("tabs-nav").classList.remove("hidden");
+  document.getElementById("back-bar").classList.remove("hidden");
   showTab(which);
 }
 document.getElementById("cover-forms").addEventListener("click", function(){ enterPortal("forms"); });
 document.getElementById("cover-booking").addEventListener("click", function(){ enterPortal("booking"); });
-document.getElementById("tab-home").addEventListener("click", showCover);
+document.getElementById("btn-back").addEventListener("click", showCover);
 
 /* ---------- Prellenado desde el enlace que envía la oficina ---------- */
 (function init(){
