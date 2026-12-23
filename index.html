@@ -1203,7 +1203,7 @@ var BASE_FORMS = [1,2,3,4,5,6,7];
 var state = {
   step: "start",           // start | form | sign | send
   patient: { name:"", phone:"", apptDate:"", apptTime:"", services:[], payMethod:"", athCode:"" },
-  shared: { dob:"", phone:"", email:"" },  // datos que se repiten entre formularios
+  shared: { dob:"", phone:"", email:"", initials:"" },  // datos que se repiten entre formularios
   formIds: [],
   formIndex: 0,
   answers: {},             // formId -> { fieldId: value }
@@ -1293,11 +1293,11 @@ function renderStart(){
         '<input type="time" id="p-time" value="'+esc(p.apptTime)+'" /></div>'+
       '</div>'+
       '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">¿Para qué servicio es su cita? <span class="req">*</span></span>'+
-      '<p class="small" style="margin:0 0 8px">Marque todos los que apliquen. Solo le saldrán los formularios de su servicio.</p>'+
+      '<p class="small" style="margin:0 0 8px">Marque todos los que apliquen. Los formularios comunes (1–7) se llenan una sola vez aunque marque varios servicios; solo se añaden los específicos de cada servicio, y sus datos e iniciales se repiten solos donde apliquen.</p>'+
       svc+
       '<div id="form-preview"></div>'+
       '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">Depósito de $50 <span class="req">*</span></span>'+
-      '<p class="small" style="margin:0 0 8px">Confirme que su cita está confirmada. El depósito de $50 se paga por ATH Móvil.</p>'+
+
       '<label class="choice"><input type="radio" name="paymethod" value="ath"'+(p.payMethod==="ath"?" checked":"")+' />'+
       '<span><span class="t">Ya envié los $50 por ATH Móvil.</span></span></label>'+
       '<div id="ath-code-box" style="display:'+(p.payMethod==="ath"?"block":"none")+';margin:2px 0 10px 34px">'+
@@ -1406,6 +1406,8 @@ function renderForm(){
     var key = SHARED_FIELDS[fid];
     if (state.shared[key]) answers[fid] = state.shared[key];
   });
+  // Las iniciales se escriben una sola vez y se repiten solas en los demás formularios.
+  if (state.shared.initials && !answers.iniciales) answers.iniciales = state.shared.initials;
   if (formId === 8 && !answers.tratamiento_realizado && state.patient.services.indexOf("botox") >= 0)
     answers.tratamiento_realizado = "Botox (Xeomin)";
 
@@ -1471,6 +1473,14 @@ function collectForm(form){
   });
   var ini = document.getElementById("f-initials");
   if (ini) answers.iniciales = ini.value.trim().toUpperCase();
+  // Iniciales compartidas: las que escriba en un formulario valen para todos.
+  if (answers.iniciales){
+    state.shared.initials = answers.iniciales;
+    state.formIds.forEach(function(otherId){
+      var oa = state.answers[otherId];
+      if (oa) oa.iniciales = answers.iniciales;
+    });
+  }
   // Sincronizar datos compartidos (fecha de nacimiento, teléfono, correo):
   // el valor más reciente vale para todos los formularios.
   Object.keys(SHARED_FIELDS).forEach(function(fid){
