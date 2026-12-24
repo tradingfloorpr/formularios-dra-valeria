@@ -1302,7 +1302,7 @@ function renderStart(){
       svc+
       '<div id="form-preview"></div>'+
       '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">Depósito de $50 <span class="req">*</span></span>'+
-
+      (ATH_LINK ? '<div class="nav" style="margin:0 0 12px"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50 por ATH Móvil</a></div>' : '')+
       '<label class="choice"><input type="radio" name="paymethod" value="ath"'+(p.payMethod==="ath"?" checked":"")+' />'+
       '<span><span class="t">Ya envié los $50 por ATH Móvil.</span></span></label>'+
       '<div id="ath-code-box" style="display:'+(p.payMethod==="ath"?"block":"none")+';margin:2px 0 10px 34px">'+
