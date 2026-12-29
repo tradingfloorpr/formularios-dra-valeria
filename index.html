@@ -1207,8 +1207,21 @@ var SERVICES = [
   { id:"general", label:"General / otro servicio", desc:"Solo formularios 1–7", forms:[] }
 ];
 var BASE_FORMS = [1,2,3,4,5,6,7];
+/* Cita de seguimiento: la paciente llena SOLO el formulario de su
+   tratamiento (sin los documentos base 1–7) y NO paga depósito de $50.
+   Manejo de peso (peso) y General no tienen formulario de seguimiento. */
+var FOLLOWUP_FORM = { botox:9, fillers:10, escleroterapia:12, sueros:13, peso:0, general:0 };
+function followUpFormIds(){
+  var ids = [];
+  state.patient.services.forEach(function(sid){
+    var fid = FOLLOWUP_FORM[sid];
+    if (fid && ids.indexOf(fid) < 0) ids.push(fid);
+  });
+  return ids.sort(function(a,b){ return a-b; });
+}
 
 var state = {
+  followUp: false,         // true = cita de seguimiento (solo el formulario del tratamiento, sin depósito)
   step: "start",           // start | form | sign | send
   patient: { name:"", phone:"", apptDate:"", apptTime:"", services:[], payMethod:"", athCode:"" },
   shared: { dob:"", phone:"", email:"", initials:"" },  // datos que se repiten entre formularios
@@ -1239,6 +1252,7 @@ function esc(s){
 function formById(id){ for (var i=0;i<FORMS.length;i++) if (FORMS[i].id===id) return FORMS[i]; return null; }
 function serviceLabel(id){ for (var i=0;i<SERVICES.length;i++) if (SERVICES[i].id===id) return SERVICES[i].label; return id; }
 function selectedFormIds(){
+  if (state.followUp) return followUpFormIds();
   var ids = BASE_FORMS.slice();
   state.patient.services.forEach(function(sid){
     SERVICES.forEach(function(s){ if (s.id===sid) s.forms.forEach(function(f){ if (ids.indexOf(f)<0) ids.push(f); }); });
@@ -1260,6 +1274,7 @@ function apptText(){
 }
 function payMethodText(){
   var p = state.patient;
+  if (state.followUp) return "Cita de seguimiento: no requiere depósito.";
   if (p.payMethod === "ath") return "Depósito de $50: enviado por ATH Móvil. Código de confirmación: " + (p.athCode || "—") + ".";
   return "Depósito de $50: sin confirmar.";
 }
@@ -1281,15 +1296,24 @@ function renderStart(){
   state.step = "start";
   var p = state.patient;
   if (state.shared.phone) p.phone = state.shared.phone;
+  var depositHtml = state.followUp
+    ? '<div class="notice" style="margin-top:22px">Cita de seguimiento: <strong>no requiere depósito de $50</strong>. Solo completará el formulario de su tratamiento.</div>'
+    : '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">Depósito de $50 <span class="req">*</span></span>'+
+      (ATH_LINK ? '<div class="nav" style="margin:0 0 12px"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50 por ATH Móvil</a></div>' : '')+
+      '<label class="choice"><input type="radio" name="paymethod" value="ath"'+(p.payMethod==="ath"?" checked":"")+' />'+
+      '<span><span class="t">Ya envié los $50 por ATH Móvil.</span></span></label>'+
+      '<div id="ath-code-box" style="display:'+(p.payMethod==="ath"?"block":"none")+';margin:2px 0 10px 34px">'+
+      '<label class="flabel" for="p-athcode">Código de confirmación de ATH Móvil <span class="req">*</span></label>'+
+      '<input type="text" id="p-athcode" inputmode="numeric" autocomplete="off" value="'+esc(p.athCode)+'" placeholder="Escriba el código de confirmación" /></div>';
   var svc = SERVICES.map(function(s){
     var checked = p.services.indexOf(s.id) >= 0 ? " checked" : "";
     return '<label class="choice"><input type="checkbox" name="service" value="'+s.id+'"'+checked+' />'+
-      '<span><span class="t">'+esc(s.label)+'</span><span class="d">'+esc(s.desc)+'</span></span></label>';
+      '<span><span class="t">'+esc(s.label)+'</span><span class="d">'+esc(state.followUp ? (FOLLOWUP_FORM[s.id] ? 'Solo el formulario de su tratamiento' : 'Sin formulario de seguimiento') : s.desc)+'</span></span></label>';
   }).join("");
   app.innerHTML =
     '<section class="card">'+
-      '<h2>Formularios de su cita</h2>'+
-      '<p class="sub">Complete y firme sus formularios antes de su visita.</p>'+
+      '<h2>'+(state.followUp ? 'Formulario de su cita de seguimiento' : 'Formularios de su cita')+'</h2>'+
+      '<p class="sub">'+(state.followUp ? 'Complete y firme solo el formulario de su tratamiento. Su cita de seguimiento no requiere depósito.' : 'Complete y firme sus formularios antes de su visita.')+'</p>'+
       '<label class="flabel" for="p-name">Nombre completo del paciente <span class="req">*</span></label>'+
       '<input type="text" id="p-name" autocomplete="name" value="'+esc(p.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="p-phone">Teléfono / WhatsApp <span class="req">*</span></label>'+
@@ -1301,16 +1325,10 @@ function renderStart(){
         '<input type="time" id="p-time" value="'+esc(p.apptTime)+'" /></div>'+
       '</div>'+
       '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">¿Para qué servicio es su cita? <span class="req">*</span></span>'+
-      '<p class="small" style="margin:0 0 8px">Marque todos los que apliquen. Los formularios comunes (1–7) se llenan una sola vez aunque marque varios servicios; solo se añaden los específicos de cada servicio, y sus datos e iniciales se repiten solos donde apliquen.</p>'+
+      '<p class="small" style="margin:0 0 8px">'+(state.followUp ? 'Marque el tratamiento de su seguimiento. Solo completará el formulario específico de ese tratamiento, sin los documentos generales. El manejo de peso no requiere formulario de seguimiento.' : 'Marque todos los que apliquen. Los formularios comunes (1–7) se llenan una sola vez aunque marque varios servicios; solo se añaden los específicos de cada servicio, y sus datos e iniciales se repiten solos donde apliquen.')+'</p>'+
       svc+
       '<div id="form-preview"></div>'+
-      '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">Depósito de $50 <span class="req">*</span></span>'+
-      (ATH_LINK ? '<div class="nav" style="margin:0 0 12px"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50 por ATH Móvil</a></div>' : '')+
-      '<label class="choice"><input type="radio" name="paymethod" value="ath"'+(p.payMethod==="ath"?" checked":"")+' />'+
-      '<span><span class="t">Ya envié los $50 por ATH Móvil.</span></span></label>'+
-      '<div id="ath-code-box" style="display:'+(p.payMethod==="ath"?"block":"none")+';margin:2px 0 10px 34px">'+
-      '<label class="flabel" for="p-athcode">Código de confirmación de ATH Móvil <span class="req">*</span></label>'+
-      '<input type="text" id="p-athcode" inputmode="numeric" autocomplete="off" value="'+esc(p.athCode)+'" placeholder="Escriba el código de confirmación" /></div>'+
+      depositHtml+
       '<div class="error" id="err" role="alert"></div>'+
       '<div class="nav"><button type="button" class="primary" id="btn-start">Comenzar mis formularios</button></div>'+
     '</section>';
@@ -1319,6 +1337,7 @@ function renderStart(){
     var box = document.getElementById("form-preview");
     if (!state.patient.services.length){ box.innerHTML = ""; return; }
     var ids = selectedFormIds();
+    if (state.followUp && !ids.length){ box.innerHTML = '<div class="notice">Este servicio no requiere formulario de seguimiento.</div>'; return; }
     box.innerHTML = '<h3>Formularios que completará ('+ids.length+')</h3><ul class="formlist">'+
       ids.map(function(id){ var f=formById(id);
         return '<li><span class="num">'+id+'</span><span>'+esc(f.title)+'<br /><span class="aud">'+esc(f.audience)+'</span></span></li>';
@@ -1339,8 +1358,9 @@ function renderStart(){
     if (q.name.trim().length < 3) return showError("Escriba el nombre completo del paciente.");
     if (q.phone.replace(/\D/g,"").length < 10) return showError("Escriba un teléfono válido de 10 dígitos.");
     if (!q.services.length) return showError("Marque el servicio de su cita.");
-    if (!q.payMethod) return showError("Confirme el pago del depósito de $50 por ATH Móvil.");
-    if (q.payMethod === "ath" && !q.athCode.trim()) return showError("Escriba el código de confirmación de ATH Móvil.");
+    if (state.followUp && !selectedFormIds().length) return showError("Este servicio no requiere formulario de seguimiento.");
+    if (!state.followUp && !q.payMethod) return showError("Confirme el pago del depósito de $50 por ATH Móvil.");
+    if (!state.followUp && q.payMethod === "ath" && !q.athCode.trim()) return showError("Escriba el código de confirmación de ATH Móvil.");
     state.formIds = selectedFormIds();
     state.formIndex = 0;
     if (!state.signatureName) state.signatureName = q.name.trim();
@@ -1936,7 +1956,7 @@ var ATH_LINK = "https://pagos.athmovilapp.com/qrCodePayment.html?id=2b374f1d-9ea
 var BK_IDS = ["botox", "peso", "sueros", "fillers", "escleroterapia"];
 var BK_FALLBACK = "No se pudo cargar la disponibilidad en este momento. Por favor llame a la clínica al 787-516-6400.";
 var bk = {
-  rendered:false, name:"", phone:"", email:"", serviceId:"", fecha:"",
+  rendered:false, followUp:false, name:"", phone:"", email:"", serviceId:"", fecha:"",
   slots:[], selectedHora:"", selectedTexto:"",
   loading:false, sending:false, message:"", nextDay:null, done:null
 };
@@ -2016,6 +2036,7 @@ function bkSubmit(){
   bk.sending = true;
   renderBooking();
   bkPost({ action:"agendar", nombre: bk.name.trim(), telefono: bk.phone,
+    seguimiento: bk.followUp,
     servicioId: bk.serviceId,
     servicio: serviceLabel(bk.serviceId), fecha: bk.fecha, hora: bk.selectedHora,
     duracionMin: bkDur() })
@@ -2036,16 +2057,40 @@ function renderBooking(){
   if (bk.done){
     var r = bk.done;
     var cuando = r.inicioTexto || (bk.fecha + " a las " + bk.selectedTexto);
+    var doneExtra;
+    if (bk.followUp){
+      doneExtra =
+        '<p><strong>Cita de seguimiento: no requiere depósito.</strong></p>'+
+        (FOLLOWUP_FORM[bk.serviceId]
+          ? '<p class="small">Solo le falta completar el formulario específico de su tratamiento:</p>'+
+            '<div class="nav"><button type="button" class="primary" id="bk-goto-form">Completar formulario de seguimiento</button></div>'
+          : '<p class="small">Este servicio no requiere formulario de seguimiento.</p>');
+    } else {
+      doneExtra =
+        '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50 por ATH Móvil</strong> y guarde el código de confirmación.</p>'+
+        (ATH_LINK ? '<div class="nav"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50</a></div>' : '')+
+        '<p class="small">Tres días antes de su cita le enviaremos por mensaje de texto el enlace para llenar sus formularios.</p>';
+    }
     bookingView.innerHTML =
       '<section class="card center">'+
         '<div class="done-mark" aria-hidden="true">✓</div>'+
         '<h2>Cita agendada</h2>'+
         '<p>Su cita quedó agendada para el '+esc(cuando)+'.<br />'+
         'Servicio: '+esc(serviceLabel(bk.serviceId))+'</p>'+
-        '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50 por ATH Móvil</strong> y guarde el código de confirmación.</p>'+
-        (ATH_LINK ? '<div class="nav"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50</a></div>' : '')+
-        '<p class="small">Tres días antes de su cita le enviaremos por mensaje de texto el enlace para llenar sus formularios.</p>'+
+        doneExtra+
       '</section>';
+    var gf = document.getElementById("bk-goto-form");
+    if (gf) gf.addEventListener("click", function(){
+      state.followUp = true;
+      state.patient.name = bk.name;
+      state.patient.phone = bk.phone;
+      state.patient.apptDate = bk.fecha;
+      state.patient.apptTime = bk.selectedHora;
+      state.patient.services = [bk.serviceId];
+      if (!state.signatureName) state.signatureName = bk.name;
+      renderStart();
+      showTab("forms");
+    });
     scrollTop();
     return;
   }
@@ -2069,6 +2114,9 @@ function renderBooking(){
   bookingView.innerHTML =
     '<section class="card">'+
       '<h2>Agendar su cita</h2>'+
+      '<span class="flabel" style="display:block;font-weight:600;margin:18px 0 6px">Tipo de cita <span class="req">*</span></span>'+
+      '<label class="choice"><input type="radio" name="bk-tipo" value="nueva"'+(bk.followUp ? '' : ' checked')+' /><span><span class="t">Cita nueva</span><span class="d">Requiere el depósito de $50 por ATH Móvil y los formularios completos.</span></span></label>'+
+      '<label class="choice"><input type="radio" name="bk-tipo" value="seguimiento"'+(bk.followUp ? ' checked' : '')+' /><span><span class="t">Cita de seguimiento</span><span class="d">Sin depósito. Solo llena el formulario de su tratamiento (el manejo de peso no llena formulario).</span></span></label>'+
       '<label class="flabel" for="bk-name">Nombre completo <span class="req">*</span></label>'+
       '<input type="text" id="bk-name" autocomplete="name" value="'+esc(bk.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="bk-phone">Teléfono <span class="req">*</span></label>'+
@@ -2085,6 +2133,11 @@ function renderBooking(){
   document.getElementById("bk-phone").addEventListener("input", function(){ bk.phone = this.value; });
   document.getElementById("bk-service").addEventListener("change", function(){
     bkSync(); bk.serviceId = this.value; bkMaybeLoad();
+  });
+  bookingView.querySelectorAll('input[name="bk-tipo"]').forEach(function(radio){
+    radio.addEventListener("change", function(){
+      bkSync(); bk.followUp = (this.value === "seguimiento"); renderBooking();
+    });
   });
   document.getElementById("bk-date").addEventListener("change", function(){
     bkSync(); bk.fecha = this.value; bkMaybeLoad();
@@ -2137,6 +2190,7 @@ document.getElementById("btn-back").addEventListener("click", showCover);
     var svc = (q.get("servicio") || "").split(",").map(function(s){ return s.trim().toLowerCase(); });
     state.patient.services = SERVICES.map(function(s){ return s.id; })
       .filter(function(id){ return svc.indexOf(id) >= 0; });
+    if ((q.get("seguimiento") || "") === "1") state.followUp = true;
   } catch(e) { /* enlace sin parámetros */ }
   renderStart();
 })();
@@ -2146,7 +2200,7 @@ document.getElementById("btn-back").addEventListener("click", showCover);
   try {
     var q = new URLSearchParams(window.location.search);
     var deep = (q.get("seccion") || "").toLowerCase();
-    var hasPrefill = q.get("nombre") || q.get("telefono") || q.get("fecha") || q.get("hora") || q.get("servicio");
+    var hasPrefill = q.get("nombre") || q.get("telefono") || q.get("fecha") || q.get("hora") || q.get("servicio") || q.get("seguimiento");
     if (deep === "agendar" || deep === "booking") enterPortal("booking");
     else if (deep === "formularios" || deep === "forms" || hasPrefill) enterPortal("forms");
   } catch(e) { /* portada por defecto */ }
