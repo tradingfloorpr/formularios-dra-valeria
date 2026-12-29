@@ -2116,8 +2116,8 @@ function renderBooking(){
     '<section class="card">'+
       '<h2>Agendar su cita</h2>'+
       '<span class="flabel" style="display:block;font-weight:600;margin:18px 0 6px">Tipo de cita <span class="req">*</span></span>'+
-      '<label class="choice"><input type="radio" name="bk-tipo" value="nueva"'+(bk.followUp ? '' : ' checked')+' /><span><span class="t">Paciente nuevo</span><span class="d">Requiere el depósito de $50 por ATH Móvil y los formularios completos.</span></span></label>'+
-      '<label class="choice"><input type="radio" name="bk-tipo" value="seguimiento"'+(bk.followUp ? ' checked' : '')+' /><span><span class="t">Cita de seguimiento</span><span class="d">Solo llena el formulario de su tratamiento. Depósito de $50 igual que un paciente nuevo (el manejo de peso no paga depósito ni llena formulario).</span></span></label>'+
+      '<label class="choice"><input type="radio" name="bk-tipo" value="nueva"'+(bk.followUp ? '' : ' checked')+' /><span><span class="t">Paciente nuevo</span></span></label>'+
+      '<label class="choice"><input type="radio" name="bk-tipo" value="seguimiento"'+(bk.followUp ? ' checked' : '')+' /><span><span class="t">Cita de seguimiento</span></span></label>'+
       '<label class="flabel" for="bk-name">Nombre completo <span class="req">*</span></label>'+
       '<input type="text" id="bk-name" autocomplete="name" value="'+esc(bk.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="bk-phone">Teléfono <span class="req">*</span></label>'+
