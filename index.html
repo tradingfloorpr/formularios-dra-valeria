@@ -259,6 +259,34 @@
   .loc-chip{display:inline-flex;align-items:center;gap:7px;align-self:center;margin-top:20px;padding:9px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--teal);font-weight:600;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 6px 16px rgba(173,78,24,.10)}
   .loc-chip svg{width:17px;height:17px;fill:var(--gold);flex:0 0 auto}
   .loc-chip:active{transform:scale(.98)}
+    /* Portada formato ejemplo (2026-12-29): monograma y nombre centrados, botones apilados */
+  .cover-mono{width:104px;height:auto;display:block;margin:4px auto 8px}
+  .cover-name{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 2px;width:100%;padding:0 6px;box-sizing:border-box}
+  .cover-name img{width:min(300px,60%);height:auto;display:block;min-width:0}
+  .cn-rule{flex:0 1 42px;height:1.5px;background:var(--gold);opacity:.75;border-radius:2px}
+  .cover-welcome{font-family:Fraunces,serif;font-size:31px;line-height:1.18;text-align:center;color:var(--ink);margin:12px 0 16px;font-weight:600}
+  .cover-welcome::after{display:none}
+  .cover-actions{display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px;margin:0 auto}
+  .cover-btn{display:flex;align-items:center;gap:16px;width:100%;padding:18px 20px;border-radius:24px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(120,72,20,.08);font:inherit;text-decoration:none;box-sizing:border-box}
+  .cover-btn.primary{background:linear-gradient(135deg,var(--teal),#c2611f);border-color:transparent;color:#fff;box-shadow:0 10px 22px rgba(173,78,24,.28)}
+  .cb-icon{width:42px;height:42px;flex:0 0 auto;color:var(--gold)}
+  .cover-btn.primary .cb-icon{color:#fff}
+  .cb-icon.sm{width:26px;height:26px}
+  .cb-div{flex:0 0 auto;width:1.5px;align-self:stretch;background:var(--line)}
+  .cover-btn.primary .cb-div{background:rgba(255,255,255,.45)}
+  .cb-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .cb-title{font-family:Fraunces,serif;font-size:27px;font-weight:600;line-height:1.1}
+  .cb-title.sm{font-size:21px}
+  .cb-sub{font-size:14.5px;color:var(--muted)}
+  .cover-btn.primary .cb-sub{color:rgba(255,255,255,.88)}
+  .cover-row2{display:flex;gap:14px}
+  .cover-btn.half{justify-content:center;gap:10px;padding:16px 12px;border-radius:20px;flex:1}
+  .cover-links{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+  .cover-link{font-family:Fraunces,serif;font-size:17px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;background:none;border:none;cursor:pointer;padding:0}
+  .cover-link.off{cursor:default}
+  a.cover-link.solo{display:block;text-align:center;margin:12px auto 0;width:fit-content}
+  .cl-sep{color:var(--muted)}
+  .cover-hours-text{text-align:center;color:var(--muted);font-size:14.5px;margin:10px 0 0}
   @media print{.nav,header.clinic .contact{display:none}body{background:#fff}.card{box-shadow:none;border:0}}
 </style>
 </head>
@@ -277,21 +305,42 @@
 <div class="wrap hidden" id="booking-view"></div>
 
 <div class="cover" id="cover-view">
-  <div class="logo-plate"><img src="logo-clinica-v7.png" width="968" height="269" alt="Dra. Valeria González Oliveras" /></div>
-  <div class="choices">
-    <button type="button" class="choice" id="cover-booking">
-      <h2>Agendar cita</h2>
-      <p>Reserve su cita en línea.</p>
-    </button>
-    <button type="button" class="choice" id="cover-forms">
-      <h2>Formularios</h2>
-      <p>Consentimientos e historial.</p>
-    </button>
+  <img class="cover-mono" src="monograma.png" width="262" height="263" alt="" />
+  <div class="cover-name">
+    <span class="cn-rule"></span>
+    <img src="nombre.png" width="699" height="136" alt="Dra. Valeria González Oliveras" />
+    <span class="cn-rule"></span>
   </div>
-  <a class="loc-chip" href="https://www.google.com/maps/dir/?api=1&destination=18.1847723,-66.2997597" target="_blank" rel="noopener" aria-label="Cómo llegar a la clínica">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-    <span>Location</span>
-  </a>
+  <h2 class="cover-welcome">Bienvenido a nuestro<br />portal de pacientes</h2>
+  <div class="cover-actions">
+    <button type="button" class="cover-btn primary" id="cover-booking">
+      <svg class="cb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 9.5h18"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01M16 17h.01" stroke-width="2.6"/></svg>
+      <span class="cb-div"></span>
+      <span class="cb-text"><span class="cb-title">Agendar cita</span><span class="cb-sub">Reserve su cita en línea</span></span>
+    </button>
+    <button type="button" class="cover-btn" id="cover-forms">
+      <svg class="cb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V7.5z"/><path d="M14 2.5v5h5.5M9 13h6M9 16.5h6"/></svg>
+      <span class="cb-div"></span>
+      <span class="cb-text"><span class="cb-title">Formularios</span><span class="cb-sub">Consentimientos e historial médico</span></span>
+    </button>
+    <div class="cover-row2">
+      <a class="cover-btn half" href="https://www.google.com/maps/dir/?api=1&destination=18.1847723,-66.2997597" target="_blank" rel="noopener" aria-label="Cómo llegar a la clínica">
+        <svg class="cb-icon sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span class="cb-title sm">Ubicación</span>
+      </a>
+      <a class="cover-btn half" href="tel:+17875166400" aria-label="Llamar a la clínica">
+        <svg class="cb-icon sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="cb-title sm">Contacto</span>
+      </a>
+    </div>
+  </div>
+  <div class="cover-links">
+    <button type="button" class="cover-link" id="cover-hours">Horario de oficina</button>
+    <span class="cl-sep" aria-hidden="true">|</span>
+    <span class="cover-link off">Planes médicos</span>
+  </div>
+  <p class="cover-hours-text" id="cover-hours-text" hidden>Lunes, miércoles y viernes · 10:00 a.m. – 2:30 p.m.</p>
+  <a class="cover-link solo" href="pdfs/2_Aviso_de_Practicas_de_Privacidad.pdf" target="_blank" rel="noopener">Aviso de privacidad</a>
 </div>
 
 <footer>
@@ -2154,6 +2203,7 @@ function enterPortal(which){
 }
 document.getElementById("cover-forms").addEventListener("click", function(){ enterPortal("forms"); });
 document.getElementById("cover-booking").addEventListener("click", function(){ enterPortal("booking"); });
+document.getElementById("cover-hours").addEventListener("click", function(){ var t = document.getElementById("cover-hours-text"); t.hidden = !t.hidden; });
 document.getElementById("btn-back").addEventListener("click", showCover);
 
 /* ---------- Prellenado desde el enlace que envía la oficina ---------- */
