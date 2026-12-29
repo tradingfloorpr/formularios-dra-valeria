@@ -211,7 +211,7 @@
   .choice{border-radius:16px}
   .choice:has(input:checked){box-shadow:0 6px 16px rgba(173,78,24,.12)}
   button,.btn{border-radius:999px}
-  .primary{background:linear-gradient(135deg,var(--teal),#c2611f);box-shadow:0 8px 18px rgba(173,78,24,.25);border-color:transparent}
+  .primary{background:linear-gradient(135deg,#7d4e28,#5d3a1d);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 18px rgba(93,58,29,.22);border-color:transparent}
   @media (prefers-color-scheme: dark){.primary{background:linear-gradient(135deg,var(--teal),#d97c33)}}
   .ghost{border-color:var(--gold)}
   .slots .slot{border-radius:999px}
@@ -268,9 +268,9 @@
   .cover-welcome::after{display:none}
   .cover-actions{display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px;margin:0 auto}
   .cover-btn{display:flex;align-items:center;gap:16px;width:100%;padding:18px 20px;border-radius:24px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(120,72,20,.08);font:inherit;text-decoration:none;box-sizing:border-box}
-  .cover-btn.primary{background:linear-gradient(135deg,var(--teal),#c2611f);border-color:transparent;color:#fff;box-shadow:0 10px 22px rgba(173,78,24,.28)}
+  .cover-btn.primary{background:linear-gradient(135deg,#7d4e28,#5d3a1d);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 24px rgba(93,58,29,.24)}
   .cb-icon{width:42px;height:42px;flex:0 0 auto;color:var(--gold)}
-  .cover-btn.primary .cb-icon{color:#fff}
+  .cover-btn.primary .cb-icon{color:#e9c37c}
   .cb-icon.sm{width:26px;height:26px}
   .cb-div{flex:0 0 auto;width:1.5px;align-self:stretch;background:var(--line)}
   .cover-btn.primary .cb-div{background:rgba(255,255,255,.45)}
@@ -336,8 +336,6 @@
   </div>
   <div class="cover-links">
     <button type="button" class="cover-link" id="cover-hours">Horario de oficina</button>
-    <span class="cl-sep" aria-hidden="true">|</span>
-    <span class="cover-link off">Planes médicos</span>
   </div>
   <p class="cover-hours-text" id="cover-hours-text" hidden>Lunes, miércoles y viernes · 10:00 a.m. – 2:30 p.m.</p>
   <a class="cover-link solo" href="pdfs/2_Aviso_de_Practicas_de_Privacidad.pdf" target="_blank" rel="noopener">Aviso de privacidad</a>
