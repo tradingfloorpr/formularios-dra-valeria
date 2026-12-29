@@ -1654,7 +1654,7 @@ function answerLines(form, answers){
 }
 function fmtSigned(){
   var d = new Date(state.signedAt || Date.now());
-  return d.toLocaleString("es-PR",{dateStyle:"long",timeStyle:"short"});
+  return d.toLocaleDateString("es-PR",{dateStyle:"long"});
 }
 function packetHtml(){
   var p = state.patient;
