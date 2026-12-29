@@ -1208,8 +1208,9 @@ var SERVICES = [
 ];
 var BASE_FORMS = [1,2,3,4,5,6,7];
 /* Cita de seguimiento: la paciente llena SOLO el formulario de su
-   tratamiento (sin los documentos base 1–7) y NO paga depósito de $50.
-   Manejo de peso (peso) y General no tienen formulario de seguimiento. */
+   tratamiento (sin los documentos base 1–7). El depósito de $50 se cobra
+   igual que en una cita nueva, EXCEPTO en manejo de peso (peso), que no
+   paga depósito ni llena formulario. General no tiene formulario. */
 var FOLLOWUP_FORM = { botox:9, fillers:10, escleroterapia:12, sueros:13, peso:0, general:0 };
 function followUpFormIds(){
   var ids = [];
@@ -1274,7 +1275,6 @@ function apptText(){
 }
 function payMethodText(){
   var p = state.patient;
-  if (state.followUp) return "Cita de seguimiento: no requiere depósito.";
   if (p.payMethod === "ath") return "Depósito de $50: enviado por ATH Móvil. Código de confirmación: " + (p.athCode || "—") + ".";
   return "Depósito de $50: sin confirmar.";
 }
@@ -1296,9 +1296,8 @@ function renderStart(){
   state.step = "start";
   var p = state.patient;
   if (state.shared.phone) p.phone = state.shared.phone;
-  var depositHtml = state.followUp
-    ? '<div class="notice" style="margin-top:22px">Cita de seguimiento: <strong>no requiere depósito de $50</strong>. Solo completará el formulario de su tratamiento.</div>'
-    : '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">Depósito de $50 <span class="req">*</span></span>'+
+  var depositHtml =
+      '<span class="flabel" style="display:block;font-weight:600;margin:22px 0 6px">Depósito de $50 <span class="req">*</span></span>'+
       (ATH_LINK ? '<div class="nav" style="margin:0 0 12px"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50 por ATH Móvil</a></div>' : '')+
       '<label class="choice"><input type="radio" name="paymethod" value="ath"'+(p.payMethod==="ath"?" checked":"")+' />'+
       '<span><span class="t">Ya envié los $50 por ATH Móvil.</span></span></label>'+
@@ -1313,7 +1312,7 @@ function renderStart(){
   app.innerHTML =
     '<section class="card">'+
       '<h2>'+(state.followUp ? 'Formulario de su cita de seguimiento' : 'Formularios de su cita')+'</h2>'+
-      '<p class="sub">'+(state.followUp ? 'Complete y firme solo el formulario de su tratamiento. Su cita de seguimiento no requiere depósito.' : 'Complete y firme sus formularios antes de su visita.')+'</p>'+
+      '<p class="sub">'+(state.followUp ? 'Complete y firme solo el formulario de su tratamiento.' : 'Complete y firme sus formularios antes de su visita.')+'</p>'+
       '<label class="flabel" for="p-name">Nombre completo del paciente <span class="req">*</span></label>'+
       '<input type="text" id="p-name" autocomplete="name" value="'+esc(p.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="p-phone">Teléfono / WhatsApp <span class="req">*</span></label>'+
@@ -1359,8 +1358,8 @@ function renderStart(){
     if (q.phone.replace(/\D/g,"").length < 10) return showError("Escriba un teléfono válido de 10 dígitos.");
     if (!q.services.length) return showError("Marque el servicio de su cita.");
     if (state.followUp && !selectedFormIds().length) return showError("Este servicio no requiere formulario de seguimiento.");
-    if (!state.followUp && !q.payMethod) return showError("Confirme el pago del depósito de $50 por ATH Móvil.");
-    if (!state.followUp && q.payMethod === "ath" && !q.athCode.trim()) return showError("Escriba el código de confirmación de ATH Móvil.");
+    if (!q.payMethod) return showError("Confirme el pago del depósito de $50 por ATH Móvil.");
+    if (q.payMethod === "ath" && !q.athCode.trim()) return showError("Escriba el código de confirmación de ATH Móvil.");
     state.formIds = selectedFormIds();
     state.formIndex = 0;
     if (!state.signatureName) state.signatureName = q.name.trim();
@@ -2058,13 +2057,15 @@ function renderBooking(){
     var r = bk.done;
     var cuando = r.inicioTexto || (bk.fecha + " a las " + bk.selectedTexto);
     var doneExtra;
-    if (bk.followUp){
+    if (bk.followUp && bk.serviceId === 'peso'){
       doneExtra =
-        '<p><strong>Cita de seguimiento: no requiere depósito.</strong></p>'+
-        (FOLLOWUP_FORM[bk.serviceId]
-          ? '<p class="small">Solo le falta completar el formulario específico de su tratamiento:</p>'+
-            '<div class="nav"><button type="button" class="primary" id="bk-goto-form">Completar formulario de seguimiento</button></div>'
-          : '<p class="small">Este servicio no requiere formulario de seguimiento.</p>');
+        '<p><strong>Cita de seguimiento de manejo de peso: no requiere depósito ni formulario.</strong></p>';
+    } else if (bk.followUp){
+      doneExtra =
+        '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50 por ATH Móvil</strong> y guarde el código de confirmación.</p>'+
+        (ATH_LINK ? '<div class="nav"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50</a></div>' : '')+
+        '<p class="small">Y complete ahora el formulario específico de su tratamiento:</p>'+
+        '<div class="nav"><button type="button" class="primary" id="bk-goto-form">Completar formulario de seguimiento</button></div>';
     } else {
       doneExtra =
         '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50 por ATH Móvil</strong> y guarde el código de confirmación.</p>'+
@@ -2116,7 +2117,7 @@ function renderBooking(){
       '<h2>Agendar su cita</h2>'+
       '<span class="flabel" style="display:block;font-weight:600;margin:18px 0 6px">Tipo de cita <span class="req">*</span></span>'+
       '<label class="choice"><input type="radio" name="bk-tipo" value="nueva"'+(bk.followUp ? '' : ' checked')+' /><span><span class="t">Cita nueva</span><span class="d">Requiere el depósito de $50 por ATH Móvil y los formularios completos.</span></span></label>'+
-      '<label class="choice"><input type="radio" name="bk-tipo" value="seguimiento"'+(bk.followUp ? ' checked' : '')+' /><span><span class="t">Cita de seguimiento</span><span class="d">Sin depósito. Solo llena el formulario de su tratamiento (el manejo de peso no llena formulario).</span></span></label>'+
+      '<label class="choice"><input type="radio" name="bk-tipo" value="seguimiento"'+(bk.followUp ? ' checked' : '')+' /><span><span class="t">Cita de seguimiento</span><span class="d">Solo llena el formulario de su tratamiento. Depósito de $50 igual que una cita nueva (el manejo de peso no paga depósito ni llena formulario).</span></span></label>'+
       '<label class="flabel" for="bk-name">Nombre completo <span class="req">*</span></label>'+
       '<input type="text" id="bk-name" autocomplete="name" value="'+esc(bk.name)+'" placeholder="Nombre y apellidos" />'+
       '<label class="flabel" for="bk-phone">Teléfono <span class="req">*</span></label>'+
