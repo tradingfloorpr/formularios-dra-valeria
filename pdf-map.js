@@ -216,7 +216,7 @@ var PDF_MAPA = {
   { "type": "check", "page": 1, "x": 65, "y": 153, "src": "f9_consiento", "value": null },
   { "type": "signature", "page": 1, "x": 67, "y": 158, "w": 330, "h": 24 },
   { "type": "text", "page": 1, "x": 415, "y": 181, "src": "fecha_hoy", "size": 11 },
-  { "type": "doctor_signature", "page": 1, "x": 104, "y": 244, "w": 186, "h": 24 },
+  { "type": "doctor_signature", "page": 1, "x": 104, "y": 252, "w": 186, "h": 26 },
   { "type": "initials", "page": 0, "x": 505, "y": 765, "size": 9 },
   { "type": "initials", "page": 1, "x": 505, "y": 765, "size": 9 }
  ],
@@ -232,7 +232,7 @@ var PDF_MAPA = {
   { "type": "check", "page": 1, "x": 65, "y": 219, "src": "f10_consiento", "value": null },
   { "type": "signature", "page": 1, "x": 67, "y": 243, "w": 330, "h": 24 },
   { "type": "text", "page": 1, "x": 415, "y": 266, "src": "fecha_hoy", "size": 11 },
-  { "type": "doctor_signature", "page": 1, "x": 104, "y": 329, "w": 186, "h": 24 },
+  { "type": "doctor_signature", "page": 1, "x": 104, "y": 337, "w": 186, "h": 26 },
   { "type": "initials", "page": 0, "x": 505, "y": 765, "size": 9 },
   { "type": "initials", "page": 1, "x": 505, "y": 765, "size": 9 }
  ],
@@ -251,7 +251,7 @@ var PDF_MAPA = {
   { "type": "check", "page": 1, "x": 65, "y": 296, "src": "f11_consiento", "value": null },
   { "type": "signature", "page": 1, "x": 67, "y": 319, "w": 330, "h": 24 },
   { "type": "text", "page": 1, "x": 415, "y": 342, "src": "fecha_hoy", "size": 11 },
-  { "type": "doctor_signature", "page": 1, "x": 104, "y": 405, "w": 186, "h": 24 },
+  { "type": "doctor_signature", "page": 1, "x": 104, "y": 414, "w": 186, "h": 26 },
   { "type": "initials", "page": 0, "x": 505, "y": 765, "size": 9 },
   { "type": "initials", "page": 1, "x": 505, "y": 765, "size": 9 }
  ],
@@ -267,7 +267,7 @@ var PDF_MAPA = {
   { "type": "check", "page": 1, "x": 65, "y": 153, "src": "f12_consiento", "value": null },
   { "type": "signature", "page": 1, "x": 67, "y": 177, "w": 330, "h": 24 },
   { "type": "text", "page": 1, "x": 415, "y": 200, "src": "fecha_hoy", "size": 11 },
-  { "type": "doctor_signature", "page": 1, "x": 104, "y": 263, "w": 186, "h": 24 },
+  { "type": "doctor_signature", "page": 1, "x": 104, "y": 271, "w": 186, "h": 26 },
   { "type": "initials", "page": 0, "x": 505, "y": 765, "size": 9 },
   { "type": "initials", "page": 1, "x": 505, "y": 765, "size": 9 }
  ],
@@ -284,7 +284,7 @@ var PDF_MAPA = {
   { "type": "check", "page": 1, "x": 65, "y": 219, "src": "f13_consiento", "value": null },
   { "type": "signature", "page": 1, "x": 67, "y": 243, "w": 330, "h": 24 },
   { "type": "text", "page": 1, "x": 415, "y": 266, "src": "fecha_hoy", "size": 11 },
-  { "type": "doctor_signature", "page": 1, "x": 104, "y": 329, "w": 186, "h": 24 },
+  { "type": "doctor_signature", "page": 1, "x": 104, "y": 337, "w": 186, "h": 26 },
   { "type": "initials", "page": 0, "x": 505, "y": 765, "size": 9 },
   { "type": "initials", "page": 1, "x": 505, "y": 765, "size": 9 }
  ]
