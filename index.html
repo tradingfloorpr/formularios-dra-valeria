@@ -279,8 +279,9 @@
   .cb-title.sm{font-size:21px}
   .cb-sub{font-size:14.5px;color:var(--muted)}
   .cover-btn.primary .cb-sub{color:rgba(255,255,255,.88)}
-  .cover-row2{display:flex;gap:14px}
-  .cover-btn.half{justify-content:center;gap:10px;padding:16px 12px;border-radius:20px;flex:1}
+  .cover-row2{display:flex;gap:10px}
+  .cover-btn.half{flex-direction:column;justify-content:center;gap:5px;padding:13px 6px;border-radius:20px;flex:1;min-width:0}
+  .cover-row2 .cb-title.sm{font-size:16px;white-space:nowrap}
   .cover-links{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
   .cover-link{font-family:Fraunces,serif;font-size:17px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;background:none;border:none;cursor:pointer;padding:0}
   .cover-link.off{cursor:default}
@@ -324,12 +325,11 @@
       <span class="cb-div"></span>
       <span class="cb-text"><span class="cb-title">Formularios</span><span class="cb-sub">Consentimientos e historial médico</span></span>
     </button>
-    <button type="button" class="cover-btn" id="cover-pay">
-      <svg class="cb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>
-      <span class="cb-div"></span>
-      <span class="cb-text"><span class="cb-title">Pagos</span><span class="cb-sub">Depósito de su cita: ATH Móvil o tarjeta</span></span>
-    </button>
     <div class="cover-row2">
+      <button type="button" class="cover-btn half" id="cover-pay" aria-label="Pagos: depósito de su cita">
+        <svg class="cb-icon sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>
+        <span class="cb-title sm">Pagos</span>
+      </button>
       <a class="cover-btn half" href="https://www.google.com/maps/dir/?api=1&destination=18.1847723,-66.2997597" target="_blank" rel="noopener" aria-label="Cómo llegar a la clínica">
         <svg class="cb-icon sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span class="cb-title sm">Ubicación</span>
