@@ -1324,7 +1324,13 @@ function apptText(){
   return parts.join(" · ");
 }
 function payMethodText(){
-  return "Depósito de $50: se verifica por ATH Móvil fuera de este formulario.";
+  return "Depósito de $50: se paga por ATH Móvil o con tarjeta (Stripe).";
+}
+function payButtonsHtml(){
+  var h = '<div class="nav">';
+  if (ATH_LINK) h += '<a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar con ATH Móvil</a>';
+  if (STRIPE_LINK) h += '<a class="btn" href="'+STRIPE_LINK+'" target="_blank" rel="noopener">Pagar con tarjeta</a>';
+  return h + '</div>';
 }
 function scrollTop(){ window.scrollTo({top:0, behavior:"auto"}); }
 function showError(msg){
@@ -1367,6 +1373,9 @@ function renderStart(){
       '<p class="small" style="margin:0 0 8px">'+(state.followUp ? 'Marque el tratamiento de su seguimiento. Solo completará el formulario específico de ese tratamiento, sin los documentos generales. El manejo de peso no requiere formulario de seguimiento.' : 'Marque todos los que apliquen. Los formularios comunes (1–7) se llenan una sola vez aunque marque varios servicios; solo se añaden los específicos de cada servicio, y sus datos e iniciales se repiten solos donde apliquen.')+'</p>'+
       svc+
       '<div id="form-preview"></div>'+
+      '<h3 style="margin:24px 0 6px">Pago del depósito</h3>'+
+      '<p class="small" style="margin:0 0 8px">'+(state.followUp ? 'Si su cita requiere depósito ($50), su espacio se confirma cuando recibimos el pago. El seguimiento de manejo de peso no requiere depósito. ' : 'Su espacio se confirma cuando recibimos el pago del depósito de $50. ')+'Elija su método de pago:</p>'+
+      payButtonsHtml()+
       '<div class="error" id="err" role="alert"></div>'+
       '<div class="nav"><button type="button" class="primary" id="btn-start">Comenzar mis formularios</button></div>'+
     '</section>';
@@ -1743,7 +1752,7 @@ function mailSubject(){
 }
 function mailBody(){
   var p = state.patient;
-  var pago = "Depósito de $50: se verifica por ATH Móvil fuera de este formulario.";
+  var pago = "Depósito de $50: se paga por ATH Móvil o con tarjeta (Stripe).";
   return "Hola, soy " + p.name + ". Completé y firmé mis formularios (" + state.formIds.join(", ") + ") " +
     "para mi cita" + (apptText() ? " del " + apptText() : "") + ".\n" +
     "Servicio: " + p.services.map(serviceLabel).join(", ") + "\n" +
@@ -1974,6 +1983,7 @@ function renderSend(){
    aviso con el teléfono de la clínica; nunca una vista rota. */
 var BK_DUR = { botox:30, peso:30, sueros:30, fillers:60, escleroterapia:60 };
 var ATH_LINK = "https://pagos.athmovilapp.com/qrCodePayment.html?id=2b374f1d-9eaa-4f2a-bf35-46e16b2c0564"; // Enlace de pago ATH Móvil Business de la clínica (depósito $50), enviado por Sebastian el 2026-12-24.
+var STRIPE_LINK = "https://buy.stripe.com/eVq28r5rsdAz6jk9lAdQQ00"; // Enlace de pago Stripe de la clínica (depósito de evaluación médica $50), enviado por Sebastian el 2026-12-30.
 var BK_IDS = ["botox", "peso", "sueros", "fillers", "escleroterapia"];
 var BK_FALLBACK = "No se pudo cargar la disponibilidad en este momento. Por favor llame a la clínica al 787-516-6400.";
 var bk = {
@@ -2084,14 +2094,14 @@ function renderBooking(){
         '<p><strong>Cita de seguimiento de manejo de peso: no requiere depósito ni formulario.</strong></p>';
     } else if (bk.followUp){
       doneExtra =
-        '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50 por ATH Móvil</strong> y guarde el código de confirmación.</p>'+
-        (ATH_LINK ? '<div class="nav"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50</a></div>' : '')+
+        '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50</strong> — elija su método de pago y guarde el código de confirmación.</p>'+
+        payButtonsHtml()+
         '<p class="small">Y complete ahora el formulario específico de su tratamiento:</p>'+
         '<div class="nav"><button type="button" class="primary" id="bk-goto-form">Completar formulario de seguimiento</button></div>';
     } else {
       doneExtra =
-        '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50 por ATH Móvil</strong> y guarde el código de confirmación.</p>'+
-        (ATH_LINK ? '<div class="nav"><a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar depósito de $50</a></div>' : '')+
+        '<p><strong>Para confirmar su espacio, pague ahora el depósito de $50</strong> — elija su método de pago y guarde el código de confirmación.</p>'+
+        payButtonsHtml()+
         '<p class="small">Tres días antes de su cita le enviaremos por mensaje de texto el enlace para llenar sus formularios.</p>';
     }
     bookingView.innerHTML =
