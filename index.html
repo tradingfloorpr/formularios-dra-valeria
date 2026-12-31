@@ -304,6 +304,8 @@
 
 <div class="wrap hidden" id="booking-view"></div>
 
+<div class="wrap hidden" id="pay-view"></div>
+
 <div class="cover" id="cover-view">
   <img class="cover-mono" src="monograma.png" width="262" height="263" alt="" />
   <div class="cover-name">
@@ -321,6 +323,11 @@
       <svg class="cb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V7.5z"/><path d="M14 2.5v5h5.5M9 13h6M9 16.5h6"/></svg>
       <span class="cb-div"></span>
       <span class="cb-text"><span class="cb-title">Formularios</span><span class="cb-sub">Consentimientos e historial médico</span></span>
+    </button>
+    <button type="button" class="cover-btn" id="cover-pay">
+      <svg class="cb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>
+      <span class="cb-div"></span>
+      <span class="cb-text"><span class="cb-title">Pagos</span><span class="cb-sub">Depósito de su cita: ATH Móvil o tarjeta</span></span>
     </button>
     <div class="cover-row2">
       <a class="cover-btn half" href="https://www.google.com/maps/dir/?api=1&destination=18.1847723,-66.2997597" target="_blank" rel="noopener" aria-label="Cómo llegar a la clínica">
@@ -1329,7 +1336,7 @@ function payMethodText(){
 function payButtonsHtml(){
   var h = '<div class="nav">';
   if (ATH_LINK) h += '<a class="btn primary" href="'+ATH_LINK+'" target="_blank" rel="noopener">Pagar con ATH Móvil</a>';
-  if (STRIPE_LINK) h += '<a class="btn" href="'+STRIPE_LINK+'" target="_blank" rel="noopener">Pagar con tarjeta</a>';
+  if (STRIPE_LINK) h += '<a class="btn ghost" href="'+STRIPE_LINK+'" target="_blank" rel="noopener">Pagar con tarjeta</a>';
   return h + '</div>';
 }
 function scrollTop(){ window.scrollTo({top:0, behavior:"auto"}); }
@@ -1992,6 +1999,18 @@ var bk = {
   loading:false, sending:false, message:"", nextDay:null, done:null
 };
 var bookingView = document.getElementById("booking-view");
+var payView = document.getElementById("pay-view");
+function renderPay(){
+  payView.innerHTML =
+    '<section class="card">'+
+      '<h2>Pago del depósito</h2>'+
+      '<p class="sub">El depósito de $50 reserva su espacio y confirma su cita. Se acreditará a su tratamiento cuando corresponda.</p>'+
+      '<p><strong>Elija su método de pago:</strong></p>'+
+      payButtonsHtml()+
+      '<p class="small">Si paga por ATH Móvil, escriba su nombre completo y su número de teléfono en el mensaje del pago. Guarde su código de confirmación: su cita se confirma cuando recibimos el pago.</p>'+
+      '<p class="small">El seguimiento de manejo de peso no requiere depósito.</p>'+
+    '</section>';
+}
 
 function bkDur(){ return BK_DUR[bk.serviceId] || 30; }
 function todayPR(){
@@ -2011,9 +2030,12 @@ function bkPost(payload){
 }
 function showTab(which){
   var isForms = which === "forms";
+  var isPay = which === "pay";
   app.classList.toggle("hidden", !isForms);
-  bookingView.classList.toggle("hidden", isForms);
-  if (!isForms && !bk.rendered){ bk.rendered = true; renderBooking(); }
+  bookingView.classList.toggle("hidden", isForms || isPay);
+  payView.classList.toggle("hidden", !isPay);
+  if (isPay) renderPay();
+  if (!isForms && !isPay && !bk.rendered){ bk.rendered = true; renderBooking(); }
   scrollTop();
 }
 function bkSync(){
@@ -2200,6 +2222,7 @@ function showCover(){
   document.getElementById("back-bar").classList.add("hidden");
   app.classList.add("hidden");
   bookingView.classList.add("hidden");
+  payView.classList.add("hidden");
   scrollTop();
 }
 function enterPortal(which){
@@ -2210,6 +2233,7 @@ function enterPortal(which){
 }
 document.getElementById("cover-forms").addEventListener("click", function(){ enterPortal("forms"); });
 document.getElementById("cover-booking").addEventListener("click", function(){ enterPortal("booking"); });
+document.getElementById("cover-pay").addEventListener("click", function(){ enterPortal("pay"); });
 document.getElementById("cover-hours").addEventListener("click", function(){ var t = document.getElementById("cover-hours-text"); t.hidden = !t.hidden; });
 document.getElementById("btn-back").addEventListener("click", showCover);
 
@@ -2236,6 +2260,7 @@ document.getElementById("btn-back").addEventListener("click", showCover);
     var deep = (q.get("seccion") || "").toLowerCase();
     var hasPrefill = q.get("nombre") || q.get("telefono") || q.get("fecha") || q.get("hora") || q.get("servicio") || q.get("seguimiento");
     if (deep === "agendar" || deep === "booking") enterPortal("booking");
+    else if (deep === "pagos" || deep === "pay") enterPortal("pay");
     else if (deep === "formularios" || deep === "forms" || hasPrefill) enterPortal("forms");
   } catch(e) { /* portada por defecto */ }
 })();
